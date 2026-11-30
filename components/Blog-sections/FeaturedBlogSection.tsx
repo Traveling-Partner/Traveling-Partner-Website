@@ -316,7 +316,7 @@ export default function FeaturedBlogSection({
           <div className="flex touch-pan-y">
             {showFeaturedAd ? (
               <div
-                className="min-w-0 shrink-0 grow-0 basis-full"
+                className="ad-frame min-w-0 shrink-0 grow-0 basis-full"
                 role="group"
                 aria-roledescription="slide"
                 aria-label={`Slide 1 of ${slideCount}`}

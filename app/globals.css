@@ -1571,3 +1571,28 @@ img {
     display: block;
   }
 }
+
+/*
+  Ad markup stays in the page. A box is shown only after AdSense
+  sets data-ad-status="filled". Empty units collapse. A unit that
+  is still loading keeps its size and stays invisible, because
+  Google will not paint an ad inside display:none.
+*/
+.ad-slot:not(:has(.adsbygoogle)),
+.ad-slot:has(.adsbygoogle[data-ad-status="unfilled"]) {
+  display: none !important;
+}
+
+.ad-slot:has(.adsbygoogle:not([data-ad-status])) {
+  background: transparent;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ad-frame:not(:has(.adsbygoogle:not([data-ad-status]))):not(:has(.adsbygoogle[data-ad-status="filled"])) {
+  display: none !important;
+}
+
+.ad-frame:has(.adsbygoogle:not([data-ad-status])) {
+  pointer-events: none;
+}
