@@ -1,6 +1,11 @@
 "use client";
 
 import type { FormEvent } from "react";
+import {
+  BlogHeroAdsStack,
+  BlogHeroChromeAd,
+  BlogHeroSideAd,
+} from "@/components/ads/BlogHeroAds";
 
 export type BlogHeroCategory = {
   key: string;
@@ -55,7 +60,7 @@ export default function BlogHero({
   };
 
   return (
-    <section className="relative w-full overflow-hidden bg-[#FEFBF6]">
+    <section className="relative w-full overflow-x-hidden bg-[#FEFBF6] lg:overflow-visible">
       {/* Soft brand glows — Figma atmosphere */}
       <div
         className="pointer-events-none absolute inset-0"
@@ -74,60 +79,74 @@ export default function BlogHero({
         aria-hidden="true"
       />
 
-      <div className={`relative mx-auto flex max-w-7xl flex-col items-center px-4 pt-[110px] text-center sm:px-6 sm:pt-[128px] md:pt-[140px] lg:px-8 lg:pt-[150px] ${hideCategories ? "pb-10 sm:pb-12" : "pb-0"}`}>
-        {/* Badge */}
-        <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-[#0b0b0b] px-3.5 py-1.5 sm:mb-6">
-          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813]" />
-          <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-white sm:text-[11px]">
-            The Blog
-          </span>
+      <div
+        className={`relative mx-auto grid w-full max-w-[1680px] items-start px-4 pt-[110px] sm:px-6 sm:pt-[128px] md:pt-[140px] lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-4 lg:px-5 lg:pt-[120px] xl:gap-6 xl:px-8 ${
+          hideCategories ? "pb-10 sm:pb-12" : "pb-8 lg:pb-10"
+        }`}
+      >
+        <BlogHeroSideAd side="left" />
+
+        <div className="flex flex-col items-center text-center lg:col-start-2">
+          {/* Badge */}
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-[#0b0b0b] px-3.5 py-1.5 sm:mb-6">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813]" />
+            <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-white sm:text-[11px]">
+              The Blog
+            </span>
+          </div>
+
+          {/* Heading — "The" + tilted yellow "Blog." */}
+          <h1 className="mb-5 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-2 font-poppins text-[42px] font-extrabold leading-[1.05] tracking-tight text-[#0b0b0b] sm:mb-6 sm:gap-x-3 sm:text-5xl md:text-6xl lg:text-[64px] xl:text-[72px]">
+            <span>The</span>
+            <span className="relative inline-block origin-center -rotate-[3deg] rounded-[10px] border-b-[5px] border-r-[5px] border-black bg-gradient-to-b from-[#FCE001] to-[#FDB813] px-3 py-0.5 shadow-[0_8px_24px_rgba(253,184,19,0.35)] sm:rounded-[12px] sm:px-4 sm:py-1">
+              <em className="font-medium italic text-black">Blog.</em>
+            </span>
+          </h1>
+
+          {/* Subtitle */}
+          <p className="mb-8 max-w-[720px] text-[15px] leading-relaxed text-[#4a4a45] sm:mb-10 sm:text-base sm:leading-[1.7] md:mb-12">
+            <span className="block">
+              Practical guides, travel tips, ride updates, driver information, and
+              useful insights for people who move every day.
+            </span>
+            <span className="block">
+              From booking a ride to finding driver opportunities, saving on daily
+              travel, or understanding transport services in Pakistan,
+              you&apos;ll find it here.
+            </span>
+          </p>
+
+          {/* Search bar */}
+          <form
+            onSubmit={handleSubmit}
+            className="mb-5 w-full max-w-[640px] sm:mb-6"
+          >
+            <div className="flex items-center gap-2 rounded-full bg-white p-1.5 pl-4 shadow-[0_8px_28px_rgba(0,0,0,0.08)] sm:gap-3 sm:p-2 sm:pl-5">
+              <SearchIcon className="h-5 w-5 shrink-0 text-[#9a968c]" />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => onSearchChange(e.target.value)}
+                placeholder="Search articles, travel tips or driver guides..."
+                className="min-w-0 flex-1 bg-transparent py-2 text-[14px] text-[#0b0b0b] outline-none placeholder:text-[#9a968c] sm:text-[15px]"
+                aria-label="Search blog posts"
+              />
+              <button
+                type="submit"
+                className="shrink-0 rounded-full bg-[#0b0b0b] px-5 py-2.5 text-[13px] font-bold text-[#FCE001] transition-opacity hover:opacity-90 sm:px-6 sm:py-3 sm:text-[14px]"
+              >
+                Search
+              </button>
+            </div>
+          </form>
+
+          <BlogHeroChromeAd />
         </div>
 
-        {/* Heading — "The" + tilted yellow "Blog." */}
-        <h1 className="mb-5 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-2 font-poppins text-[42px] font-extrabold leading-[1.05] tracking-tight text-[#0b0b0b] sm:mb-6 sm:gap-x-3 sm:text-5xl md:text-6xl lg:text-[64px] xl:text-[72px]">
-          <span>The</span>
-          <span className="relative inline-block origin-center -rotate-[3deg] rounded-[10px] border-b-[5px] border-r-[5px] border-black bg-gradient-to-b from-[#FCE001] to-[#FDB813] px-3 py-0.5 shadow-[0_8px_24px_rgba(253,184,19,0.35)] sm:rounded-[12px] sm:px-4 sm:py-1">
-            <em className="font-medium italic text-black">Blog.</em>
-          </span>
-        </h1>
-
-        {/* Subtitle */}
-        <p className="mb-8 max-w-[720px] text-[15px] leading-relaxed text-[#4a4a45] sm:mb-10 sm:text-base sm:leading-[1.7] md:mb-12">
-          <span className="block">
-            Practical guides, travel tips, ride updates, driver information, and
-            useful insights for people who move every day.
-          </span>
-          <span className="block">
-            From booking a ride to finding driver opportunities, saving on daily
-            travel, or understanding transport services in Pakistan,
-            you&apos;ll find it here.
-          </span>
-        </p>
-
-        {/* Search bar */}
-        <form
-          onSubmit={handleSubmit}
-          className="mb-10 w-full max-w-[640px] sm:mb-12 md:mb-14"
-        >
-          <div className="flex items-center gap-2 rounded-full bg-white p-1.5 pl-4 shadow-[0_8px_28px_rgba(0,0,0,0.08)] sm:gap-3 sm:p-2 sm:pl-5">
-            <SearchIcon className="h-5 w-5 shrink-0 text-[#9a968c]" />
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(e) => onSearchChange(e.target.value)}
-              placeholder="Search articles, travel tips or driver guides..."
-              className="min-w-0 flex-1 bg-transparent py-2 text-[14px] text-[#0b0b0b] outline-none placeholder:text-[#9a968c] sm:text-[15px]"
-              aria-label="Search blog posts"
-            />
-            <button
-              type="submit"
-              className="shrink-0 rounded-full bg-[#0b0b0b] px-5 py-2.5 text-[13px] font-bold text-[#FCE001] transition-opacity hover:opacity-90 sm:px-6 sm:py-3 sm:text-[14px]"
-            >
-              Search
-            </button>
-          </div>
-        </form>
+        <BlogHeroSideAd side="right" />
       </div>
+
+      <BlogHeroAdsStack />
 
       {!hideCategories ? (
         <div className="relative border-y border-dashed border-[#9ec5ff]/70 py-4 sm:py-5">

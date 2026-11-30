@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import {
-  ADSENSE_CLIENT,
   getAdPlacement,
   isAdsAllowedPath,
   type AdPlacement,
@@ -25,7 +24,7 @@ const VARIANT_CLASS: Record<AdVariant, string> = {
 export default function AdSlot({ placement, className = "" }: AdSlotProps) {
   const pathname = usePathname();
   const allowed = isAdsAllowedPath(pathname);
-  const { variant, slotId } = getAdPlacement(placement);
+  const { variant, client, slotId, test } = getAdPlacement(placement);
   const boxRef = useRef<HTMLElement | null>(null);
   const insRef = useRef<HTMLModElement | null>(null);
   const pushedRef = useRef(false);
@@ -62,9 +61,18 @@ export default function AdSlot({ placement, className = "" }: AdSlotProps) {
     }
   }, [allowed, visible, slotId]);
 
-  if (!allowed || !slotId) return null;
+  if (!allowed) return null;
 
-  return (
+  const adFormat =
+    variant === "banner"
+      ? "horizontal"
+      : variant === "infeed"
+        ? "fluid"
+        : variant === "sidebar"
+          ? "rectangle"
+          : "rectangle";
+
+  const slot = (
     <aside
       ref={boxRef}
       className={`${VARIANT_CLASS[variant]} ${className}`.trim()}
@@ -75,15 +83,22 @@ export default function AdSlot({ placement, className = "" }: AdSlotProps) {
         <ins
           ref={insRef}
           className="adsbygoogle"
-          style={{ display: "block" }}
-          data-ad-client={ADSENSE_CLIENT}
+          style={{
+            display: "block",
+            width: "100%",
+            ...(variant === "banner" ? { height: "100%" } : {}),
+          }}
+          data-ad-client={client}
           data-ad-slot={slotId}
-          data-ad-format={variant === "banner" ? "horizontal" : "rectangle"}
+          data-ad-format={adFormat}
           data-full-width-responsive={variant === "sidebar" ? "false" : "true"}
+          data-adtest={test ? "on" : undefined}
         />
       ) : (
         <span className="ad-slot-fill" aria-hidden="true" />
       )}
     </aside>
   );
+
+  return slot;
 }

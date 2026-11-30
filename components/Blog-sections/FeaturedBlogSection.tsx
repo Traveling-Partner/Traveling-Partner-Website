@@ -6,6 +6,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { formatBlogDate, formatBlogType, formatReadTimeLabel } from "@/lib/blogFormat";
 import { getBlogDetailHref } from "@/lib/blogShare";
+import { FeaturedAdCard } from "@/components/ads/BlogHeroAds";
+import { areAdsEnabled } from "@/lib/ads/config";
 
 export type FeaturedBlog = {
   id: string | number;
@@ -269,6 +271,9 @@ export default function FeaturedBlogSection({
     return null;
   }
 
+  const showFeaturedAd = areAdsEnabled();
+  const slideCount = blogs.length + (showFeaturedAd ? 1 : 0);
+
   return (
     <section
       className="relative w-full bg-[#FEFBF6] pb-10 pt-2 sm:pb-12 sm:pt-4 lg:pb-14"
@@ -282,7 +287,7 @@ export default function FeaturedBlogSection({
             </span>
           </div>
 
-          {blogs.length > 1 ? (
+          {slideCount > 1 ? (
             <div className="flex items-center gap-2">
               <CarouselNavButton
                 direction="prev"
@@ -309,13 +314,23 @@ export default function FeaturedBlogSection({
           tabIndex={0}
         >
           <div className="flex touch-pan-y">
+            {showFeaturedAd ? (
+              <div
+                className="min-w-0 shrink-0 grow-0 basis-full"
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`Slide 1 of ${slideCount}`}
+              >
+                <FeaturedAdCard />
+              </div>
+            ) : null}
             {blogs.map((blog, index) => (
               <div
                 key={blog.id}
                 className="min-w-0 shrink-0 grow-0 basis-full"
                 role="group"
                 aria-roledescription="slide"
-                aria-label={`Slide ${index + 1} of ${blogs.length}`}
+                aria-label={`Slide ${index + (showFeaturedAd ? 2 : 1)} of ${slideCount}`}
               >
                 <FeaturedStoryCard
                   blog={blog}

@@ -229,26 +229,25 @@ export default function LatestStoriesSection({
           </button>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-          {sortedBlogs.flatMap((blog, index) => {
-            const card = (
-              <BlogCard
-                key={blog.id}
-                blog={blog}
-                getImageSrc={getImageSrc}
-                priority={index < 3}
-              />
-            );
-            if ((index + 1) % 5 !== 0) return [card];
-            return [
-              card,
-              <AdSlot
-                key={`blog-infeed-${index}`}
-                placement="blogInfeed"
-                className="h-full min-h-[250px]"
-              />,
-            ];
-          })}
+        <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          <AdSlot
+            key="blog-infeed-first"
+            placement="blogInfeed"
+            className="h-full"
+          />
+          {sortedBlogs.map((blog, index) => (
+            <BlogCard
+              key={blog.id}
+              blog={blog}
+              getImageSrc={getImageSrc}
+              priority={index < 2}
+            />
+          ))}
+          <AdSlot
+            key="blog-infeed-last"
+            placement="blogInfeed"
+            className="h-full"
+          />
         </div>
 
         <StoryPagination
