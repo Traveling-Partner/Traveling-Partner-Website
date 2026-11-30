@@ -893,12 +893,6 @@ img {
     transform: none !important;
     box-shadow: none !important;
   }
-
-  .our-services-planets-orbit,
-  .our-services-planets-orbit img {
-    animation: none !important;
-    transform: none !important;
-  }
 }
 
 @keyframes our-services-orbit-rotate {
