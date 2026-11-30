@@ -18,15 +18,15 @@ export function HeroAdsStack(): ReactElement | null {
   if (!areAdsEnabled()) return null;
 
   return (
-    <div className="flex w-full max-w-full flex-col gap-3" aria-label="Advertisements">
-      <div className="h-[100px] w-full">
+    <div className="ad-frame flex w-full max-w-full flex-col gap-3" aria-label="Advertisements">
+      <div className="ad-frame h-[100px] w-full">
         <AdSlot placement="heroBanner" className="ad-embedded" />
       </div>
-      <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2">
-        <div className="h-[250px] w-full">
+      <div className="ad-frame grid w-full grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="ad-frame h-[250px] w-full">
           <AdSlot placement="heroLeft" className="ad-embedded" />
         </div>
-        <div className="h-[250px] w-full">
+        <div className="ad-frame h-[250px] w-full">
           <AdSlot placement="heroRight" className="ad-embedded" />
         </div>
       </div>
@@ -40,7 +40,7 @@ export default function HeroAds(): ReactElement | null {
   return (
     <div className="pointer-events-none absolute inset-0 z-[8]" aria-label="Advertisements">
       <div
-        className="pointer-events-auto absolute"
+        className="ad-frame pointer-events-auto absolute"
         style={{
           left: pct(LEFT.left, FW),
           top: pct(LEFT.top, FH),
@@ -51,7 +51,7 @@ export default function HeroAds(): ReactElement | null {
         <AdSlot placement="heroLeft" className="ad-embedded" />
       </div>
       <div
-        className="pointer-events-auto absolute"
+        className="ad-frame pointer-events-auto absolute"
         style={{
           right: pct(RIGHT.right, FW),
           top: pct(RIGHT.top, FH),
@@ -62,7 +62,7 @@ export default function HeroAds(): ReactElement | null {
         <AdSlot placement="heroRight" className="ad-embedded" />
       </div>
       <div
-        className="pointer-events-auto absolute"
+        className="ad-frame pointer-events-auto absolute"
         style={{
           left: pct(BAR.left, FW),
           bottom: pct(BAR.bottom, FH),

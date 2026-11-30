@@ -14,7 +14,7 @@ export function BlogHeroSideAd({ side }: { side: Side }): ReactElement | null {
 
   return (
     <aside
-      className={`relative hidden overflow-hidden lg:block ${
+      className={`ad-frame relative hidden overflow-hidden lg:block ${
         isLeft ? "h-full min-h-0 self-stretch lg:col-start-1" : "lg:col-start-3 lg:mt-8"
       }`}
       style={{
@@ -36,7 +36,7 @@ export function BlogHeroChromeAd(): ReactElement | null {
   if (!areAdsEnabled()) return null;
 
   return (
-    <div className="mx-auto hidden h-[90px] w-full max-w-[728px] lg:block">
+    <div className="ad-frame mx-auto hidden h-[90px] w-full max-w-[728px] lg:block">
       <AdSlot placement="heroBanner" className="ad-embedded" />
     </div>
   );
@@ -45,7 +45,7 @@ export function BlogHeroChromeAd(): ReactElement | null {
 export function BlogHeroAdsStack(): ReactElement | null {
   if (!areAdsEnabled()) return null;
   return (
-    <div className="relative mx-auto w-full max-w-7xl px-4 pb-8 sm:px-6 lg:hidden lg:px-8">
+    <div className="ad-frame relative mx-auto w-full max-w-7xl px-4 pb-8 sm:px-6 lg:hidden lg:px-8">
       <HeroAdsStack />
     </div>
   );
@@ -56,7 +56,7 @@ export function FeaturedAdCard(): ReactElement | null {
   if (!areAdsEnabled()) return null;
 
   return (
-    <div className="h-full min-h-[22rem]">
+    <div className="ad-frame h-full min-h-[22rem]">
       <AdSlot placement="blogFeatured" className="ad-embedded" />
     </div>
   );
