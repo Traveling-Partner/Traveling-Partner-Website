@@ -2,18 +2,19 @@
 
 import Script from "next/script";
 import { usePathname } from "next/navigation";
-import { ADSENSE_CLIENT, isAdsAllowedPath } from "@/lib/ads/config";
+import { getAdSenseClient, isAdSenseTest, isAdsAllowedPath } from "@/lib/ads/config";
 
 export default function AdSenseLoader() {
   const pathname = usePathname();
   if (!isAdsAllowedPath(pathname)) return null;
+  const client = getAdSenseClient();
 
   return (
     <Script
       async
-      src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
+      src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`}
       crossOrigin="anonymous"
-      strategy="lazyOnload"
+      strategy={isAdSenseTest() ? "afterInteractive" : "lazyOnload"}
     />
   );
 }

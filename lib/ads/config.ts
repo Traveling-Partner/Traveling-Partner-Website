@@ -3,6 +3,15 @@ export const ADSENSE_PUBLISHER = "pub-9237873671718047";
 
 export type AdVariant = "rect" | "banner" | "sidebar" | "infeed";
 
+/** Google's sample publisher — used only for test ads, not live revenue. */
+const ADSENSE_TEST_CLIENT = "ca-pub-3940256099942544";
+const ADSENSE_TEST_SLOTS: Record<AdVariant, string> = {
+  banner: "6300978111",
+  rect: "6300978111",
+  sidebar: "6300978111",
+  infeed: "6300978111",
+};
+
 export type AdPlacement =
   | "homeA"
   | "homeB"
@@ -12,18 +21,26 @@ export type AdPlacement =
   | "blogInfeed"
   | "blogArticle"
   | "blogSidebar"
+  | "blogFeatured"
+  | "heroLeft"
+  | "heroRight"
+  | "heroBanner"
   | "help"
   | "tourism";
 
 const PLACEMENT_VARIANT: Record<AdPlacement, AdVariant> = {
   homeA: "banner",
-  homeB: "rect",
+  homeB: "banner",
   homeC: "banner",
-  service1: "rect",
+  service1: "banner",
   service2: "banner",
   blogInfeed: "infeed",
   blogArticle: "rect",
   blogSidebar: "sidebar",
+  blogFeatured: "infeed",
+  heroLeft: "sidebar",
+  heroRight: "rect",
+  heroBanner: "banner",
   help: "rect",
   tourism: "rect",
 };
@@ -53,6 +70,12 @@ export function areAdsEnabled(): boolean {
   return envFlag(process.env.NEXT_PUBLIC_ADS_ENABLED);
 }
 
+export function isAdSenseTest(): boolean {
+  const value = process.env.NEXT_PUBLIC_ADSENSE_TEST;
+  if (value == null || value.trim() === "") return false;
+  return ["1", "true", "on", "yes"].includes(value.trim().toLowerCase());
+}
+
 function slotIdFor(placement: AdPlacement): string {
   switch (placement) {
     case "homeA":
@@ -71,6 +94,14 @@ function slotIdFor(placement: AdPlacement): string {
       return (process.env.NEXT_PUBLIC_ADSENSE_SLOT_BLOG_ARTICLE ?? "").trim();
     case "blogSidebar":
       return (process.env.NEXT_PUBLIC_ADSENSE_SLOT_BLOG_SIDEBAR ?? "").trim();
+    case "blogFeatured":
+      return (process.env.NEXT_PUBLIC_ADSENSE_SLOT_BLOG_FEATURED ?? "").trim();
+    case "heroLeft":
+      return (process.env.NEXT_PUBLIC_ADSENSE_SLOT_HERO_LEFT ?? "").trim();
+    case "heroRight":
+      return (process.env.NEXT_PUBLIC_ADSENSE_SLOT_HERO_RIGHT ?? "").trim();
+    case "heroBanner":
+      return (process.env.NEXT_PUBLIC_ADSENSE_SLOT_HERO_BANNER ?? "").trim();
     case "help":
       return (process.env.NEXT_PUBLIC_ADSENSE_SLOT_HELP ?? "").trim();
     case "tourism":
@@ -80,13 +111,24 @@ function slotIdFor(placement: AdPlacement): string {
   }
 }
 
+export function getAdSenseClient(): string {
+  return isAdSenseTest() ? ADSENSE_TEST_CLIENT : ADSENSE_CLIENT;
+}
+
 export function getAdPlacement(placement: AdPlacement): {
   variant: AdVariant;
+  client: string;
   slotId: string;
+  test: boolean;
 } {
+  const variant = PLACEMENT_VARIANT[placement];
+  const liveSlot = slotIdFor(placement);
+  const test = isAdSenseTest();
   return {
-    variant: PLACEMENT_VARIANT[placement],
-    slotId: slotIdFor(placement),
+    variant,
+    client: test ? ADSENSE_TEST_CLIENT : ADSENSE_CLIENT,
+    slotId: test ? ADSENSE_TEST_SLOTS[variant] : liveSlot,
+    test,
   };
 }
 
