@@ -1678,6 +1678,22 @@ img {
   pointer-events: auto !important;
 }
 
+/* Home hero side ads: stay below the header and a little narrower than the creative. */
+.ad-frame.ad-hero-side.absolute:has(.adsbygoogle[data-ad-status="filled"]) {
+  width: min(250px, 12%) !important;
+  max-width: 250px !important;
+  height: auto !important;
+  max-height: 380px !important;
+  overflow: hidden !important;
+}
+
+.ad-frame.ad-hero-side.absolute:has(.adsbygoogle[data-ad-status="filled"]) .adsbygoogle,
+.ad-frame.ad-hero-side.absolute:has(.adsbygoogle[data-ad-status="filled"]) iframe {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+}
+
 .ad-slot-live:has(.adsbygoogle[data-ad-status="filled"]) .adsbygoogle {
   position: relative !important;
   opacity: 1 !important;

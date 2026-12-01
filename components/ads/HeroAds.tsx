@@ -23,10 +23,12 @@ const FW = HERO_FRAME_WIDTH;
 const FH = HERO_FRAME_HEIGHT;
 const pct = (px: number, base: number) => `${(px / base) * 100}%`;
 
-/** Side ads are shorter than a full 300×600 so they stay beside the hero, not over it. */
-const LEFT = { left: 56, top: 150, width: 260, height: 420 } as const;
-const RIGHT = { right: 56, top: 168, width: 260, height: 220 } as const;
+/** Side ads sit below the overlay header and stay narrower than a full 300px unit. */
+const LEFT = { left: 56, top: 230, width: 230, height: 380 } as const;
+const RIGHT = { right: 56, top: 230, width: 230, height: 220 } as const;
 const BAR = { left: 780, bottom: 28, width: 728, height: 72 } as const;
+const SIDE_TOP = `max(156px, ${pct(LEFT.top, FH)})`;
+const SIDE_WIDTH = `min(250px, ${pct(LEFT.width, FW)})`;
 
 export function HeroAdsStack({
   query = "(max-width: 1023px)",
@@ -60,22 +62,22 @@ export default function HeroAds(): ReactElement | null {
   return (
     <div className="pointer-events-none absolute inset-0 z-[8]" aria-label="Advertisements">
       <div
-        className="ad-frame pointer-events-auto absolute overflow-hidden"
+        className="ad-frame ad-hero-side pointer-events-auto absolute overflow-hidden"
         style={{
           left: pct(LEFT.left, FW),
-          top: pct(LEFT.top, FH),
-          width: pct(LEFT.width, FW),
+          top: SIDE_TOP,
+          width: SIDE_WIDTH,
           height: pct(LEFT.height, FH),
         }}
       >
         <AdSlot placement="heroLeft" className="ad-embedded" />
       </div>
       <div
-        className="ad-frame pointer-events-auto absolute overflow-hidden"
+        className="ad-frame ad-hero-side pointer-events-auto absolute overflow-hidden"
         style={{
           right: pct(RIGHT.right, FW),
-          top: pct(RIGHT.top, FH),
-          width: pct(RIGHT.width, FW),
+          top: SIDE_TOP,
+          width: SIDE_WIDTH,
           height: pct(RIGHT.height, FH),
         }}
       >
