@@ -1590,7 +1590,8 @@ img {
   flex: 1 1 auto;
 }
 
-@media (max-width: 768px) {
+/* Phones only. Tablets keep the 336px rectangle like desktop instead of a stretched 712px box at exactly 768px. */
+@media (max-width: 767px) {
   .ad-rect {
     max-width: 100%;
   }
