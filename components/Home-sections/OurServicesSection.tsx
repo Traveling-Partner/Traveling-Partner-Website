@@ -274,14 +274,6 @@ const CENTER_BRAND_IMG_STYLE: React.CSSProperties = {
   objectFit: "contain",
 };
 
-/** Figma center TP brand mark — 124:3987 */
-const CENTER_BRAND: FigmaRect = {
-  x: 200.181640625,
-  y: 200.181640625,
-  w: 139.63636779785156,
-  h: 139.63636779785156,
-};
-
 function boundStyle({ x, y, w, h }: FigmaRect): React.CSSProperties {
   return {
     left: pct(x + BOUNDS_OX, TOTAL_W),
@@ -403,13 +395,55 @@ function ServicesOrbit(): React.ReactElement {
         <OrbitDotMarker key={index} dot={dot} index={index} />
       ))}
 
-      <OrbitImage
-        src="/images/our-services/center-brand.png"
-        alt="Traveling Partner"
-        box={CENTER_BRAND}
-        zIndex={10}
-        imgStyle={CENTER_BRAND_IMG_STYLE}
-      />
+      <div
+        className="tp-loader-live"
+        style={{
+          position: "absolute",
+          left: ORBIT_SPIN_ORIGIN.split(" ")[0],
+          top: ORBIT_SPIN_ORIGIN.split(" ")[1],
+          width: "19.87%",
+          zIndex: 10,
+          transform: "translate(-50%, -50%)",
+        }}
+        aria-label="Traveling Partner"
+      >
+        <div className="tp-loader-stage" style={{ width: "100%", aspectRatio: "1" }}>
+            <span className="tp-loader-glow" aria-hidden />
+            <span className="tp-loader-ground" aria-hidden />
+            <div className="tp-loader-badge">
+              <div
+                className="tp-loader-disc"
+                style={{
+                  backgroundImage: "linear-gradient(145deg, #FCE001 0%, #FDB813 100%)",
+                }}
+              >
+                <span className="tp-loader-gloss" aria-hidden />
+                <span className="tp-loader-shade" aria-hidden />
+                <span className="tp-loader-rim" aria-hidden />
+                <div className="pointer-events-none absolute" style={{ inset: 4 }}>
+                  <div className="tp-loader-ring absolute inset-0">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/images/loader/tp-loader-ring.svg"
+                      alt=""
+                      className="h-full w-full object-contain"
+                      draggable={false}
+                    />
+                  </div>
+                </div>
+                <div className="tp-loader-logo absolute inset-[24%]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/loader/tp-loader-logo.svg"
+                    alt=""
+                    className="h-full w-full object-contain"
+                    draggable={false}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+      </div>
 
       <div
         className="our-services-planets-orbit absolute inset-0"
