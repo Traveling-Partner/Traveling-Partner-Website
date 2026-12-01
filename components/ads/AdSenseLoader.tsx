@@ -2,7 +2,7 @@
 
 import Script from "next/script";
 import { usePathname } from "next/navigation";
-import { getAdSenseClient, isAdSenseTest, isAdsAllowedPath } from "@/lib/ads/config";
+import { getAdSenseClient, isAdsAllowedPath } from "@/lib/ads/config";
 
 export default function AdSenseLoader() {
   const pathname = usePathname();
@@ -14,7 +14,7 @@ export default function AdSenseLoader() {
       async
       src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`}
       crossOrigin="anonymous"
-      strategy={isAdSenseTest() ? "afterInteractive" : "lazyOnload"}
+      strategy="afterInteractive"
     />
   );
 }
