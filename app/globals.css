@@ -1323,19 +1323,18 @@ img {
 .ad-rect {
   width: 100%;
   max-width: 336px;
-  min-height: 250px;
+  min-height: 0;
 }
 
-/* Official AdSense banners: 320×100, 728×90 leaderboard, 250px billboard height. */
 .ad-banner {
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
   width: 100%;
   max-width: none;
-  height: 100px;
-  min-height: 100px;
-  margin: 24px 0;
+  height: auto;
+  min-height: 0;
+  margin: 0;
   border-radius: 0;
 }
 
@@ -1343,7 +1342,7 @@ img {
   display: none;
   width: 100%;
   max-width: 300px;
-  min-height: 600px;
+  min-height: 0;
 }
 
 .ad-infeed,
@@ -1352,13 +1351,13 @@ img {
   flex-direction: column;
   width: 100%;
   height: 100%;
-  min-height: 22rem;
+  min-height: 0;
   margin: 0;
-  overflow: hidden;
-  border: 1px solid #eceae4;
-  border-radius: 24px;
-  background: #fff;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   text-align: left;
 }
 
@@ -1400,8 +1399,8 @@ img {
   z-index: 1;
   display: block;
   width: 100%;
-  height: 100%;
-  min-height: 250px;
+  height: auto;
+  min-height: 0;
 }
 
 .ad-infeed:has(.adsbygoogle[data-ad-status="filled"]) .ad-infeed-creative {
@@ -1591,35 +1590,9 @@ img {
   flex: 1 1 auto;
 }
 
-/* Leaderboard — 728×90 */
-@media (min-width: 728px) and (max-width: 969px) {
-  .ad-banner {
-    width: 728px;
-    height: 90px;
-    min-height: 90px;
-    margin-right: auto;
-    margin-left: auto;
-    border-radius: 14px;
-  }
-}
-
-/* Billboard height, full screen width — large displays */
-@media (min-width: 970px) {
-  .ad-banner {
-    width: 100%;
-    height: 250px;
-    min-height: 250px;
-    margin-right: 0;
-    margin-left: 0;
-    border-radius: 0;
-  }
-}
-
 @media (max-width: 768px) {
-
   .ad-rect {
     max-width: 100%;
-    min-height: 250px;
   }
 }
 
@@ -1636,24 +1609,78 @@ img {
   Google will not paint an ad inside display:none.
 */
 .ad-slot:not(.ad-slot-live),
-.ad-slot-live:has(.adsbygoogle[data-ad-status="unfilled"]) {
-  display: none !important;
-}
-
-.ad-slot-live:not(:has(.adsbygoogle)),
-.ad-slot-live:has(.adsbygoogle:not([data-ad-status])) {
-  background: transparent;
-  opacity: 0;
-  pointer-events: none;
-}
-
+.ad-slot-live:has(.adsbygoogle[data-ad-status="unfilled"]),
 .ad-frame:not(:has(.ad-slot-live)),
-.ad-frame:has(.ad-slot-live):not(:has(.adsbygoogle:not([data-ad-status]))):has(.adsbygoogle[data-ad-status="unfilled"]) {
+.ad-frame:has(.adsbygoogle[data-ad-status="unfilled"]):not(:has(.adsbygoogle[data-ad-status="filled"])) {
   display: none !important;
 }
 
-.ad-frame:has(.adsbygoogle:not([data-ad-status])) {
-  pointer-events: none;
+/* Keep a measurable box for Google without leaving a gap in the page. */
+.ad-slot-live:not(:has(.adsbygoogle[data-ad-status="filled"])),
+.ad-frame:not(:has(.adsbygoogle[data-ad-status="filled"])) {
+  position: absolute !important;
+  width: 0 !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  border: 0 !important;
+  background: transparent !important;
+  pointer-events: none !important;
+}
+
+.ad-banner.ad-slot-live:not(:has(.adsbygoogle[data-ad-status="filled"])) .adsbygoogle {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  width: min(100vw, 970px) !important;
+  height: 90px !important;
+  min-height: 90px !important;
+  opacity: 0 !important;
+}
+
+.ad-sidebar.ad-slot-live:not(:has(.adsbygoogle[data-ad-status="filled"])) .adsbygoogle,
+.ad-rect.ad-slot-live:not(:has(.adsbygoogle[data-ad-status="filled"])) .adsbygoogle,
+.ad-infeed.ad-slot-live:not(:has(.adsbygoogle[data-ad-status="filled"])) .adsbygoogle {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  width: 336px !important;
+  height: 280px !important;
+  min-height: 280px !important;
+  opacity: 0 !important;
+}
+
+.ad-slot-live:has(.adsbygoogle[data-ad-status="filled"]),
+.ad-frame:not(.absolute):has(.adsbygoogle[data-ad-status="filled"]) {
+  position: relative !important;
+  width: max-content !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin-right: auto !important;
+  margin-left: auto !important;
+  overflow: hidden !important;
+  background: transparent !important;
+  pointer-events: auto !important;
+}
+
+/* Hero overlays stay in their corner and shrink to the creative. */
+.ad-frame.absolute:has(.adsbygoogle[data-ad-status="filled"]) {
+  position: absolute !important;
+  width: max-content !important;
+  max-width: 100% !important;
+  height: max-content !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  background: transparent !important;
+  pointer-events: auto !important;
+}
+
+.ad-slot-live:has(.adsbygoogle[data-ad-status="filled"]) .adsbygoogle {
+  position: relative !important;
+  opacity: 1 !important;
 }
 
 /*
@@ -1679,16 +1706,4 @@ img {
 .ad-slot-live.ad-sponsor {
   border: 0 !important;
   border-radius: 0 !important;
-}
-
-.ad-frame:has(iframe),
-.ad-slot-live:has(iframe),
-.ad-slot-live:has(iframe) .adsbygoogle {
-  width: max-content !important;
-  max-width: 100%;
-  height: max-content !important;
-  min-height: 0 !important;
-  margin-right: auto;
-  margin-left: auto;
-  padding: 0 !important;
 }

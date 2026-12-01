@@ -345,7 +345,7 @@ export default function HeroSection(): React.ReactElement {
                 <ExploreServicesButtonCompact />
               </div>
               <div className="mt-5 w-full">
-                <HeroAdsStack />
+                <HeroAdsStack query="(min-width: 768px) and (max-width: 1023px)" />
               </div>
             </div>
             <div className="-mx-6 mt-7 w-[calc(100%+48px)]">

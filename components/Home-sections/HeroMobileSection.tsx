@@ -203,7 +203,7 @@ export default function HeroMobileSection(): React.ReactElement {
             <ExploreServicesButtonMobile />
           </div>
           <div className="w-full" style={{ marginTop: cqw(16) }}>
-            <HeroAdsStack />
+            <HeroAdsStack query="(max-width: 767px)" />
           </div>
         </div>
 

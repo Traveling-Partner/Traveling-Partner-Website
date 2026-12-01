@@ -6,8 +6,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { formatBlogDate, formatBlogType, formatReadTimeLabel } from "@/lib/blogFormat";
 import { getBlogDetailHref } from "@/lib/blogShare";
-import { FeaturedAdCard } from "@/components/ads/BlogHeroAds";
-import { areAdsEnabled } from "@/lib/ads/config";
 
 export type FeaturedBlog = {
   id: string | number;
@@ -271,8 +269,7 @@ export default function FeaturedBlogSection({
     return null;
   }
 
-  const showFeaturedAd = areAdsEnabled();
-  const slideCount = blogs.length + (showFeaturedAd ? 1 : 0);
+  const slideCount = blogs.length;
 
   return (
     <section
@@ -314,23 +311,13 @@ export default function FeaturedBlogSection({
           tabIndex={0}
         >
           <div className="flex touch-pan-y">
-            {showFeaturedAd ? (
-              <div
-                className="ad-frame min-w-0 shrink-0 grow-0 basis-full"
-                role="group"
-                aria-roledescription="slide"
-                aria-label={`Slide 1 of ${slideCount}`}
-              >
-                <FeaturedAdCard />
-              </div>
-            ) : null}
             {blogs.map((blog, index) => (
               <div
                 key={blog.id}
                 className="min-w-0 shrink-0 grow-0 basis-full"
                 role="group"
                 aria-roledescription="slide"
-                aria-label={`Slide ${index + (showFeaturedAd ? 2 : 1)} of ${slideCount}`}
+                aria-label={`Slide ${index + 1} of ${slideCount}`}
               >
                 <FeaturedStoryCard
                   blog={blog}

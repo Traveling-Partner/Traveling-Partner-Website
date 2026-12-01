@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import {
   getAdPlacement,
@@ -25,44 +25,40 @@ export default function AdSlot({ placement, className = "" }: AdSlotProps) {
   const pathname = usePathname();
   const allowed = isAdsAllowedPath(pathname);
   const { variant, client, slotId, test } = getAdPlacement(placement);
-  const boxRef = useRef<HTMLElement | null>(null);
   const insRef = useRef<HTMLModElement | null>(null);
   const pushedRef = useRef(false);
-  const [shown, setShown] = useState(false);
 
   useEffect(() => {
     if (!allowed || !slotId) return;
-    const node = boxRef.current;
-    if (!node) return;
-
-    const update = () => {
-      setShown(node.offsetWidth > 1 && node.offsetHeight > 1);
-    };
-    update();
-    const resize = new ResizeObserver(update);
-    resize.observe(node);
-    return () => resize.disconnect();
-  }, [allowed, slotId]);
-
-  useEffect(() => {
-    if (!allowed || !slotId || !shown || pushedRef.current) return;
     const ins = insRef.current;
     if (!ins) return;
 
     let stopped = false;
     let tries = 0;
 
+    const retry = (wait: number) => {
+      if (tries < 150) {
+        tries += 1;
+        window.setTimeout(push, wait);
+      }
+    };
+
     const push = () => {
       if (stopped || pushedRef.current) return;
-      if (ins.getAttribute("data-ad-status") || ins.getAttribute("data-adsbygoogle-status")) {
+      if (ins.getAttribute("data-adsbygoogle-status")) {
         pushedRef.current = true;
         return;
       }
-      if (ins.offsetWidth < 2 || ins.offsetHeight < 2) {
-        if (tries < 20) {
-          tries += 1;
-          window.setTimeout(push, 300);
-        }
+      // push() fills the next uninitialized unit in document order.
+      const next = document.querySelector(
+        "ins.adsbygoogle:not([data-adsbygoogle-status])",
+      );
+      if (next !== ins) {
+        retry(200);
+        return;
+      }
+      if (ins.offsetWidth < 20 || ins.offsetHeight < 20) {
+        retry(200);
         return;
       }
       try {
@@ -70,53 +66,32 @@ export default function AdSlot({ placement, className = "" }: AdSlotProps) {
         window.adsbygoogle.push({});
         pushedRef.current = true;
       } catch {
-        if (tries < 20) {
-          tries += 1;
-          window.setTimeout(push, 400);
-        }
+        retry(300);
       }
     };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) push();
-      },
-      { rootMargin: "600px 0px" }
-    );
-    observer.observe(ins);
-    const timer = window.setTimeout(push, 250);
+    push();
     return () => {
       stopped = true;
-      window.clearTimeout(timer);
-      observer.disconnect();
     };
-  }, [allowed, shown, slotId]);
+  }, [allowed, slotId, pathname]);
 
-  if (!allowed) return null;
+  if (!allowed || !slotId) return null;
 
-  const slot = (
+  return (
     <aside
-      ref={boxRef}
-      className={`${VARIANT_CLASS[variant]} ${slotId ? "ad-slot-live" : ""} ${className}`.trim()}
+      className={`${VARIANT_CLASS[variant]} ad-slot-live ${className}`.trim()}
       aria-label="Advertisement"
     >
-      <span className="ad-label">Advertisement</span>
-      {slotId && shown ? (
-        <ins
-          ref={insRef}
-          className="adsbygoogle"
-          style={{ display: "block", width: "100%" }}
-          data-ad-client={client}
-          data-ad-slot={slotId}
-          data-ad-format="auto"
-          data-full-width-responsive="true"
-          data-adtest={test ? "on" : undefined}
-        />
-      ) : (
-        <span className="ad-slot-fill" aria-hidden="true" />
-      )}
+      <ins
+        ref={insRef}
+        className="adsbygoogle"
+        data-ad-client={client}
+        data-ad-slot={slotId}
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+        data-adtest={test ? "on" : undefined}
+      />
     </aside>
   );
-
-  return slot;
 }
