@@ -9,10 +9,10 @@ const FW = HERO_FRAME_WIDTH;
 const FH = HERO_FRAME_HEIGHT;
 const pct = (px: number, base: number) => `${(px / base) * 100}%`;
 
-/** Real AdSense sizes: 300×600, 300×250, 728×90. */
-const LEFT = { left: 48, top: 150, width: 300, height: 600 } as const;
-const RIGHT = { right: 48, top: 220, width: 300, height: 250 } as const;
-const BAR = { left: 780, bottom: 100, width: 728, height: 90 } as const;
+/** Side ads are shorter than a full 300×600 so they stay beside the hero, not over it. */
+const LEFT = { left: 56, top: 150, width: 260, height: 420 } as const;
+const RIGHT = { right: 56, top: 168, width: 260, height: 220 } as const;
+const BAR = { left: 780, bottom: 28, width: 728, height: 72 } as const;
 
 export function HeroAdsStack(): ReactElement | null {
   if (!areAdsEnabled()) return null;
@@ -40,7 +40,7 @@ export default function HeroAds(): ReactElement | null {
   return (
     <div className="pointer-events-none absolute inset-0 z-[8]" aria-label="Advertisements">
       <div
-        className="ad-frame pointer-events-auto absolute"
+        className="ad-frame pointer-events-auto absolute overflow-hidden"
         style={{
           left: pct(LEFT.left, FW),
           top: pct(LEFT.top, FH),
@@ -51,7 +51,7 @@ export default function HeroAds(): ReactElement | null {
         <AdSlot placement="heroLeft" className="ad-embedded" />
       </div>
       <div
-        className="ad-frame pointer-events-auto absolute"
+        className="ad-frame pointer-events-auto absolute overflow-hidden"
         style={{
           right: pct(RIGHT.right, FW),
           top: pct(RIGHT.top, FH),
@@ -62,7 +62,7 @@ export default function HeroAds(): ReactElement | null {
         <AdSlot placement="heroRight" className="ad-embedded" />
       </div>
       <div
-        className="ad-frame pointer-events-auto absolute"
+        className="ad-frame pointer-events-auto absolute overflow-hidden"
         style={{
           left: pct(BAR.left, FW),
           bottom: pct(BAR.bottom, FH),

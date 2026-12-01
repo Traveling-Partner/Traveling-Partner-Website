@@ -58,16 +58,19 @@ export default function AdSlot({ placement, className = "" }: AdSlotProps) {
         pushedRef.current = true;
         return;
       }
-      if (ins.offsetWidth < 2 || ins.offsetHeight < 2) return;
-      const rect = ins.getBoundingClientRect();
-      const near = rect.bottom > -240 && rect.top < window.innerHeight + 240;
-      if (!near) return;
+      if (ins.offsetWidth < 2 || ins.offsetHeight < 2) {
+        if (tries < 20) {
+          tries += 1;
+          window.setTimeout(push, 300);
+        }
+        return;
+      }
       try {
         window.adsbygoogle = window.adsbygoogle || [];
         window.adsbygoogle.push({});
         pushedRef.current = true;
       } catch {
-        if (tries < 15) {
+        if (tries < 20) {
           tries += 1;
           window.setTimeout(push, 400);
         }
@@ -78,11 +81,13 @@ export default function AdSlot({ placement, className = "" }: AdSlotProps) {
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) push();
       },
-      { rootMargin: "240px 0px" }
+      { rootMargin: "600px 0px" }
     );
     observer.observe(ins);
+    const timer = window.setTimeout(push, 250);
     return () => {
       stopped = true;
+      window.clearTimeout(timer);
       observer.disconnect();
     };
   }, [allowed, shown, slotId]);
@@ -100,11 +105,7 @@ export default function AdSlot({ placement, className = "" }: AdSlotProps) {
         <ins
           ref={insRef}
           className="adsbygoogle"
-          style={{
-            display: "block",
-            width: "100%",
-            ...(variant === "banner" ? { height: "100%" } : {}),
-          }}
+          style={{ display: "block", width: "100%" }}
           data-ad-client={client}
           data-ad-slot={slotId}
           data-ad-format="auto"
