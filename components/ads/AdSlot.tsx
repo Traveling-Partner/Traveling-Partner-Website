@@ -14,6 +14,9 @@ type AdSlotProps = {
   className?: string;
 };
 
+/** Boxes already handed to Google, so a remount or a strict-mode rerun never asks twice. */
+const requestedUnits = new WeakSet<HTMLElement>();
+
 const VARIANT_CLASS: Record<AdVariant, string> = {
   rect: "ad-slot ad-rect",
   banner: "ad-slot ad-banner",
@@ -26,7 +29,6 @@ export default function AdSlot({ placement, className = "" }: AdSlotProps) {
   const allowed = isAdsAllowedPath(pathname);
   const { variant, client, slotId, test } = getAdPlacement(placement);
   const insRef = useRef<HTMLModElement | null>(null);
-  const pushedRef = useRef(false);
 
   useEffect(() => {
     if (!allowed || !slotId) return;
@@ -34,53 +36,56 @@ export default function AdSlot({ placement, className = "" }: AdSlotProps) {
     if (!ins) return;
 
     let stopped = false;
-    let tries = 0;
-
-    const retry = (wait: number) => {
-      if (tries < 150) {
-        tries += 1;
-        window.setTimeout(push, wait);
-      }
-    };
+    let timer = 0;
+    let observer: ResizeObserver | null = null;
 
     const push = () => {
-      if (stopped || pushedRef.current) return;
-      if (ins.getAttribute("data-adsbygoogle-status")) {
-        pushedRef.current = true;
+      if (stopped) return;
+      if (requestedUnits.has(ins) || ins.getAttribute("data-adsbygoogle-status")) {
+        observer?.disconnect();
+        if (timer) window.clearInterval(timer);
         return;
       }
-      // push() fills the next uninitialized unit in document order.
-      // Only our units count. A hidden auto-ad tag must not take the turn.
-      const next = document.querySelector(
-        "ins.adsbygoogle[data-ad-slot]:not([data-adsbygoogle-status])",
-      );
-      const wideEnough = ins.offsetWidth >= 50 && ins.offsetHeight >= 40;
-      if (next === ins && !wideEnough && tries >= 30) {
-        ins.setAttribute("data-ad-status", "unfilled");
-        ins.setAttribute("data-adsbygoogle-status", "done");
-        pushedRef.current = true;
-        return;
-      }
-      if (next !== ins || !wideEnough) {
-        retry(100);
-        return;
-      }
+      // Google measures the box when it takes the request. Wait for a real size.
+      // A box that stays too small just waits here; it does not hold up other ads.
+      if (ins.offsetWidth < 50 || ins.offsetHeight < 40) return;
+      observer?.disconnect();
+      if (timer) window.clearInterval(timer);
+      requestedUnits.add(ins);
       try {
+        // `element` ties this request to this exact box. A bare push({}) fills
+        // whichever empty box comes first in the page at the moment the script
+        // runs, so a box rendered later (hero ads appear after hydration) could
+        // take another box's request and leave it, and every ad after it, empty.
         window.adsbygoogle = window.adsbygoogle || [];
-        window.adsbygoogle.push({});
-        pushedRef.current = true;
+        window.adsbygoogle.push({ element: ins });
       } catch {
-        retry(200);
+        requestedUnits.delete(ins);
       }
     };
 
-    let frame = 0;
-    frame = window.requestAnimationFrame(() => {
-      frame = window.requestAnimationFrame(push);
-    });
+    // Effects run after the box is in the page, and reading offsetWidth forces
+    // layout, so the size is real here. Ask right away instead of waiting a frame.
+    push();
+    if (!requestedUnits.has(ins)) {
+      if (typeof ResizeObserver !== "undefined") {
+        observer = new ResizeObserver(() => push());
+        observer.observe(ins);
+      }
+      // Short fallback for browsers without ResizeObserver. After that the
+      // observer alone picks the box up whenever it gets a real size.
+      let ticks = 0;
+      timer = window.setInterval(() => {
+        ticks += 1;
+        if (ticks > 40) window.clearInterval(timer);
+        else push();
+      }, 250);
+    }
+
     return () => {
       stopped = true;
-      window.cancelAnimationFrame(frame);
+      if (timer) window.clearInterval(timer);
+      observer?.disconnect();
     };
   }, [allowed, slotId, pathname]);
 
