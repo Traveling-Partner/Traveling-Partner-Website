@@ -33,19 +33,24 @@ export default function BlogArticleBody({ html, className = "" }: BlogArticleBod
   const middleIndex =
     showMiddle && blocks.length >= 6 ? Math.floor(blocks.length / 2) : -1;
 
+  let placed = false;
+
   return (
     <div className={className}>
-      {blocks.map((block, index) => (
-        <div key={`blog-block-${index}`}>
-          <div dangerouslySetInnerHTML={{ __html: block }} />
-          {index === afterSecondIndex ? (
-            <AdSlot placement="blogArticle" />
-          ) : null}
-          {index === middleIndex && index !== afterSecondIndex ? (
-            <AdSlot placement="blogArticle" />
-          ) : null}
-        </div>
-      ))}
+      {blocks.map((block, index) => {
+        const showAd =
+          !placed &&
+          (index === afterSecondIndex ||
+            (afterSecondIndex < 0 && index === middleIndex));
+        if (showAd) placed = true;
+        return (
+          <div key={`blog-block-${index}`}>
+            <div dangerouslySetInnerHTML={{ __html: block }} />
+            {showAd ? <AdSlot placement="blogArticle" /> : null}
+          </div>
+        );
+      })}
+      {placed ? null : <AdSlot placement="blogArticle" />}
     </div>
   );
 }

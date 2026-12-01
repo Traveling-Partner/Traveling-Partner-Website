@@ -18,7 +18,8 @@ export type AdPlacement =
   | "homeC"
   | "service1"
   | "service2"
-  | "blogInfeed"
+  | "blogList1"
+  | "blogList2"
   | "blogArticle"
   | "blogSidebar"
   | "blogFeatured"
@@ -34,7 +35,8 @@ const PLACEMENT_VARIANT: Record<AdPlacement, AdVariant> = {
   homeC: "banner",
   service1: "banner",
   service2: "banner",
-  blogInfeed: "infeed",
+  blogList1: "infeed",
+  blogList2: "infeed",
   blogArticle: "rect",
   blogSidebar: "sidebar",
   blogFeatured: "infeed",
@@ -43,6 +45,25 @@ const PLACEMENT_VARIANT: Record<AdPlacement, AdVariant> = {
   heroBanner: "banner",
   help: "rect",
   tourism: "rect",
+};
+
+/** Units the social team created. One number is never used twice on the same page. */
+const SLOT_DEFAULTS: Record<AdPlacement, string> = {
+  heroLeft: "7637768005",
+  heroRight: "3121093447",
+  heroBanner: "1790544956",
+  homeA: "1616440083",
+  homeB: "3492628532",
+  homeC: "2402908140",
+  service1: "4051031735",
+  service2: "2626269426",
+  blogList1: "9494930108",
+  blogList2: "3123807925",
+  blogArticle: "8181848430",
+  blogSidebar: "9702813667",
+  blogFeatured: "2912054938",
+  help: "7916969603",
+  tourism: "4997281894",
 };
 
 declare global {
@@ -76,36 +97,44 @@ export function isAdSenseTest(): boolean {
   return ["1", "true", "on", "yes"].includes(value.trim().toLowerCase());
 }
 
+function envSlot(value: string | undefined, fallback: string): string {
+  const fromEnv = (value ?? "").trim();
+  return fromEnv || fallback;
+}
+
 function slotIdFor(placement: AdPlacement): string {
+  const fallback = SLOT_DEFAULTS[placement];
   switch (placement) {
     case "homeA":
-      return (process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME_A ?? "").trim();
+      return envSlot(process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME_A, fallback);
     case "homeB":
-      return (process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME_B ?? "").trim();
+      return envSlot(process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME_B, fallback);
     case "homeC":
-      return (process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME_C ?? "").trim();
+      return envSlot(process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME_C, fallback);
     case "service1":
-      return (process.env.NEXT_PUBLIC_ADSENSE_SLOT_SERVICE_1 ?? "").trim();
+      return envSlot(process.env.NEXT_PUBLIC_ADSENSE_SLOT_SERVICE_1, fallback);
     case "service2":
-      return (process.env.NEXT_PUBLIC_ADSENSE_SLOT_SERVICE_2 ?? "").trim();
-    case "blogInfeed":
-      return (process.env.NEXT_PUBLIC_ADSENSE_SLOT_BLOG_INFEED ?? "").trim();
+      return envSlot(process.env.NEXT_PUBLIC_ADSENSE_SLOT_SERVICE_2, fallback);
+    case "blogList1":
+      return envSlot(process.env.NEXT_PUBLIC_ADSENSE_SLOT_BLOG_LIST_1, fallback);
+    case "blogList2":
+      return envSlot(process.env.NEXT_PUBLIC_ADSENSE_SLOT_BLOG_LIST_2, fallback);
     case "blogArticle":
-      return (process.env.NEXT_PUBLIC_ADSENSE_SLOT_BLOG_ARTICLE ?? "").trim();
+      return envSlot(process.env.NEXT_PUBLIC_ADSENSE_SLOT_BLOG_ARTICLE, fallback);
     case "blogSidebar":
-      return (process.env.NEXT_PUBLIC_ADSENSE_SLOT_BLOG_SIDEBAR ?? "").trim();
+      return envSlot(process.env.NEXT_PUBLIC_ADSENSE_SLOT_BLOG_SIDEBAR, fallback);
     case "blogFeatured":
-      return (process.env.NEXT_PUBLIC_ADSENSE_SLOT_BLOG_FEATURED ?? "").trim();
+      return envSlot(process.env.NEXT_PUBLIC_ADSENSE_SLOT_BLOG_FEATURED, fallback);
     case "heroLeft":
-      return (process.env.NEXT_PUBLIC_ADSENSE_SLOT_HERO_LEFT ?? "").trim();
+      return envSlot(process.env.NEXT_PUBLIC_ADSENSE_SLOT_HERO_LEFT, fallback);
     case "heroRight":
-      return (process.env.NEXT_PUBLIC_ADSENSE_SLOT_HERO_RIGHT ?? "").trim();
+      return envSlot(process.env.NEXT_PUBLIC_ADSENSE_SLOT_HERO_RIGHT, fallback);
     case "heroBanner":
-      return (process.env.NEXT_PUBLIC_ADSENSE_SLOT_HERO_BANNER ?? "").trim();
+      return envSlot(process.env.NEXT_PUBLIC_ADSENSE_SLOT_HERO_BANNER, fallback);
     case "help":
-      return (process.env.NEXT_PUBLIC_ADSENSE_SLOT_HELP ?? "").trim();
+      return envSlot(process.env.NEXT_PUBLIC_ADSENSE_SLOT_HELP, fallback);
     case "tourism":
-      return (process.env.NEXT_PUBLIC_ADSENSE_SLOT_TOURISM ?? "").trim();
+      return envSlot(process.env.NEXT_PUBLIC_ADSENSE_SLOT_TOURISM, fallback);
     default:
       return "";
   }

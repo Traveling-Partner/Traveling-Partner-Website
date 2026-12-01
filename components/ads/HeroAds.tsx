@@ -22,7 +22,7 @@ export function HeroAdsStack(): ReactElement | null {
       <div className="ad-frame h-[100px] w-full">
         <AdSlot placement="heroBanner" className="ad-embedded" />
       </div>
-      <div className="ad-frame grid w-full grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="ad-frame grid w-full grid-cols-1 gap-3">
         <div className="ad-frame h-[250px] w-full">
           <AdSlot placement="heroLeft" className="ad-embedded" />
         </div>

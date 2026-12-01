@@ -28,58 +28,75 @@ export default function AdSlot({ placement, className = "" }: AdSlotProps) {
   const boxRef = useRef<HTMLElement | null>(null);
   const insRef = useRef<HTMLModElement | null>(null);
   const pushedRef = useRef(false);
-  const [visible, setVisible] = useState(false);
+  const [shown, setShown] = useState(false);
 
   useEffect(() => {
-    if (!allowed) return;
+    if (!allowed || !slotId) return;
     const node = boxRef.current;
     if (!node) return;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
+    const update = () => {
+      setShown(node.offsetWidth > 1 && node.offsetHeight > 1);
+    };
+    update();
+    const resize = new ResizeObserver(update);
+    resize.observe(node);
+    return () => resize.disconnect();
+  }, [allowed, slotId]);
+
+  useEffect(() => {
+    if (!allowed || !slotId || !shown || pushedRef.current) return;
+    const ins = insRef.current;
+    if (!ins) return;
+
+    let stopped = false;
+    let tries = 0;
+
+    const push = () => {
+      if (stopped || pushedRef.current) return;
+      if (ins.getAttribute("data-ad-status") || ins.getAttribute("data-adsbygoogle-status")) {
+        pushedRef.current = true;
+        return;
+      }
+      if (ins.offsetWidth < 2 || ins.offsetHeight < 2) return;
+      const rect = ins.getBoundingClientRect();
+      const near = rect.bottom > -240 && rect.top < window.innerHeight + 240;
+      if (!near) return;
+      try {
+        window.adsbygoogle = window.adsbygoogle || [];
+        window.adsbygoogle.push({});
+        pushedRef.current = true;
+      } catch {
+        if (tries < 15) {
+          tries += 1;
+          window.setTimeout(push, 400);
         }
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) push();
       },
       { rootMargin: "240px 0px" }
     );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [allowed]);
-
-  useEffect(() => {
-    if (!allowed || !visible || !slotId || pushedRef.current) return;
-    const ins = insRef.current;
-    if (!ins || ins.getAttribute("data-ad-status")) return;
-    try {
-      window.adsbygoogle = window.adsbygoogle || [];
-      window.adsbygoogle.push({});
-      pushedRef.current = true;
-    } catch {
-      /* AdSense script may still be loading */
-    }
-  }, [allowed, visible, slotId]);
+    observer.observe(ins);
+    return () => {
+      stopped = true;
+      observer.disconnect();
+    };
+  }, [allowed, shown, slotId]);
 
   if (!allowed) return null;
-
-  const adFormat =
-    variant === "banner"
-      ? "horizontal"
-      : variant === "infeed"
-        ? "fluid"
-        : variant === "sidebar"
-          ? "rectangle"
-          : "rectangle";
 
   const slot = (
     <aside
       ref={boxRef}
-      className={`${VARIANT_CLASS[variant]} ${className}`.trim()}
+      className={`${VARIANT_CLASS[variant]} ${slotId ? "ad-slot-live" : ""} ${className}`.trim()}
       aria-label="Advertisement"
     >
       <span className="ad-label">Advertisement</span>
-      {slotId && visible ? (
+      {slotId && shown ? (
         <ins
           ref={insRef}
           className="adsbygoogle"
@@ -90,8 +107,8 @@ export default function AdSlot({ placement, className = "" }: AdSlotProps) {
           }}
           data-ad-client={client}
           data-ad-slot={slotId}
-          data-ad-format={adFormat}
-          data-full-width-responsive={variant === "sidebar" ? "false" : "true"}
+          data-ad-format="auto"
+          data-full-width-responsive="true"
           data-adtest={test ? "on" : undefined}
         />
       ) : (

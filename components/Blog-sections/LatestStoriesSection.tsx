@@ -231,8 +231,8 @@ export default function LatestStoriesSection({
 
         <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           <AdSlot
-            key="blog-infeed-first"
-            placement="blogInfeed"
+            key="blog-list-1"
+            placement="blogList1"
             className="h-full"
           />
           {sortedBlogs.map((blog, index) => (
@@ -244,8 +244,8 @@ export default function LatestStoriesSection({
             />
           ))}
           <AdSlot
-            key="blog-infeed-last"
-            placement="blogInfeed"
+            key="blog-list-2"
+            placement="blogList2"
             className="h-full"
           />
         </div>

@@ -424,7 +424,6 @@ export default function BlogDetailBody({
                 </SocialIconButton>
               </div>
             </div>
-            <AdSlot placement="blogArticle" />
           </article>
 
           <div ref={sidebarColRef} className="relative min-h-[1px] order-last lg:order-none">
