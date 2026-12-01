@@ -1,22 +1,20 @@
 "use client";
 
-import { useEffect, useState, type ReactElement } from "react";
+import { useSyncExternalStore, type ReactElement } from "react";
 import { areAdsEnabled } from "@/lib/ads/config";
 import { HeroAdsStack } from "@/components/ads/HeroAds";
 import AdSlot from "@/components/ads/AdSlot";
 
 function useMediaQuery(query: string): boolean {
-  const [matches, setMatches] = useState(false);
-
-  useEffect(() => {
-    const media = window.matchMedia(query);
-    const update = () => setMatches(media.matches);
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, [query]);
-
-  return matches;
+  return useSyncExternalStore(
+    (onChange) => {
+      const media = window.matchMedia(query);
+      media.addEventListener("change", onChange);
+      return () => media.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia(query).matches,
+    () => false,
+  );
 }
 
 type Side = "left" | "right";
@@ -29,7 +27,7 @@ export function BlogHeroSideAd({ side }: { side: Side }): ReactElement | null {
 
   return (
     <aside
-      className={`ad-frame relative lg:block ${
+      className={`ad-frame relative w-[200px] lg:block ${
         isLeft ? "self-start lg:col-start-1" : "lg:col-start-3 lg:mt-8"
       }`}
       aria-label="Advertisement"

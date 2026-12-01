@@ -1603,53 +1603,18 @@ img {
 }
 
 /*
-  Ad markup stays in the page. A box is shown only after AdSense
-  sets data-ad-status="filled". Empty units collapse. A unit that
-  is still loading keeps its size and stays invisible, because
-  Google will not paint an ad inside display:none.
+  Google skips a unit that is width 0 or display:none, so every slot
+  stays in the page at a real width on first paint. Hide it only after
+  AdSense marks that unit unfilled.
 */
-.ad-slot:not(.ad-slot-live),
+.ad-slot .adsbygoogle {
+  display: block;
+  width: 100%;
+}
+
 .ad-slot-live:has(.adsbygoogle[data-ad-status="unfilled"]),
-.ad-frame:not(:has(.ad-slot-live)),
-.ad-frame:has(.adsbygoogle[data-ad-status="unfilled"]):not(:has(.adsbygoogle[data-ad-status="filled"])) {
+.ad-frame:has(.adsbygoogle[data-ad-status="unfilled"]):not(:has(.adsbygoogle:not([data-ad-status="unfilled"]))) {
   display: none !important;
-}
-
-/* Keep a measurable box for Google without leaving a gap in the page. */
-.ad-slot-live:not(:has(.adsbygoogle[data-ad-status="filled"])),
-.ad-frame:not(:has(.adsbygoogle[data-ad-status="filled"])) {
-  position: absolute !important;
-  width: 0 !important;
-  height: 0 !important;
-  min-height: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  overflow: visible !important;
-  border: 0 !important;
-  background: transparent !important;
-  pointer-events: none !important;
-}
-
-.ad-banner.ad-slot-live:not(:has(.adsbygoogle[data-ad-status="filled"])) .adsbygoogle {
-  position: absolute !important;
-  top: 0;
-  left: 0;
-  width: min(100vw, 970px) !important;
-  height: 90px !important;
-  min-height: 90px !important;
-  opacity: 0 !important;
-}
-
-.ad-sidebar.ad-slot-live:not(:has(.adsbygoogle[data-ad-status="filled"])) .adsbygoogle,
-.ad-rect.ad-slot-live:not(:has(.adsbygoogle[data-ad-status="filled"])) .adsbygoogle,
-.ad-infeed.ad-slot-live:not(:has(.adsbygoogle[data-ad-status="filled"])) .adsbygoogle {
-  position: absolute !important;
-  top: 0;
-  left: 0;
-  width: 336px !important;
-  height: 280px !important;
-  min-height: 280px !important;
-  opacity: 0 !important;
 }
 
 .ad-slot-live:has(.adsbygoogle[data-ad-status="filled"]),
@@ -1676,6 +1641,22 @@ img {
   overflow: hidden !important;
   background: transparent !important;
   pointer-events: auto !important;
+}
+
+/* Home hero side ads: stay below the header and a little narrower than the creative. */
+.ad-frame.ad-hero-side.absolute:has(.adsbygoogle[data-ad-status="filled"]) {
+  width: min(250px, 12%) !important;
+  max-width: 250px !important;
+  height: auto !important;
+  max-height: 380px !important;
+  overflow: hidden !important;
+}
+
+.ad-frame.ad-hero-side.absolute:has(.adsbygoogle[data-ad-status="filled"]) .adsbygoogle,
+.ad-frame.ad-hero-side.absolute:has(.adsbygoogle[data-ad-status="filled"]) iframe {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
 }
 
 .ad-slot-live:has(.adsbygoogle[data-ad-status="filled"]) .adsbygoogle {

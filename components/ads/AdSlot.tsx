@@ -50,15 +50,19 @@ export default function AdSlot({ placement, className = "" }: AdSlotProps) {
         return;
       }
       // push() fills the next uninitialized unit in document order.
+      // Only our units count. A hidden auto-ad tag must not take the turn.
       const next = document.querySelector(
-        "ins.adsbygoogle:not([data-adsbygoogle-status])",
+        "ins.adsbygoogle[data-ad-slot]:not([data-adsbygoogle-status])",
       );
-      if (next !== ins) {
-        retry(200);
+      const wideEnough = ins.offsetWidth >= 50 && ins.offsetHeight >= 40;
+      if (next === ins && !wideEnough && tries >= 30) {
+        ins.setAttribute("data-ad-status", "unfilled");
+        ins.setAttribute("data-adsbygoogle-status", "done");
+        pushedRef.current = true;
         return;
       }
-      if (ins.offsetWidth < 20 || ins.offsetHeight < 20) {
-        retry(200);
+      if (next !== ins || !wideEnough) {
+        retry(100);
         return;
       }
       try {
@@ -66,17 +70,23 @@ export default function AdSlot({ placement, className = "" }: AdSlotProps) {
         window.adsbygoogle.push({});
         pushedRef.current = true;
       } catch {
-        retry(300);
+        retry(200);
       }
     };
 
-    push();
+    let frame = 0;
+    frame = window.requestAnimationFrame(() => {
+      frame = window.requestAnimationFrame(push);
+    });
     return () => {
       stopped = true;
+      window.cancelAnimationFrame(frame);
     };
   }, [allowed, slotId, pathname]);
 
   if (!allowed || !slotId) return null;
+
+  const embedded = className.includes("ad-embedded");
 
   return (
     <aside
@@ -86,6 +96,15 @@ export default function AdSlot({ placement, className = "" }: AdSlotProps) {
       <ins
         ref={insRef}
         className="adsbygoogle"
+        style={
+          embedded
+            ? { display: "block", width: "100%", height: "100%", minHeight: 50 }
+            : {
+                display: "block",
+                width: "100%",
+                minHeight: variant === "banner" ? 90 : 250,
+              }
+        }
         data-ad-client={client}
         data-ad-slot={slotId}
         data-ad-format="auto"
