@@ -36,19 +36,12 @@ export function HeroAdsStack({
   const compact = useMediaQuery(query);
   if (!areAdsEnabled() || !compact) return null;
 
+  // Phones and tablets: one short banner under the hero text. Hero Left and
+  // Hero Right are side rails; with no side space they stacked into a column of
+  // full-screen squares above the hero image, so they stay desktop-only.
   return (
-    <div className="ad-frame flex w-full max-w-full flex-col gap-3" aria-label="Advertisements">
-      <div className="ad-frame w-full">
-        <AdSlot placement="heroBanner" className="ad-embedded" />
-      </div>
-      <div className="ad-frame grid w-full grid-cols-1 gap-3">
-        <div className="ad-frame w-full">
-          <AdSlot placement="heroLeft" className="ad-embedded" />
-        </div>
-        <div className="ad-frame w-full">
-          <AdSlot placement="heroRight" className="ad-embedded" />
-        </div>
-      </div>
+    <div className="ad-frame w-full max-w-full" aria-label="Advertisement">
+      <AdSlot placement="heroBanner" className="ad-embedded" format="horizontal" />
     </div>
   );
 }

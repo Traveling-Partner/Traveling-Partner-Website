@@ -12,6 +12,8 @@ import {
 type AdSlotProps = {
   placement: AdPlacement;
   className?: string;
+  /** AdSense `data-ad-format`. "auto" lets Google pick; "horizontal" keeps it a short banner. */
+  format?: "auto" | "horizontal" | "rectangle";
 };
 
 /** Boxes already handed to Google, so a remount or a strict-mode rerun never asks twice. */
@@ -24,7 +26,7 @@ const VARIANT_CLASS: Record<AdVariant, string> = {
   infeed: "ad-slot ad-infeed",
 };
 
-export default function AdSlot({ placement, className = "" }: AdSlotProps) {
+export default function AdSlot({ placement, className = "", format = "auto" }: AdSlotProps) {
   const pathname = usePathname();
   const allowed = isAdsAllowedPath(pathname);
   const { variant, client, slotId, test } = getAdPlacement(placement);
@@ -92,6 +94,12 @@ export default function AdSlot({ placement, className = "" }: AdSlotProps) {
   if (!allowed || !slotId) return null;
 
   const embedded = className.includes("ad-embedded");
+  // On phones Google can widen a full-width-responsive ad to the whole screen by
+  // pulling it out of its column with a negative margin. Only section banners
+  // already span the screen; anything inside a padded column or card would be
+  // clipped by its wrapper, so those stay inside their column. Phones only:
+  // desktop ignores this attribute.
+  const fullWidthResponsive = variant === "banner" && !embedded;
 
   return (
     <aside
@@ -112,8 +120,8 @@ export default function AdSlot({ placement, className = "" }: AdSlotProps) {
         }
         data-ad-client={client}
         data-ad-slot={slotId}
-        data-ad-format="auto"
-        data-full-width-responsive="true"
+        data-ad-format={format}
+        data-full-width-responsive={fullWidthResponsive ? "true" : "false"}
         data-adtest={test ? "on" : undefined}
       />
     </aside>
