@@ -1,22 +1,20 @@
 "use client";
 
-import { useEffect, useState, type ReactElement } from "react";
+import { useSyncExternalStore, type ReactElement } from "react";
 import { HERO_FRAME_HEIGHT, HERO_FRAME_WIDTH } from "@/lib/heroBackground";
 import { areAdsEnabled } from "@/lib/ads/config";
 import AdSlot from "@/components/ads/AdSlot";
 
 function useMediaQuery(query: string): boolean {
-  const [matches, setMatches] = useState(false);
-
-  useEffect(() => {
-    const media = window.matchMedia(query);
-    const update = () => setMatches(media.matches);
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, [query]);
-
-  return matches;
+  return useSyncExternalStore(
+    (onChange) => {
+      const media = window.matchMedia(query);
+      media.addEventListener("change", onChange);
+      return () => media.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia(query).matches,
+    () => false,
+  );
 }
 
 const FW = HERO_FRAME_WIDTH;
