@@ -355,6 +355,22 @@ html {
   pointer-events: none;
 }
 
+/* Orbit center uses the real loader, including its pulse, even when
+   the rest of the page reduces motion. */
+.tp-loader-live .tp-loader-ring {
+  animation: none !important;
+  transform: none !important;
+}
+
+.tp-loader-live .tp-loader-logo {
+  animation: tp-loader-logo 8s infinite !important;
+}
+
+.tp-loader-live .tp-loader-badge {
+  animation: none !important;
+  transform: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tp-loader-ring,
   .tp-loader-logo,
