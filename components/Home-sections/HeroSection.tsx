@@ -320,10 +320,10 @@ export default function HeroSection(): React.ReactElement {
             </div>
 
             <div
-              className="absolute z-[2] [container-type:size]"
+              className="absolute z-[12] [container-type:size]"
               style={{
-                right: pct(93.73, FW),
-                bottom: pct(100, FH),
+                left: pct(930.91, FW),
+                top: pct(916, FH),
                 width: pct(267.09, FW),
                 height: pct(81.45, FH),
               }}
