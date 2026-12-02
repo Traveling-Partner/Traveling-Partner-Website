@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import {
   getAdPlacement,
@@ -29,11 +29,23 @@ const VARIANT_CLASS: Record<AdVariant, string> = {
   infeed: "ad-slot ad-infeed",
 };
 
+/** First request + up to 3 remount retries. */
+const MAX_ATTEMPTS = 4;
+const FINAL_ATTEMPT = MAX_ATTEMPTS - 1;
+const FILL_TIMEOUT_MS = 5000;
+const RETRY_DELAYS_MS = [1000, 2000, 3000] as const;
+const STATUS_POLL_MS = 500;
+
 export default function AdSlot({ placement, className = "", format = "auto" }: AdSlotProps) {
   const pathname = usePathname();
   const allowed = isAdsAllowedPath(pathname);
   const { variant, client, slotId, test } = getAdPlacement(placement);
   const insRef = useRef<HTMLModElement | null>(null);
+  const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    setAttempt(0);
+  }, [pathname, slotId]);
 
   useEffect(() => {
     if (!allowed || !slotId) return;
@@ -41,21 +53,102 @@ export default function AdSlot({ placement, className = "", format = "auto" }: A
     if (!ins) return;
 
     let stopped = false;
-    let timer = 0;
-    let observer: ResizeObserver | null = null;
+    let sizeTimer = 0;
+    let fillTimer = 0;
+    let retryTimer = 0;
+    let pollTimer = 0;
+    let sizeObserver: ResizeObserver | null = null;
+    let statusObserver: MutationObserver | null = null;
+    let retryScheduled = false;
+
+    const clearSizeWatch = () => {
+      sizeObserver?.disconnect();
+      sizeObserver = null;
+      if (sizeTimer) {
+        window.clearInterval(sizeTimer);
+        sizeTimer = 0;
+      }
+    };
+
+    const clearStatusWatch = () => {
+      statusObserver?.disconnect();
+      statusObserver = null;
+      if (fillTimer) {
+        window.clearTimeout(fillTimer);
+        fillTimer = 0;
+      }
+      if (pollTimer) {
+        window.clearInterval(pollTimer);
+        pollTimer = 0;
+      }
+    };
+
+    const markUnfilled = () => {
+      if (!ins.getAttribute("data-ad-status")) {
+        ins.setAttribute("data-ad-status", "unfilled");
+      }
+    };
+
+    const scheduleRetry = () => {
+      if (stopped || retryScheduled) return;
+      if (attempt >= FINAL_ATTEMPT) {
+        markUnfilled();
+        clearStatusWatch();
+        return;
+      }
+      retryScheduled = true;
+      clearStatusWatch();
+      clearSizeWatch();
+      const delay = RETRY_DELAYS_MS[attempt] ?? RETRY_DELAYS_MS[RETRY_DELAYS_MS.length - 1];
+      retryTimer = window.setTimeout(() => {
+        if (!stopped) setAttempt((current) => current + 1);
+      }, delay);
+    };
+
+    const onFillOutcome = () => {
+      if (stopped) return;
+      const status = ins.getAttribute("data-ad-status");
+      if (status === "filled") {
+        clearStatusWatch();
+        return;
+      }
+      if (status === "unfilled") {
+        scheduleRetry();
+      }
+    };
+
+    const watchFill = () => {
+      clearStatusWatch();
+      statusObserver = new MutationObserver(onFillOutcome);
+      statusObserver.observe(ins, {
+        attributes: true,
+        attributeFilter: ["data-ad-status"],
+      });
+      // Poll as a backup — some fills update status without a reliable attribute mutation.
+      pollTimer = window.setInterval(onFillOutcome, STATUS_POLL_MS);
+      onFillOutcome();
+      fillTimer = window.setTimeout(() => {
+        if (stopped) return;
+        if (ins.getAttribute("data-ad-status") === "filled") return;
+        scheduleRetry();
+      }, FILL_TIMEOUT_MS);
+    };
 
     const push = () => {
       if (stopped) return;
+      // Already handed to Google (Strict Mode remount, or a prior push on this
+      // node). Re-attach the fill watcher so an unfilled result still retries;
+      // do not ask Google twice for the same DOM node.
       if (requestedUnits.has(ins) || ins.getAttribute("data-adsbygoogle-status")) {
-        observer?.disconnect();
-        if (timer) window.clearInterval(timer);
+        clearSizeWatch();
+        if (ins.getAttribute("data-ad-status") === "filled") return;
+        watchFill();
         return;
       }
       // Google measures the box when it takes the request. Wait for a real size.
       // A box that stays too small just waits here; it does not hold up other ads.
       if (ins.offsetWidth < 50 || ins.offsetHeight < 40) return;
-      observer?.disconnect();
-      if (timer) window.clearInterval(timer);
+      clearSizeWatch();
       requestedUnits.add(ins);
       try {
         // `element` ties this request to this exact box. A bare push({}) fills
@@ -64,35 +157,38 @@ export default function AdSlot({ placement, className = "", format = "auto" }: A
         // take another box's request and leave it, and every ad after it, empty.
         window.adsbygoogle = window.adsbygoogle || [];
         window.adsbygoogle.push({ element: ins });
+        watchFill();
       } catch {
         requestedUnits.delete(ins);
+        scheduleRetry();
       }
     };
 
     // Effects run after the box is in the page, and reading offsetWidth forces
     // layout, so the size is real here. Ask right away instead of waiting a frame.
     push();
-    if (!requestedUnits.has(ins)) {
+    if (!requestedUnits.has(ins) && !ins.getAttribute("data-adsbygoogle-status")) {
       if (typeof ResizeObserver !== "undefined") {
-        observer = new ResizeObserver(() => push());
-        observer.observe(ins);
+        sizeObserver = new ResizeObserver(() => push());
+        sizeObserver.observe(ins);
       }
       // Short fallback for browsers without ResizeObserver. After that the
       // observer alone picks the box up whenever it gets a real size.
       let ticks = 0;
-      timer = window.setInterval(() => {
+      sizeTimer = window.setInterval(() => {
         ticks += 1;
-        if (ticks > 40) window.clearInterval(timer);
+        if (ticks > 40) window.clearInterval(sizeTimer);
         else push();
       }, 250);
     }
 
     return () => {
       stopped = true;
-      if (timer) window.clearInterval(timer);
-      observer?.disconnect();
+      clearSizeWatch();
+      clearStatusWatch();
+      if (retryTimer) window.clearTimeout(retryTimer);
     };
-  }, [allowed, slotId, pathname]);
+  }, [allowed, slotId, pathname, attempt]);
 
   if (!allowed || !slotId) return null;
 
@@ -110,6 +206,7 @@ export default function AdSlot({ placement, className = "", format = "auto" }: A
       aria-label="Advertisement"
     >
       <ins
+        key={`${placement}-${attempt}`}
         ref={insRef}
         className="adsbygoogle"
         style={
@@ -123,6 +220,7 @@ export default function AdSlot({ placement, className = "", format = "auto" }: A
         }
         data-ad-client={client}
         data-ad-slot={slotId}
+        data-ad-attempt={String(attempt)}
         // "fixed": no format attributes, so Google fills exactly the box's CSS
         // size and never serves a creative taller than the card (no cropping).
         data-ad-format={format === "fixed" ? undefined : format}
