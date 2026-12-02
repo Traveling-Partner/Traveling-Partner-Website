@@ -7,8 +7,9 @@ import { fetchBlogDetailClient, fetchBlogListClient } from "@/lib/blogClientFetc
 import { isValidBlogId } from "@/lib/isValidBlogId";
 import { encodeMediaUrl } from "@/lib/encodeMediaUrl";
 import {
+  blogShareVersion,
   buildShareLinks,
-  getBlogCanonicalUrl,
+  getBlogShareUrl,
   toAbsoluteImageUrl,
 } from "@/lib/blogShare";
 import { optimizeCloudinaryImage } from "@/lib/cloudinaryImage";
@@ -182,7 +183,17 @@ export default function BlogDetailClient({
     );
   }
 
-  const shareUrl = getBlogCanonicalUrl(blog.id);
+  // Same canonical post URL plus ?v= (changes only when the title, description
+  // or cover changes), so WhatsApp builds a fresh preview instead of reusing
+  // one it cached for the bare URL. See getBlogShareUrl.
+  const shareUrl = getBlogShareUrl(
+    blog.id,
+    blogShareVersion(
+      blog.main_title,
+      blog.seoDescription || blog.description1,
+      blog.cover_image
+    )
+  );
   const shareImage = toAbsoluteImageUrl(blog.cover_image);
   const shareLinks = buildShareLinks(shareUrl, blog.main_title, shareImage);
 
