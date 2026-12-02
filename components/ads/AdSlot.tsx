@@ -12,8 +12,11 @@ import {
 type AdSlotProps = {
   placement: AdPlacement;
   className?: string;
-  /** AdSense `data-ad-format`. "auto" lets Google pick; "horizontal" keeps it a short banner. */
-  format?: "auto" | "horizontal" | "rectangle";
+  /**
+   * AdSense `data-ad-format`. "auto" lets Google pick; "horizontal" keeps it a
+   * short banner; "fixed" fills exactly the size the box is given in CSS.
+   */
+  format?: "auto" | "horizontal" | "rectangle" | "fixed";
 };
 
 /** Boxes already handed to Google, so a remount or a strict-mode rerun never asks twice. */
@@ -120,8 +123,12 @@ export default function AdSlot({ placement, className = "", format = "auto" }: A
         }
         data-ad-client={client}
         data-ad-slot={slotId}
-        data-ad-format={format}
-        data-full-width-responsive={fullWidthResponsive ? "true" : "false"}
+        // "fixed": no format attributes, so Google fills exactly the box's CSS
+        // size and never serves a creative taller than the card (no cropping).
+        data-ad-format={format === "fixed" ? undefined : format}
+        data-full-width-responsive={
+          format === "fixed" ? undefined : fullWidthResponsive ? "true" : "false"
+        }
         data-adtest={test ? "on" : undefined}
       />
     </aside>
