@@ -5,7 +5,8 @@ import { pageMetadata } from "@/lib/pageMetadata";
 export const metadata: Metadata = pageMetadata(
   "Delivery",
   "Send parcels across the city with live status updates.",
-  "/delivery"
+  "/delivery",
+  "delivery"
 );
 
 export default function DeliveryLayout({

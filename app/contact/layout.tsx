@@ -5,7 +5,8 @@ import { pageMetadata } from "@/lib/pageMetadata";
 export const metadata: Metadata = pageMetadata(
   "Contact Us",
   "Send a message to Traveling Partner. We're here for riders, drivers, and businesses.",
-  "/contact"
+  "/contact",
+  "contact"
 );
 
 export default function ContactLayout({

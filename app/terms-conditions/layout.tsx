@@ -5,7 +5,8 @@ import { pageMetadata } from "@/lib/pageMetadata";
 export const metadata: Metadata = pageMetadata(
   "Terms & Conditions",
   "The terms that apply when you use Traveling Partner.",
-  "/terms-conditions"
+  "/terms-conditions",
+  "legal"
 );
 
 export default function TermsLayout({
