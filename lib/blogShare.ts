@@ -24,6 +24,32 @@ export function getBlogCanonicalUrl(id: string | number): string {
   return `${getSiteUrl()}${getBlogPath(id)}`;
 }
 
+/**
+ * Short, stable fingerprint (FNV-1a, 8 hex chars) of what a link preview shows:
+ * title, description and cover. It changes only when one of those changes.
+ */
+export function blogShareVersion(...parts: Array<string | null | undefined>): string {
+  let hash = 0x811c9dc5;
+  for (const ch of parts.map((p) => String(p ?? "").trim()).join("\u0001")) {
+    hash ^= ch.codePointAt(0) ?? 0;
+    hash = Math.imul(hash, 0x01000193) >>> 0;
+  }
+  return hash.toString(16).padStart(8, "0");
+}
+
+/**
+ * URL put in share buttons: the canonical post URL plus ?v={version}.
+ * WhatsApp (and Facebook, LinkedIn, X…) cache a preview per exact URL, so a
+ * link first shared before its preview tags were fixed, or before the post
+ * was edited, keeps showing the old card. A new ?v= is a URL they have never
+ * seen, so they read the page again. The static host serves the same page for
+ * any query string, and og:url / canonical still point at /blog/{id}.
+ */
+export function getBlogShareUrl(id: string | number, version?: string): string {
+  const url = getBlogCanonicalUrl(id);
+  return version ? `${url}?v=${encodeURIComponent(version)}` : url;
+}
+
 export function toAbsoluteImageUrl(image: string | undefined): string | undefined {
   const src = String(image || "").trim();
   if (!src) return undefined;
