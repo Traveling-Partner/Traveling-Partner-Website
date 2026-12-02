@@ -1644,20 +1644,63 @@ img {
   pointer-events: auto !important;
 }
 
-/* Home hero side ads: stay below the header and a little narrower than the creative. */
-.ad-frame.ad-hero-side.absolute:has(.adsbygoogle[data-ad-status="filled"]) {
-  width: min(250px, 12%) !important;
-  max-width: 250px !important;
-  height: auto !important;
-  max-height: 380px !important;
-  overflow: hidden !important;
+/*
+  Home hero ad cards. Before Google answers, the card is an unpainted box that
+  only gives the ad its size, so nothing empty ever shows. Once an ad fills, the
+  card hugs the creative in a frosted white frame with the same shadow as the
+  hero's Active Drivers card. The creative itself is never cropped or rounded,
+  so Google's AdChoices badge stays fully visible.
+*/
+.ad-hero-card {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(6px, 0.625vw, 12px);
+  border: 1px solid transparent;
+  border-radius: clamp(14px, 1.15vw, 22px);
+  background: transparent;
+  line-height: 0;
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
 }
 
-.ad-frame.ad-hero-side.absolute:has(.adsbygoogle[data-ad-status="filled"]) .adsbygoogle,
-.ad-frame.ad-hero-side.absolute:has(.adsbygoogle[data-ad-status="filled"]) iframe {
-  width: 100% !important;
+.ad-hero-card:has(.adsbygoogle[data-ad-status="filled"]) {
+  width: auto !important;
+  height: auto !important;
+  border-color: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow:
+    0 23px 70px rgba(11, 11, 11, 0.1),
+    0 6px 17px rgba(11, 11, 11, 0.06);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+/* Google pins the box to the requested size; let it hug a smaller creative so the card does too. */
+.ad-hero-card .adsbygoogle[data-ad-status="filled"] {
+  width: max-content !important;
   max-width: 100% !important;
   height: auto !important;
+  min-height: 0 !important;
+}
+
+.ad-hero-card:has(.adsbygoogle[data-ad-status="unfilled"]) {
+  display: none !important;
+}
+
+/* Phone/tablet card sits in the hero text column instead of on the artwork. */
+.ad-hero-card--inline {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.ad-hero-card--inline:has(.adsbygoogle[data-ad-status="filled"]) {
+  width: fit-content !important;
+  max-width: 100%;
 }
 
 .ad-slot-live:has(.adsbygoogle[data-ad-status="filled"]) .adsbygoogle {

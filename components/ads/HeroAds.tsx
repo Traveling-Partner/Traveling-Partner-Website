@@ -21,12 +21,19 @@ const FW = HERO_FRAME_WIDTH;
 const FH = HERO_FRAME_HEIGHT;
 const pct = (px: number, base: number) => `${(px / base) * 100}%`;
 
-/** Side ads sit below the overlay header and stay narrower than a full 300px unit. */
-const LEFT = { left: 56, top: 230, width: 230, height: 380 } as const;
-const RIGHT = { right: 56, top: 230, width: 230, height: 220 } as const;
-const BAR = { left: 780, bottom: 28, width: 728, height: 72 } as const;
-const SIDE_TOP = `max(156px, ${pct(LEFT.top, FH)})`;
-const SIDE_WIDTH = `min(250px, ${pct(LEFT.width, FW)})`;
+/*
+  Desktop hero ad cards, in 1920x1136 hero-frame pixels so they scale with the
+  hero artwork. Each sits in space the hero content does not use:
+  - left: the column beside the man, above the active-drivers card
+  - right: under the menu, above "Every way"
+  - banner: bottom right, under the Explore Services button
+  Sizes are the card's outer box; the ad gets the box minus the card padding.
+*/
+const LEFT = { left: 56, top: 200, width: 248, height: 500 } as const;
+const RIGHT = { right: 40, top: 150, width: 312, height: 266 } as const;
+const BAR = { right: 56, bottom: 22, width: 620, height: 112 } as const;
+/** Keeps the top cards clear of the floating menu when the hero is scaled down. */
+const MENU_CLEARANCE = "124px";
 
 export function HeroAdsStack({
   query = "(max-width: 1023px)",
@@ -41,7 +48,9 @@ export function HeroAdsStack({
   // full-screen squares above the hero image, so they stay desktop-only.
   return (
     <div className="ad-frame w-full max-w-full" aria-label="Advertisement">
-      <AdSlot placement="heroBanner" className="ad-embedded" format="horizontal" />
+      <div className="ad-hero-card ad-hero-card--inline">
+        <AdSlot placement="heroBanner" className="ad-embedded" format="horizontal" />
+      </div>
     </div>
   );
 }
@@ -53,37 +62,37 @@ export default function HeroAds(): ReactElement | null {
   return (
     <div className="pointer-events-none absolute inset-0 z-[8]" aria-label="Advertisements">
       <div
-        className="ad-frame ad-hero-side pointer-events-auto absolute overflow-hidden"
+        className="ad-hero-card pointer-events-auto absolute"
         style={{
           left: pct(LEFT.left, FW),
-          top: SIDE_TOP,
-          width: SIDE_WIDTH,
+          top: `max(${MENU_CLEARANCE}, ${pct(LEFT.top, FH)})`,
+          width: pct(LEFT.width, FW),
           height: pct(LEFT.height, FH),
         }}
       >
-        <AdSlot placement="heroLeft" className="ad-embedded" />
+        <AdSlot placement="heroLeft" className="ad-embedded" format="fixed" />
       </div>
       <div
-        className="ad-frame ad-hero-side pointer-events-auto absolute overflow-hidden"
+        className="ad-hero-card pointer-events-auto absolute"
         style={{
           right: pct(RIGHT.right, FW),
-          top: SIDE_TOP,
-          width: SIDE_WIDTH,
+          top: `max(${MENU_CLEARANCE}, ${pct(RIGHT.top, FH)})`,
+          width: pct(RIGHT.width, FW),
           height: pct(RIGHT.height, FH),
         }}
       >
-        <AdSlot placement="heroRight" className="ad-embedded" />
+        <AdSlot placement="heroRight" className="ad-embedded" format="fixed" />
       </div>
       <div
-        className="ad-frame pointer-events-auto absolute overflow-hidden"
+        className="ad-hero-card pointer-events-auto absolute"
         style={{
-          left: pct(BAR.left, FW),
+          right: pct(BAR.right, FW),
           bottom: pct(BAR.bottom, FH),
           width: pct(BAR.width, FW),
           height: pct(BAR.height, FH),
         }}
       >
-        <AdSlot placement="heroBanner" className="ad-embedded" />
+        <AdSlot placement="heroBanner" className="ad-embedded" format="fixed" />
       </div>
     </div>
   );
