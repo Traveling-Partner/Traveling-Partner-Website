@@ -5,7 +5,8 @@ import { pageMetadata } from "@/lib/pageMetadata";
 export const metadata: Metadata = pageMetadata(
   "Blog",
   "Guides, travel advice, and updates from Traveling Partner.",
-  "/blog"
+  "/blog",
+  "blog"
 );
 
 export default function BlogLayout({

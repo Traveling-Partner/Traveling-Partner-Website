@@ -5,7 +5,8 @@ import { pageMetadata } from "@/lib/pageMetadata";
 export const metadata: Metadata = pageMetadata(
   "Out-of-town trips",
   "Book reliable intercity trips with Traveling Partner.",
-  "/trip"
+  "/trip",
+  "tourism"
 );
 
 export default function TripLayout({

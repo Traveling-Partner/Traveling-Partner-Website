@@ -145,9 +145,12 @@ export async function fetchBlogDetailById(
   const urls = [legacyBlogDetailApiUrl(id), blogDetailApiUrl(id)];
   for (const url of urls) {
     try {
+      // Only used at build time (app/blog/[id] metadata). "no-store" makes the
+      // static export treat the request as dynamic and throw, which silently
+      // left every post with the generic "Blog" title in its page data.
       const response = await fetch(url, {
         method: "GET",
-        cache: "no-store",
+        cache: "force-cache",
         headers: { Accept: "application/json" },
       });
       if (!response.ok) continue;

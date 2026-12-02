@@ -5,7 +5,8 @@ import { pageMetadata } from "@/lib/pageMetadata";
 export const metadata: Metadata = pageMetadata(
   "Privacy Policy",
   "How Traveling Partner collects, uses, and protects your information.",
-  "/privacy-policy"
+  "/privacy-policy",
+  "legal"
 );
 
 export default function PrivacyLayout({

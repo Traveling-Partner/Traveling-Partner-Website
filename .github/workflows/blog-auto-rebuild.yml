@@ -1,0 +1,91 @@
+# Rebuilds the live site when a blog post is published, unpublished or edited
+# in the CMS, so /blog/{id} gets its own link preview (title, description,
+# 1200x630 share image) without anyone touching the code.
+#
+# How it starts:
+#   - every 15 minutes (GitHub may delay scheduled runs by a few minutes);
+#   - instantly, if the CMS calls GitHub after a publish/update:
+#       POST https://api.github.com/repos/<owner>/<repo>/dispatches
+#       {"event_type": "blog-published"}
+#   - by hand from the Actions tab (Run workflow).
+#
+# It does nothing until two repository secrets are added
+# (Settings → Secrets and variables → Actions):
+#   DIGITALOCEAN_ACCESS_TOKEN  a DigitalOcean API token with write access to Apps
+#   DO_APP_ID                  the App Platform app id of traveling-partner-website
+
+name: Blog auto-rebuild
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  repository_dispatch:
+    types: [blog-published]
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Rebuild even if no blog changes are found"
+        type: boolean
+        default: false
+
+concurrency:
+  group: blog-auto-rebuild
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DO_TOKEN: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
+      DO_APP_ID: ${{ secrets.DO_APP_ID }}
+    steps:
+      - name: Check secrets
+        id: secrets
+        run: |
+          if [ -z "$DO_TOKEN" ] || [ -z "$DO_APP_ID" ]; then
+            echo "DIGITALOCEAN_ACCESS_TOKEN / DO_APP_ID not set — skipping."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.secrets.outputs.ready == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.secrets.outputs.ready == 'true'
+        with:
+          node-version: "22"
+
+      - name: Compare CMS posts with the live site
+        id: diff
+        if: steps.secrets.outputs.ready == 'true'
+        # If the CMS is briefly unreachable this step fails, nothing is deployed,
+        # and the next run tries again (no failure e-mail every 15 minutes).
+        continue-on-error: true
+        run: node scripts/blog-needs-rebuild.mjs
+
+      - name: Skip if a deployment is already running
+        id: busy
+        if: steps.secrets.outputs.ready == 'true' && (steps.diff.outputs.rebuild == 'true' || inputs.force)
+        run: |
+          app=$(curl -sf -H "Authorization: Bearer $DO_TOKEN" "https://api.digitalocean.com/v2/apps/$DO_APP_ID")
+          if echo "$app" | grep -q '"in_progress_deployment"'; then
+            echo "A deployment is already in progress — it will pick up the new posts."
+            echo "busy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "busy=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Trigger DigitalOcean deployment
+        if: steps.busy.outputs.busy == 'false'
+        run: |
+          curl -sf -X POST \
+            -H "Authorization: Bearer $DO_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d '{"force_build": true}' \
+            "https://api.digitalocean.com/v2/apps/$DO_APP_ID/deployments" \
+            | head -c 300
+          echo
+          echo "Deployment started."

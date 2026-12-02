@@ -1,12 +1,19 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/pageMetadata";
 import LiveTripHeader from "@/components/live-trip/LiveTripHeader";
 import RideLocationView from "@/components/ride-location/RideLocationView";
 import TripLoadingState from "@/components/live-trip/TripLoadingState";
 
+// Fixed, generic preview: the share token is read in the browser only, so no
+// rider, driver or location detail can reach a link preview.
 export const metadata: Metadata = {
-  title: "Live ride location — Traveling Partner",
-  description: "Follow a live Traveling Partner ride in real time. No login required.",
+  ...pageMetadata(
+    "Live ride location",
+    "Follow a live Traveling Partner ride in real time. No login required.",
+    "/ride-location",
+    "default"
+  ),
   robots: { index: false, follow: false },
 };
 

@@ -5,7 +5,8 @@ import { pageMetadata } from "@/lib/pageMetadata";
 export const metadata: Metadata = pageMetadata(
   "Help Center",
   "Find answers about rides, deliveries, payments, and trips with Traveling Partner.",
-  "/help"
+  "/help",
+  "help"
 );
 
 export default function HelpLayout({

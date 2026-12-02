@@ -51,6 +51,9 @@ jobs:
           echo "OG sample from $SAMPLE:"
           grep -E 'og:(title|image)' "$SAMPLE" | head -5
 
+      - name: Verify blog link previews (WhatsApp / Facebook / LinkedIn / X)
+        run: node scripts/verify-blog-og.mjs
+
       - uses: actions/upload-artifact@v4
         with:
           name: static-out

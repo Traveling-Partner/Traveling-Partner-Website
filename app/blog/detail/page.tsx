@@ -1,5 +1,5 @@
 import React, { Suspense } from "react";
-import BlogDetailClient from "../BlogDetailClient";
+import BlogDetailByQuery from "../BlogDetailByQuery";
 
 function BlogDetailFallback() {
   return (
@@ -16,7 +16,7 @@ function BlogDetailFallback() {
 export default function BlogDetailByQueryPage(): React.ReactElement {
   return (
     <Suspense fallback={<BlogDetailFallback />}>
-      <BlogDetailClient />
+      <BlogDetailByQuery />
     </Suspense>
   );
 }

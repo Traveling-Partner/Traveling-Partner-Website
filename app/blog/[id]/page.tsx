@@ -13,8 +13,14 @@ import {
   toAbsoluteImageUrl,
 } from "@/lib/blogShare";
 
-const DEFAULT_OG_IMAGE =
-  "https://res.cloudinary.com/duubabjk7/image/upload/v1715253815/tp-Imgs/logo/Footer-logo_hyzuc1.png";
+import { ogImageUrl, pageMetadata } from "@/lib/pageMetadata";
+
+/*
+  These tags are a first pass. scripts/inject-blog-og-tags.mjs runs after the
+  build and replaces them with the final set, including the optimised
+  1200x630 share image (out/og/blog/{id}.jpg).
+*/
+const DEFAULT_OG_IMAGE = ogImageUrl("blog");
 
 type PageProps = {
   params: Promise<{ id: string }>;
@@ -43,10 +49,12 @@ export async function generateMetadata({
   const blog = await fetchBlogDetailById(id);
 
   if (!blog) {
-    return {
-      title: "Traveling Partner Blog",
-      description: "Stories and updates from Traveling Partner.",
-    };
+    return pageMetadata(
+      "Blog",
+      "Stories and updates from Traveling Partner.",
+      `/blog/${encodeURIComponent(id)}`,
+      "blog"
+    );
   }
 
   const { title, description, coverImage, keywords } = pickBlogMetaFields(blog);
@@ -55,31 +63,36 @@ export async function generateMetadata({
     "Read this article on Traveling Partner.";
   const image = toAbsoluteImageUrl(coverImage) || DEFAULT_OG_IMAGE;
   const url = getBlogCanonicalUrl(id);
+  // Link cards show the post's own headline; the app shows the site name itself.
+  const rawCardTitle = String(blog.mainTitle || blog.main_title || title).trim();
+  const cardTitle =
+    rawCardTitle.replace(/\s*[|\-–—]\s*traveling partner\s*$/i, "").trim() ||
+    rawCardTitle;
 
   return {
-    title,
+    // CRM SEO titles often already end in "| Traveling Partner"; don't add it
+    // twice. Always absolute: app/blog/layout's own title stops the root
+    // "%s | Traveling Partner" template from reaching this page.
+    title: {
+      absolute: /traveling partner/i.test(title)
+        ? title
+        : `${title} | Traveling Partner`,
+    },
     description: desc,
     ...(keywords.length ? { keywords } : {}),
     alternates: { canonical: url },
     openGraph: {
       type: "article",
       url,
-      title,
+      title: cardTitle,
       description: desc,
       siteName: "Traveling Partner",
       locale: "en_US",
-      images: [
-        {
-          url: image,
-          width: 1200,
-          height: 630,
-          alt: title,
-        },
-      ],
+      images: [{ url: image, alt: cardTitle }],
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: cardTitle,
       description: desc,
       images: [image],
     },

@@ -7,6 +7,7 @@ import Navigation from "@/components/Navigation";
 import AppSplashLoader from "@/components/AppSplashLoader";
 import { getAdSenseClient } from "@/lib/ads/config";
 import { getSiteUrl } from "@/lib/blogShare";
+import { ogImage, ogImageUrl } from "@/lib/pageMetadata";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -35,23 +36,15 @@ export const metadata: Metadata = {
     description:
       "Book taxis, pool rides, deliveries, logistics, and trips across Pakistan — upfront fares and live tracking.",
     url: getSiteUrl(),
-    images: [
-      {
-        url: "https://res.cloudinary.com/duubabjk7/image/upload/v1715253815/tp-Imgs/logo/Footer-logo_hyzuc1.png",
-        width: 512,
-        height: 512,
-        alt: "Traveling Partner",
-      },
-    ],
+    locale: "en_US",
+    images: [ogImage("home", "Traveling Partner — One app, every way to move")],
   },
   twitter: {
     card: "summary_large_image",
     title: "Traveling Partner — One app, every way to move",
     description:
       "Book taxis, pool rides, deliveries, logistics, and trips across Pakistan — upfront fares and live tracking.",
-    images: [
-      "https://res.cloudinary.com/duubabjk7/image/upload/v1715253815/tp-Imgs/logo/Footer-logo_hyzuc1.png",
-    ],
+    images: [ogImageUrl("home")],
   },
   other: {
     "google-adsense-account": "ca-pub-9237873671718047",

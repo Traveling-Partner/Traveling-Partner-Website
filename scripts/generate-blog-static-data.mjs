@@ -19,7 +19,15 @@ function toBlogApiBase(raw) {
   return `${normalized}/api/blog`;
 }
 
-const BLOG_API = toBlogApiBase(process.env.NEXT_PUBLIC_API_BASE_URL);
+/**
+ * Blog posts come from the production public API, the same source the blog
+ * pages use (lib/websiteApiUrl.ts). NEXT_PUBLIC_API_BASE_URL points at staging
+ * for other features, and staging has none of the live posts, so it is not
+ * used here. Set BLOG_API_BASE_URL only to build against another backend.
+ */
+const BLOG_API = toBlogApiBase(
+  process.env.BLOG_API_BASE_URL || "https://api.traveling-partner.com/api"
+);
 const WEBSITE_API = BLOG_API.replace(/\/blog$/, "/website");
 const LIST_PAGE_SIZE = 200;
 
