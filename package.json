@@ -14,7 +14,8 @@
     "prebuild": "node scripts/generate-blog-static-data.mjs --public-only",
     "build": "next build --webpack && node scripts/generate-blog-static-data.mjs && node scripts/inject-blog-og-tags.mjs",
     "start": "npx serve@latest out -l ${PORT:-8080}",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": "node --test edge/ride-location-worker/worker.test.mjs lib/rideLocation/urls.test.mjs"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
