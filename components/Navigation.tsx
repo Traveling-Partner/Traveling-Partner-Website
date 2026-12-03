@@ -201,7 +201,7 @@ export default function Navigation() {
   const mobileLinkClass = (href: string) =>
     `flex min-h-[48px] items-center rounded-2xl px-3.5 font-poppins text-[15px] font-semibold leading-none transition-colors ${
       isActive(href)
-        ? "bg-[#0b0b0b] text-[#FCE001]"
+        ? "bg-[#0b0b0b]"
         : "text-[#0b0b0b] active:bg-[#f5f2ea]"
     }`;
 
@@ -315,12 +315,12 @@ export default function Navigation() {
             aria-current={navAriaCurrent("/contact")}
             className={`hidden min-[1200px]:inline-flex h-[34px] shrink-0 items-center gap-1 rounded-[100px] border px-3.5 py-1.5 font-poppins text-[12px] font-bold leading-none transition-all duration-200 ${
               contactActive
-                ? "border-transparent bg-gradient-to-b from-[#FCE001] to-[#FDB813] text-white shadow-sm"
-                : "border-transparent bg-black text-[#FCE001] hover:border-[#FDB813] hover:bg-black/90"
+                ? "border-transparent bg-gradient-to-b from-[#FCE001] to-[#FDB813] text-[#0b0b0b] shadow-sm"
+                : "border-transparent bg-black hover:border-[#FDB813] hover:bg-black/90"
             }`}
           >
-            Contact Us
-            <span className="text-[12px] leading-none" aria-hidden>
+            <span className={!contactActive ? "brand-gradient-text" : undefined}>Contact Us</span>
+            <span className={contactActive ? "text-[12px] leading-none" : "text-[12px] leading-none brand-gradient-text"} aria-hidden>
               →
             </span>
           </Link>
@@ -333,10 +333,10 @@ export default function Navigation() {
               className={`inline-flex h-10 items-center rounded-full px-2.5 font-poppins text-[11px] font-bold leading-none transition-colors sm:px-3 ${
                 contactActive
                   ? "bg-gradient-to-b from-[#FCE001] to-[#FDB813] text-[#0b0b0b]"
-                  : "bg-[#0b0b0b] text-[#FCE001]"
+                  : "bg-[#0b0b0b]"
               }`}
             >
-              Contact
+              <span className={!contactActive ? "brand-gradient-text" : undefined}>Contact</span>
             </Link>
             <button
               ref={menuBtnRef}
@@ -434,7 +434,7 @@ export default function Navigation() {
                       aria-current={navAriaCurrent("/")}
                       className={mobileLinkClass("/")}
                     >
-                      Home
+                      <span className={isActive("/") ? "brand-gradient-text" : undefined}>Home</span>
                     </Link>
 
                     <ServicesMobileAccordion
@@ -450,7 +450,7 @@ export default function Navigation() {
                       aria-current={navAriaCurrent("/about")}
                       className={mobileLinkClass("/about")}
                     >
-                      About Us
+                      <span className={isActive("/about") ? "brand-gradient-text" : undefined}>About Us</span>
                     </Link>
 
                     <Link
@@ -459,7 +459,7 @@ export default function Navigation() {
                       aria-current={navAriaCurrent("/blog")}
                       className={mobileLinkClass("/blog")}
                     >
-                      Blog
+                      <span className={isActive("/blog") ? "brand-gradient-text" : undefined}>Blog</span>
                     </Link>
 
                     <Link
@@ -468,7 +468,7 @@ export default function Navigation() {
                       aria-current={navAriaCurrent("/help")}
                       className={mobileLinkClass("/help")}
                     >
-                      Help Center
+                      <span className={isActive("/help") ? "brand-gradient-text" : undefined}>Help Center</span>
                     </Link>
                   </div>
                 </div>
