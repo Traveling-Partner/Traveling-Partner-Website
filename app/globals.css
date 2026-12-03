@@ -1752,6 +1752,21 @@ img {
   border-radius: 0 !important;
 }
 
+/* Keep pending units measurable without allocating a cell in the stories grid. */
+.ad-slot-live.blog-list-ad:not(:has(> .adsbygoogle[data-ad-status="filled"])) {
+  position: absolute;
+  grid-column: 1 / 2;
+  inset-inline: 0;
+  inset-block-start: 0;
+  width: 100%;
+}
+
+.ad-slot-live.blog-list-ad:last-child:not(:has(> .adsbygoogle[data-ad-status="filled"])) {
+  grid-column: -2 / -1;
+  inset-block-start: auto;
+  inset-block-end: 0;
+}
+
 .ad-slot-live.blog-list-ad:has(> .adsbygoogle[data-ad-status="unfill-optimized"]) {
   display: none !important;
 }

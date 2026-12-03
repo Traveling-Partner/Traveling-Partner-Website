@@ -229,7 +229,7 @@ export default function LatestStoriesSection({
           </button>
         </div>
 
-        <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+        <div className="relative grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           <AdSlot
             key="blog-list-1"
             placement="blogList1"

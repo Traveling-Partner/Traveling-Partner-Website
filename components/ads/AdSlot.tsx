@@ -33,6 +33,7 @@ const VARIANT_CLASS: Record<AdVariant, string> = {
 const MAX_ATTEMPTS = 4;
 const FINAL_ATTEMPT = MAX_ATTEMPTS - 1;
 const FILL_TIMEOUT_MS = 5000;
+const BLOG_LIST_FILL_TIMEOUT_MS = 12000;
 const RETRY_DELAYS_MS = [1000, 2000, 3000] as const;
 const STATUS_POLL_MS = 500;
 
@@ -90,6 +91,9 @@ export default function AdSlot({ placement, className = "", format = "auto" }: A
       }
     };
 
+    const isSettled = (status: string | null) =>
+      status === "filled" || (blogListAd && status === "unfill-optimized");
+
     const scheduleRetry = () => {
       if (stopped || retryScheduled) return;
       if (attempt >= FINAL_ATTEMPT) {
@@ -102,12 +106,11 @@ export default function AdSlot({ placement, className = "", format = "auto" }: A
       clearSizeWatch();
       const delay = RETRY_DELAYS_MS[attempt] ?? RETRY_DELAYS_MS[RETRY_DELAYS_MS.length - 1];
       retryTimer = window.setTimeout(() => {
-        if (!stopped) setAttempt((current) => current + 1);
+        if (!stopped && !isSettled(ins.getAttribute("data-ad-status"))) {
+          setAttempt((current) => current + 1);
+        }
       }, delay);
     };
-
-    const isSettled = (status: string | null) =>
-      status === "filled" || (blogListAd && status === "unfill-optimized");
 
     const onFillOutcome = () => {
       if (stopped) return;
@@ -134,7 +137,7 @@ export default function AdSlot({ placement, className = "", format = "auto" }: A
         if (stopped) return;
         if (isSettled(ins.getAttribute("data-ad-status"))) return;
         scheduleRetry();
-      }, FILL_TIMEOUT_MS);
+      }, blogListAd ? BLOG_LIST_FILL_TIMEOUT_MS : FILL_TIMEOUT_MS);
       onFillOutcome();
     };
 
