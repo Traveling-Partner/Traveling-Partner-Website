@@ -45,7 +45,7 @@ const SERVICES: ServicePlanet[] = [
     orbitEm: 28,
     planetEm: 4.6,
     duration: ORBIT_PERIOD_S,
-    colors: { hi: "#fff4a8", mid: "#fce001", deep: "#d4a000", ring: "rgba(252, 224, 1, 0.55)" },
+    colors: { hi: "#fff4a8", mid: "#fce001", deep: "#FDB813", ring: "rgba(252, 224, 1, 0.55)" },
   },
   {
     id: "pool-ride",

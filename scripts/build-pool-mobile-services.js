@@ -25,6 +25,12 @@ const poolFull = path.join(destDir, "services-mobile-pool.png");
   const yellowSvg = Buffer.from(`<?xml version="1.0" encoding="UTF-8"?>
 <svg width="${W}" height="${yellowH}" viewBox="0 0 ${W} ${yellowH}" xmlns="http://www.w3.org/2000/svg">
   <defs>
+    <linearGradient id="brand-yellow" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FCE001"/>
+      <stop offset="100%" stop-color="#FDB813"/>
+    </linearGradient>
+  </defs>
+  <defs>
     <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#FCE001"/>
       <stop offset="100%" stop-color="#FDB813"/>
@@ -65,13 +71,13 @@ const poolFull = path.join(destDir, "services-mobile-pool.png");
     .map(
       (p, i) => `
     <rect x="${p.x}" y="${yellowH * 0.48}" width="${W * 0.28}" height="${W * 0.055}" rx="${W * 0.03}" fill="#111"/>
-    <circle cx="${p.x + W * 0.03}" cy="${yellowH * 0.48 + W * 0.0275}" r="${W * 0.018}" fill="#FFD400"/>
+    <circle cx="${p.x + W * 0.03}" cy="${yellowH * 0.48 + W * 0.0275}" r="${W * 0.018}" fill="url(#brand-yellow)"/>
     <text x="${p.x + W * 0.055}" y="${yellowH * 0.48 + W * 0.035}" font-family="Poppins, Arial, sans-serif" font-size="${W * 0.024}" font-weight="600" fill="#fff">${p.t}</text>
   `
     )
     .join("")}
   <rect x="${W * 0.34}" y="${yellowH * 0.58}" width="${W * 0.32}" height="${W * 0.055}" rx="${W * 0.03}" fill="#111"/>
-  <circle cx="${W * 0.37}" cy="${yellowH * 0.58 + W * 0.0275}" r="${W * 0.018}" fill="#FFD400"/>
+  <circle cx="${W * 0.37}" cy="${yellowH * 0.58 + W * 0.0275}" r="${W * 0.018}" fill="url(#brand-yellow)"/>
   <text x="${W * 0.395}" y="${yellowH * 0.58 + W * 0.035}" font-family="Poppins, Arial, sans-serif" font-size="${W * 0.024}" font-weight="600" fill="#fff">0% commission</text>
 </svg>`);
 

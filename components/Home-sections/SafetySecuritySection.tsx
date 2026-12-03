@@ -29,6 +29,7 @@ type ImageCardData = {
   kind: "image";
   src: string;
   alt: string;
+  badgeBounds?: { x: number; y: number; width: number; height: number };
 };
 
 type TextCardData = {
@@ -47,6 +48,7 @@ const SAFETY_ITEMS: SafetyItem[] = [
     kind: "image",
     src: "/images/safety/live-tracking.png",
     alt: "Live GPS tracking with 100% secure rides",
+    badgeBounds: { x: 263, y: 343, width: 125, height: 46 },
   },
   {
     kind: "text",
@@ -98,6 +100,7 @@ const SAFETY_ITEMS: SafetyItem[] = [
     kind: "image",
     src: "/images/safety/support-24-7.png",
     alt: "24/7 in-app support always on",
+    badgeBounds: { x: 278, y: 342, width: 111, height: 47 },
   },
 ];
 
@@ -139,6 +142,8 @@ function SafetyImageCard({
   fit?: "cover" | "contain";
   imageClassName?: string;
 }): React.ReactElement {
+  const badgeId = React.useId();
+
   return (
     <article className={className}>
       <Image
@@ -148,6 +153,33 @@ function SafetyImageCard({
         className={`${fit === "contain" ? "object-contain" : "object-cover"} ${imageClassName}`}
         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
       />
+      {item.badgeBounds ? (
+        <svg
+          className={'pointer-events-none absolute inset-0 h-full w-full ' + imageClassName}
+          viewBox="0 0 409 409"
+          preserveAspectRatio={fit === "contain" ? "xMidYMid meet" : "xMidYMid slice"}
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id={badgeId} x2="0%" y2="100%">
+              <stop offset="0%" stopColor="var(--brand-yellow-start)" />
+              <stop offset="100%" stopColor="var(--brand-yellow-end)" />
+            </linearGradient>
+            {/* Select the yellow badge pixels while preserving its dark lettering. */}
+            <filter id={badgeId + "-yellow"} colorInterpolationFilters="sRGB">
+              <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  6 8 -10 0 -11.25" />
+            </filter>
+            <mask id={badgeId + "-mask"} style={{ maskType: "alpha" }}>
+              <image href={item.src} width="409" height="409" filter={'url(#' + badgeId + '-yellow)'} />
+            </mask>
+          </defs>
+          <rect
+            {...item.badgeBounds}
+            fill={'url(#' + badgeId + ')'}
+            mask={'url(#' + badgeId + '-mask)'}
+          />
+        </svg>
+      ) : null}
     </article>
   );
 }

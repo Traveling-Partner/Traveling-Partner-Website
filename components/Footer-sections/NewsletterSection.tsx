@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useId, useState, type FormEvent } from "react";
 import Image from "next/image";
 import { Bell, Gift, Mail, MapPin, ArrowRight } from "lucide-react";
 import FormAlert from "@/components/FormAlert";
@@ -39,6 +39,7 @@ const FEATURES = [
 ] as const;
 
 export default function NewsletterSection() {
+  const gradientId = useId();
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [alertVisible, setAlertVisible] = useState(false);
@@ -111,9 +112,17 @@ export default function NewsletterSection() {
               <Mail
                 className="sil__badge-icon"
                 aria-hidden="true"
+                stroke={'url(#' + gradientId + ')'}
                 strokeWidth={2.4}
-              />
-              <span>Stay Connected</span>
+              >
+                <defs>
+                  <linearGradient id={gradientId} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="24">
+                    <stop offset="0%" stopColor="var(--brand-yellow-start)" />
+                    <stop offset="100%" stopColor="var(--brand-yellow-end)" />
+                  </linearGradient>
+                </defs>
+              </Mail>
+              <span className="brand-gradient-text">Stay Connected</span>
             </div>
 
             <h2 id="sil-heading" className="sil__heading">
@@ -166,9 +175,9 @@ export default function NewsletterSection() {
                 autoComplete="email"
               />
               <button type="submit" className="sil__submit" disabled={loading}>
-                {loading ? "Subscribing…" : "Subscribe"}
+                <span className="brand-gradient-text">{loading ? "Subscribing…" : "Subscribe"}</span>
                 {!loading ? (
-                  <ArrowRight size={16} strokeWidth={2.4} aria-hidden="true" />
+                  <ArrowRight size={16} strokeWidth={2.4} aria-hidden="true" stroke={'url(#' + gradientId + ')'} />
                 ) : null}
               </button>
             </form>

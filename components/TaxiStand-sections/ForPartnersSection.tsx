@@ -91,7 +91,7 @@ function PartnerCard({ step, index }: { step: PartnerStep; index: number }) {
     >
       <span
         className={`pointer-events-none absolute right-4 top-2 select-none text-[48px] font-black leading-none sm:right-5 sm:text-[56px] ${
-          featured ? "text-black/10" : "text-[#FCE001]"
+          featured ? "text-black/10" : "brand-gradient-text"
         }`}
         aria-hidden="true"
       >
@@ -116,10 +116,10 @@ function PartnerCard({ step, index }: { step: PartnerStep; index: number }) {
       />
 
       <div className="relative z-10 mb-4 inline-flex w-fit items-center gap-2 rounded-full bg-[#0b0b0b] py-1.5 pl-1.5 pr-3.5">
-        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#FDB813] text-[12px] font-bold text-black">
+        <span className="flex h-6 w-6 items-center justify-center rounded-full brand-gradient-fill text-[12px] font-bold text-black">
           {step.step}
         </span>
-        <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#FCE001] sm:text-[11px]">
+        <span className="text-[10px] font-bold uppercase tracking-[0.14em] brand-gradient-text sm:text-[11px]">
           {step.stepLabel}
         </span>
       </div>
@@ -160,7 +160,7 @@ function PartnerCard({ step, index }: { step: PartnerStep; index: number }) {
       <div className="relative z-10 mt-auto flex items-center gap-2.5">
         <span
           className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
-            featured ? "bg-black text-white" : "bg-[#FDB813] text-black"
+            featured ? "bg-black text-white" : "brand-gradient-fill text-black"
           }`}
         >
           <CheckIcon className="h-3 w-3" />

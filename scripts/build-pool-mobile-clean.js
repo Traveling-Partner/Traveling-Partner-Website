@@ -111,7 +111,7 @@ function erode(src, W, H, r) {
     const cy = y + W * 0.029;
     return `
       <rect x="${x}" y="${y}" width="${w}" height="${W * 0.058}" rx="${W * 0.03}" fill="#111"/>
-      <circle cx="${x + W * 0.035}" cy="${cy}" r="${W * 0.018}" fill="#FFD400"/>
+      <circle cx="${x + W * 0.035}" cy="${cy}" r="${W * 0.018}" fill="url(#brand-yellow)"/>
       <path d="M ${x + W * 0.026} ${cy} l ${W * 0.009} ${W * 0.009} l ${W * 0.015} ${-W * 0.015}" fill="none" stroke="#000" stroke-width="${Math.max(2, W * 0.004)}" stroke-linecap="round" stroke-linejoin="round"/>
       <text x="${x + W * 0.065}" y="${y + W * 0.038}" font-family="Arial, Helvetica, sans-serif" font-size="${W * 0.026}" font-weight="600" fill="#fff">${label}</text>
     `;
@@ -119,6 +119,12 @@ function erode(src, W, H, r) {
 
   const svg = Buffer.from(`<?xml version="1.0" encoding="UTF-8"?>
 <svg width="${W}" height="${cutH}" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="brand-yellow" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FCE001"/>
+      <stop offset="100%" stop-color="#FDB813"/>
+    </linearGradient>
+  </defs>
   <rect x="${W * 0.42}" y="${cutH * 0.11}" width="${W * 0.28}" height="${W * 0.055}" rx="${W * 0.03}" fill="#111"/>
   <text x="${W * 0.56}" y="${cutH * 0.148}" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="${W * 0.022}" font-weight="700" fill="#FCE001" letter-spacing="1.6">YOU ARE HERE</text>
 

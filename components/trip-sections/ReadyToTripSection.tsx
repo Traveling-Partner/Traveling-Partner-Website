@@ -1,4 +1,6 @@
 "use client";
+
+import PlayStoreIcon from "@/components/PlayStoreIcon";
 import { PLAY_STORE_URL, APP_STORE_URL, handleStoreClick } from "@/lib/storeLinks";
 
 import Image from "next/image";
@@ -7,29 +9,6 @@ import type { ReactNode } from "react";
 
 
 const ASSETS = "/images/trip/ready-to-trip";
-
-function PlayStoreIcon({ className = "" }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        d="M3.6 2.2c-.3.2-.5.5-.5.9v17.8c0 .4.2.7.5.9l9.3-9.8L3.6 2.2z"
-        fill="#00D7FF"
-      />
-      <path
-        d="M13.2 12.2l2.4 2.5 3.8-2.2c.7-.4.7-1.1 0-1.5l-3.8-2.2-2.4 2.5.1.9-.1.5z"
-        fill="#FFD400"
-      />
-      <path
-        d="M13.2 11.8L3.6 2.2c.2-.1.4-.2.7-.1l11.3 6.5-2.4 2.2z"
-        fill="#FF3A44"
-      />
-      <path
-        d="M13.2 12.2l2.4 2.5L4.3 21.9c-.3.1-.5 0-.7-.1l9.6-9.6z"
-        fill="#00F076"
-      />
-    </svg>
-  );
-}
 
 function AppleIcon({ className = "" }: { className?: string }) {
   return (
@@ -139,7 +118,7 @@ function FloatChip({
         <span className="block text-[13px] font-bold text-[#0b0b0b] lg:text-[14px]">
           {title}
         </span>
-        <span className="block text-[8px] font-bold uppercase tracking-[0.14em] text-[#f5a81c] lg:text-[9px] lg:tracking-[0.16em]">
+        <span className="block text-[8px] font-bold uppercase tracking-[0.14em] brand-gradient-text lg:text-[9px] lg:tracking-[0.16em]">
           {subtitle}
         </span>
       </span>

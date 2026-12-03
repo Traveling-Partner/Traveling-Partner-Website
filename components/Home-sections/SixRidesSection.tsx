@@ -129,6 +129,8 @@ function CheckIcon({ className = "" }: { className?: string }) {
 }
 
 function PlusIcon({ className = "" }: { className?: string }) {
+  const gradientId = React.useId();
+
   return (
     <svg
       className={className}
@@ -136,9 +138,15 @@ function PlusIcon({ className = "" }: { className?: string }) {
       fill="none"
       aria-hidden="true"
     >
+      <defs>
+        <linearGradient id={gradientId} x2="0%" y2="100%">
+          <stop offset="0%" stopColor="var(--brand-yellow-start)" />
+          <stop offset="100%" stopColor="var(--brand-yellow-end)" />
+        </linearGradient>
+      </defs>
       <path
         d="M8 3.5v9M3.5 8h9"
-        stroke="currentColor"
+        stroke={`url(#${gradientId})`}
         strokeWidth="2.2"
         strokeLinecap="round"
       />
@@ -279,9 +287,9 @@ function DetailPanel({
                 aria-label="Next ride"
                 disabled={!canNext || !onSelect}
                 onClick={() => onSelect?.(activeIndex + 1)}
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0b0b0b] text-[#FCE001] disabled:opacity-30"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0b0b0b] disabled:opacity-30"
               >
-                →
+                <span className="brand-gradient-text">→</span>
               </button>
             </div>
           </div>
@@ -332,9 +340,9 @@ function DetailPanel({
 
               <Link
                 href={ride.href}
-                className="mt-5 flex w-full items-center justify-between rounded-[16px] bg-[#0b0b0b] px-4 py-3.5 font-poppins text-[14px] font-semibold text-[#FCE001]"
+                className="mt-5 flex w-full items-center justify-between rounded-[16px] bg-[#0b0b0b] px-4 py-3.5 font-poppins text-[14px] font-semibold"
               >
-                <span>Explore {ride.title}</span>
+                <span className="brand-gradient-text">Explore {ride.title}</span>
                 <span
                   className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] text-[14px] font-bold text-[#0b0b0b]"
                   aria-hidden
@@ -403,9 +411,9 @@ function DetailPanel({
                   <Link
                     href={panelRide.href}
                     tabIndex={isActive ? undefined : -1}
-                    className="group inline-flex w-fit max-w-full items-center gap-3 rounded-full bg-[#0b0b0b] py-2.5 pl-5 pr-2.5 font-poppins text-[14px] font-semibold text-[#FCE001] transition-transform hover:-translate-y-0.5"
+                    className="group inline-flex w-fit max-w-full items-center gap-3 rounded-full bg-[#0b0b0b] py-2.5 pl-5 pr-2.5 font-poppins text-[14px] font-semibold transition-transform hover:-translate-y-0.5"
                   >
-                    <span>Explore {panelRide.title}</span>
+                    <span className="brand-gradient-text">Explore {panelRide.title}</span>
                     <span
                       className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] text-[14px] font-bold text-[#0b0b0b] transition-transform group-hover:translate-x-0.5"
                       aria-hidden
@@ -539,7 +547,7 @@ function MobileRideChips({
                 </span>
                 <span
                   className={`font-poppins text-[10px] font-bold tracking-wide ${
-                    active ? "text-[#FCE001]" : "text-white/30"
+                    active ? "brand-gradient-text" : "text-white/30"
                   }`}
                 >
                   {String(index + 1).padStart(2, "0")}
@@ -548,14 +556,14 @@ function MobileRideChips({
 
               <span
                 className={`relative font-poppins text-[14px] font-bold leading-tight ${
-                  active ? "text-[#FCE001]" : "text-white"
+                  active ? "brand-gradient-text" : "text-white"
                 }`}
               >
                 {ride.title}
               </span>
               <span
                 className={`relative mt-1 font-poppins text-[11px] font-medium italic ${
-                  active ? "text-[#FCE001]/75" : "text-[#9a968c]"
+                  active ? "brand-gradient-text opacity-75" : "text-[#9a968c]"
                 }`}
               >
                 {ride.subtitle}
@@ -613,10 +621,10 @@ function RideListItem({
       />
 
       <motion.span
-        className="relative z-[1] flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-[14px] sm:h-12 sm:w-12 sm:rounded-[16px]"
+        className="relative z-[1] flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-[14px] sm:h-12 sm:w-12 sm:rounded-[16px] bg-[#f4f1ea]"
+        style={{ backgroundImage: active ? "var(--brand-yellow-gradient)" : undefined }}
         initial={false}
         animate={{
-          backgroundColor: active ? "#FCE001" : "#f4f1ea",
           boxShadow: active
             ? "0 0 22px rgba(252,224,1,0.45)"
             : "0 0 0px rgba(252,224,1,0)",
@@ -643,18 +651,12 @@ function RideListItem({
 
       <span className="relative z-[1] min-w-0 flex-1">
         <motion.span
-          className="block font-poppins text-[15px] font-bold leading-tight sm:text-[16px]"
-          initial={false}
-          animate={{ color: active ? "#FCE001" : "#ffffff" }}
-          transition={{ duration: DURATION_FAST, ease: EASE_IO }}
+          className={`block font-poppins text-[15px] font-bold leading-tight sm:text-[16px] ${active ? "brand-gradient-text" : "text-white"}`}
         >
           {ride.title}
         </motion.span>
         <motion.span
-          className="mt-0.5 block line-clamp-2 font-poppins text-[12px] font-medium italic leading-snug sm:text-[13px]"
-          initial={false}
-          animate={{ color: active ? "rgba(252,224,1,0.8)" : "#FCE001" }}
-          transition={{ duration: DURATION_FAST, ease: EASE_IO }}
+          className={`mt-0.5 block line-clamp-2 font-poppins text-[12px] font-medium italic leading-snug brand-gradient-text sm:text-[13px] ${active ? "opacity-80" : ""}`}
           title={ride.subtitle}
         >
           {ride.subtitle}
@@ -671,12 +673,15 @@ function RideListItem({
         className="relative z-[1] flex h-9 w-9 shrink-0 items-center justify-center rounded-full sm:h-10 sm:w-10"
         initial={false}
         animate={{
-          backgroundColor: active ? "#FCE001" : "rgba(0,0,0,0)",
-          borderColor: active ? "rgba(252,224,1,0)" : "rgba(252,224,1,0.55)",
-          color: active ? "#0b0b0b" : "#FCE001",
           scale: active ? 1.06 : 1,
         }}
-        style={{ borderWidth: 1, borderStyle: "solid" }}
+        style={{
+          border: "1px solid transparent",
+          background: active
+            ? "var(--brand-yellow-gradient) border-box"
+            : "linear-gradient(#0b0b0b, #0b0b0b) padding-box, linear-gradient(to bottom, rgba(252,224,1,0.55), rgba(253,184,19,0.55)) border-box",
+          color: "#0b0b0b",
+        }}
         transition={{ duration: DURATION, ease: EASE_IO }}
         aria-hidden
       >

@@ -57,7 +57,7 @@ function ActionButton({
           {content}
         </button>
       )}
-      <span className={`text-[11px] font-semibold ${danger ? "text-[#b3820e]" : "text-[#6f6e68]"}`}>
+      <span className={`text-[11px] font-semibold ${danger ? "brand-gradient-text" : "text-[#6f6e68]"}`}>
         {label}
       </span>
     </div>

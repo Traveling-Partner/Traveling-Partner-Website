@@ -174,7 +174,7 @@ export default function PrivacyPolicyPage() {
       className="rounded-[28px] border border-[#eceae4] bg-white p-5 shadow-[0_6px_22px_rgba(0,0,0,0.05)] sm:rounded-[32px] sm:p-6"
       aria-label="On this page"
     >
-      <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.16em] text-[#FCE001] sm:text-[12px]">
+      <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.16em] brand-gradient-text sm:text-[12px]">
         On this page
       </p>
 
@@ -188,14 +188,14 @@ export default function PrivacyPolicyPage() {
                 onClick={() => scrollToSection(item.slug)}
                 className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2.5 text-left transition-colors sm:gap-3 ${
                   isActive
-                    ? "border-l-[4px] border-[#FCE001] bg-[#0b0b0b] text-white"
+                    ? "border-l-[4px] brand-gradient-left-edge text-white"
                     : "border-l-[4px] border-transparent text-[#0b0b0b] hover:bg-[#faf9f6]"
                 }`}
               >
                 <span
                   className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[12px] font-bold tabular-nums sm:h-8 sm:w-8 sm:text-[13px] ${
                     isActive
-                      ? "bg-[#FCE001] text-[#0b0b0b]"
+                      ? "brand-gradient-fill text-[#0b0b0b]"
                       : "bg-[#f0eee8] text-[#0b0b0b]"
                   }`}
                 >
@@ -219,7 +219,7 @@ export default function PrivacyPolicyPage() {
           href="/terms-conditions"
           className="flex w-full items-center gap-3 rounded-full border border-[#eceae4] bg-white px-3 py-2.5 text-left transition-colors hover:bg-[#faf9f6]"
         >
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#FCE001]">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full brand-gradient-fill">
             <Image
               src="/images/terms/icon-contact-mail.png"
               alt=""
@@ -236,7 +236,7 @@ export default function PrivacyPolicyPage() {
           href="/contact"
           className="flex w-full items-center gap-3 rounded-full border border-[#eceae4] bg-white px-3 py-2.5 text-left transition-colors hover:bg-[#faf9f6]"
         >
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#FCE001]">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full brand-gradient-fill">
             <Image
               src="/images/terms/icon-contact-chat.png"
               alt=""
@@ -355,8 +355,8 @@ export default function PrivacyPolicyPage() {
                     aria-labelledby={`heading-${section.slug}`}
                   >
                     <div className="mb-4 flex items-start gap-3 sm:mb-5 sm:gap-3.5">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0b0b0b] text-[12px] font-bold tabular-nums text-[#FCE001] sm:h-9 sm:w-9 sm:text-[13px]">
-                        {section.id}
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0b0b0b] text-[12px] font-bold tabular-nums sm:h-9 sm:w-9 sm:text-[13px]">
+                        <span className="brand-gradient-text">{section.id}</span>
                       </span>
                       <h2
                         id={`heading-${section.slug}`}
