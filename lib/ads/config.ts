@@ -149,15 +149,22 @@ export function getAdPlacement(placement: AdPlacement): {
   client: string;
   slotId: string;
   test: boolean;
+  layoutKey?: string;
 } {
   const variant = PLACEMENT_VARIANT[placement];
   const liveSlot = slotIdFor(placement);
   const test = isAdSenseTest();
+  const layoutKey = placement === "blogList1"
+    ? process.env.NEXT_PUBLIC_ADSENSE_LAYOUT_KEY_BLOG_LIST_1
+    : placement === "blogList2"
+      ? process.env.NEXT_PUBLIC_ADSENSE_LAYOUT_KEY_BLOG_LIST_2
+      : undefined;
   return {
     variant,
     client: test ? ADSENSE_TEST_CLIENT : ADSENSE_CLIENT,
     slotId: test ? ADSENSE_TEST_SLOTS[variant] : liveSlot,
     test,
+    layoutKey: test ? undefined : layoutKey?.trim() || undefined,
   };
 }
 

@@ -233,7 +233,7 @@ export default function LatestStoriesSection({
           <AdSlot
             key="blog-list-1"
             placement="blogList1"
-            className="blog-list-ad h-full"
+            className="blog-list-ad"
           />
           {sortedBlogs.map((blog, index) => (
             <BlogCard
@@ -246,7 +246,7 @@ export default function LatestStoriesSection({
           <AdSlot
             key="blog-list-2"
             placement="blogList2"
-            className="blog-list-ad h-full"
+            className="blog-list-ad"
           />
         </div>
 
