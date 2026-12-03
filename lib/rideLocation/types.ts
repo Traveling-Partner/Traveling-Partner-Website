@@ -148,7 +148,10 @@ export const RIDE_STATUS_LINE: Record<string, string> = {
 };
 
 /** Generic public-page copy for bad / revoked / expired tokens (REST 404). */
-export const LINK_NO_LONGER_ACTIVE = "This link is no longer active.";
+export const LINK_NO_LONGER_ACTIVE = "This ride has ended.";
+
+/** Heading shown for every link that can no longer be followed. */
+export const RIDE_ENDED_TITLE = "This ride has ended";
 
 export const CLOSE_MISSING_TOKEN = 4000;
 export const CLOSE_INVALID_LINK = 4001;

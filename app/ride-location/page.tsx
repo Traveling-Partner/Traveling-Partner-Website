@@ -1,19 +1,41 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/pageMetadata";
+import { getSiteUrl } from "@/lib/blogShare";
+import { ogImage, ogImageUrl } from "@/lib/pageMetadata";
 import LiveTripHeader from "@/components/live-trip/LiveTripHeader";
 import RideLocationView from "@/components/ride-location/RideLocationView";
 import TripLoadingState from "@/components/live-trip/TripLoadingState";
 
 // Fixed, generic preview: the share token is read in the browser only, so no
-// rider, driver or location detail can reach a link preview.
+// rider, driver or location detail can reach a link preview. The same text is
+// used for every token, live or ended. For /ride-location/{token} the edge
+// worker (edge/ride-location-worker) re-emits these tags with the token's own
+// og:url — keep RIDE_SHARE_TITLE / RIDE_SHARE_DESCRIPTION there in sync.
+const RIDE_SHARE_TITLE = "Track Your Ride – Traveling Partner";
+const RIDE_SHARE_DESCRIPTION =
+  "Someone shared their live ride with you. Follow the trip in real time on Traveling Partner — no login required.";
+const rideShareUrl = `${getSiteUrl()}/ride-location`;
+
 export const metadata: Metadata = {
-  ...pageMetadata(
-    "Live ride location",
-    "Follow a live Traveling Partner ride in real time. No login required.",
-    "/ride-location",
-    "default"
-  ),
+  // absolute: skip the root layout's "%s | Traveling Partner" template.
+  title: { absolute: RIDE_SHARE_TITLE },
+  description: RIDE_SHARE_DESCRIPTION,
+  alternates: { canonical: rideShareUrl },
+  openGraph: {
+    title: RIDE_SHARE_TITLE,
+    description: RIDE_SHARE_DESCRIPTION,
+    url: rideShareUrl,
+    siteName: "Traveling Partner",
+    locale: "en_US",
+    type: "website",
+    images: [ogImage("default", RIDE_SHARE_TITLE)],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: RIDE_SHARE_TITLE,
+    description: RIDE_SHARE_DESCRIPTION,
+    images: [ogImageUrl("default")],
+  },
   robots: { index: false, follow: false },
 };
 

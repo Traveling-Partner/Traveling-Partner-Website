@@ -19,6 +19,7 @@ import {
 } from "@/lib/rideLocation/types";
 import {
   buildRideLocationCurrentUrl,
+  getRideLocationApiOrigin,
   buildRideLocationSnapshotUrl,
   buildRideLocationSocketUrl,
 } from "@/lib/rideLocation/urls";
@@ -327,6 +328,14 @@ export function useRideLocation(token: string | null, enabled = true) {
     };
 
     const bootstrap = async () => {
+      // No ride API for this website host (e.g. local without
+      // NEXT_PUBLIC_API_BASE_URL): make no request, never fall back to production.
+      if (!getRideLocationApiOrigin()) {
+        console.error("Ride location API origin is not configured for this host.");
+        markInactiveLink(LINK_NO_LONGER_ACTIVE);
+        return;
+      }
+
       // 1) Snapshot once — draw the page before live frames arrive
       const snapshot = await fetchRideLocationJson<RideLocationSnapshotData>(
         buildRideLocationSnapshotUrl(token)

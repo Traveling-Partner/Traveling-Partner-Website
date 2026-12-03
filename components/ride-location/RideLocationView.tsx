@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { MapPinOff, TimerOff } from "lucide-react";
+import { Flag } from "lucide-react";
 import LiveTripHeader from "@/components/live-trip/LiveTripHeader";
 import TripLoadingState from "@/components/live-trip/TripLoadingState";
 import TripRouteBar from "@/components/live-trip/TripRouteBar";
@@ -20,7 +20,11 @@ import {
   tokenFromSearch,
 } from "@/lib/rideLocation/token";
 import type { ConnectionState } from "@/lib/liveTrip/types";
-import type { RideLocationConnection } from "@/lib/rideLocation/types";
+import {
+  RIDE_ENDED_TITLE,
+  type RideLocationConnection,
+  type RideLocationPageState,
+} from "@/lib/rideLocation/types";
 import RideLocationPanel from "./RideLocationPanel";
 
 const RideLocationMap = dynamic(() => import("./RideLocationMap"), {
@@ -37,6 +41,31 @@ function toHeaderConnection(connection: RideLocationConnection): ConnectionState
   if (connection === "live" || connection === "polling") return "live";
   return undefined;
 }
+
+type EndedPageState = Extract<
+  RideLocationPageState,
+  "invalid" | "expired" | "ended" | "completed" | "cancelled"
+>;
+
+function isEndedPageState(state: RideLocationPageState): state is EndedPageState {
+  return (
+    state === "invalid" ||
+    state === "expired" ||
+    state === "ended" ||
+    state === "completed" ||
+    state === "cancelled"
+  );
+}
+
+// Fixed copy per state. Server close reasons are not shown, and no route,
+// driver or last-known position is rendered once a link has ended.
+const ENDED_DESCRIPTION: Record<EndedPageState, string> = {
+  invalid: "Live tracking for this ride is no longer available.",
+  expired: "Live tracking for this ride is no longer available.",
+  ended: "Live location sharing was stopped for this ride.",
+  completed: "The trip is complete and live tracking has stopped.",
+  cancelled: "This ride was cancelled and live tracking has stopped.",
+};
 
 function waitingLabel(partnerName: string | null): string {
   const name = firstName(partnerName);
@@ -59,7 +88,6 @@ export default function RideLocationView() {
   const pageState = isDemo ? "live" : live.pageState;
   const data = isDemo ? getDemoRideLocationView() : live.data;
   const connection = isDemo ? "live" : live.connection;
-  const closeReason = isDemo ? null : live.closeReason;
 
   if (!ready || pageState === "connecting") {
     return (
@@ -70,36 +98,15 @@ export default function RideLocationView() {
     );
   }
 
-  if (pageState === "invalid") {
+  if (isEndedPageState(pageState)) {
     return (
       <div className="flex min-h-dvh flex-col">
         <LiveTripHeader showLiveBadge={false} />
         <TripStateShell
-          icon={<MapPinOff className="h-7 w-7" />}
-          iconTone="danger"
-          title="This link is no longer active"
-          description={
-            closeReason ||
-            "This tracking link is invalid, expired, or sharing was stopped."
-          }
-          ctaLabel="Go to Traveling Partner"
-        />
-      </div>
-    );
-  }
-
-  if (pageState === "expired") {
-    return (
-      <div className="flex min-h-dvh flex-col">
-        <LiveTripHeader showLiveBadge={false} />
-        <TripStateShell
-          icon={<TimerOff className="h-7 w-7" />}
+          icon={<Flag className="h-7 w-7" />}
           iconTone="brand"
-          title="This link is no longer active"
-          description={
-            closeReason ||
-            "This tracking link has expired or sharing was stopped."
-          }
+          title={RIDE_ENDED_TITLE}
+          description={ENDED_DESCRIPTION[pageState]}
           ctaLabel="Go to Traveling Partner"
         />
       </div>
@@ -117,8 +124,6 @@ export default function RideLocationView() {
 
   const pickupLabel = data.pickupAddress || "Pickup";
   const dropoffLabel = data.dropoffAddress || "Drop-off";
-  const frozen =
-    pageState === "ended" || pageState === "completed" || pageState === "cancelled";
 
   return (
     <div className="flex min-h-dvh w-full flex-col lg:h-dvh lg:overflow-hidden">
@@ -151,7 +156,7 @@ export default function RideLocationView() {
             <div className="relative h-full w-full overflow-hidden rounded-2xl border border-[#eceae4] shadow-[0_6px_20px_rgba(11,11,11,0.08)]">
               <RideLocationMap
                 data={data}
-                frozen={frozen}
+                frozen={false}
                 demoDrive={
                   token?.trim().toLowerCase() === "demo" ||
                   token?.trim().toLowerCase() === "demo-active" ||
@@ -160,15 +165,6 @@ export default function RideLocationView() {
                 waitingLabel={waitingLabel(data.partnerName)}
                 className="h-full w-full"
               />
-              {frozen && (
-                <div className="pointer-events-none absolute inset-x-3 top-3 z-[600] rounded-2xl bg-[#0b0b0b]/90 px-4 py-3 text-center text-sm font-semibold text-white shadow-[0_8px_20px_rgba(11,11,11,0.2)]">
-                  {pageState === "cancelled"
-                    ? "This ride was cancelled."
-                    : pageState === "completed"
-                      ? "This ride is complete — live tracking stopped."
-                      : "Sharing has ended — live tracking stopped."}
-                </div>
-              )}
             </div>
           </div>
         </div>
