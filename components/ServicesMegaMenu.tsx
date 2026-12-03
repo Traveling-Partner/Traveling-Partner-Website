@@ -187,22 +187,36 @@ function useMotionPrefs() {
   return { reduceMotion: !!reduceMotion, t };
 }
 
+function MenuGradient({ id }: { id: string }) {
+  return (
+    <defs>
+      <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" y1="3" x2="0" y2="21">
+        <stop offset="0%" stopColor="var(--brand-yellow-start)" />
+        <stop offset="100%" stopColor="var(--brand-yellow-end)" />
+      </linearGradient>
+    </defs>
+  );
+}
+
 function StatIcon({ name }: { name: ServiceStat["icon"] }) {
+  const gradientId = useId();
+  const paint = "url(#" + gradientId + ")";
   const common = {
     width: 18,
     height: 18,
     viewBox: "0 0 24 24",
     fill: "none",
-    className: "shrink-0 text-[#FDB813]",
+    className: "shrink-0",
     "aria-hidden": true as const,
   };
   if (name === "clock") {
     return (
       <svg {...common}>
-        <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" />
+        <MenuGradient id={gradientId} />
+        <circle cx="12" cy="12" r="9" stroke={paint} strokeWidth="1.8" />
         <path
           d="M12 7v5l3 2"
-          stroke="currentColor"
+          stroke={paint}
           strokeWidth="1.8"
           strokeLinecap="round"
         />
@@ -212,15 +226,16 @@ function StatIcon({ name }: { name: ServiceStat["icon"] }) {
   if (name === "car") {
     return (
       <svg {...common}>
+        <MenuGradient id={gradientId} />
         <path
           d="M4 14h16l-1.2-3.6a2 2 0 0 0-1.9-1.4H7.1a2 2 0 0 0-1.9 1.4L4 14Z"
-          stroke="currentColor"
+          stroke={paint}
           strokeWidth="1.7"
           strokeLinejoin="round"
         />
         <path
           d="M6 17.5h.01M18 17.5h.01M5 14v2.5a1.5 1.5 0 0 0 1.5 1.5h.7M17.8 18h.7A1.5 1.5 0 0 0 20 16.5V14"
-          stroke="currentColor"
+          stroke={paint}
           strokeWidth="1.7"
           strokeLinecap="round"
         />
@@ -230,24 +245,26 @@ function StatIcon({ name }: { name: ServiceStat["icon"] }) {
   if (name === "star") {
     return (
       <svg {...common}>
+        <MenuGradient id={gradientId} />
         <path
           d="m12 3.5 2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.8 7.2 18.4l.9-5.4L4.2 9.2l5.4-.8L12 3.5Z"
-          fill="currentColor"
+          fill={paint}
         />
       </svg>
     );
   }
   return (
     <svg {...common}>
+      <MenuGradient id={gradientId} />
       <path
         d="M12 3.5 19 6.5v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9v-5l7-3Z"
-        stroke="currentColor"
+        stroke={paint}
         strokeWidth="1.7"
         strokeLinejoin="round"
       />
       <path
         d="m9.5 12 1.8 1.8 3.5-3.8"
-        stroke="currentColor"
+        stroke={paint}
         strokeWidth="1.7"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -276,26 +293,32 @@ function CheckIcon() {
 }
 
 function MapPinIcon() {
+  const gradientId = useId();
+  const paint = "url(#" + gradientId + ")";
+
   return (
     <svg
       width="18"
       height="18"
       viewBox="0 0 24 24"
       fill="none"
-      className="shrink-0 text-[#FDB813]"
+      className="shrink-0"
       aria-hidden
     >
+      <MenuGradient id={gradientId} />
       <path
         d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z"
-        stroke="currentColor"
+        stroke={paint}
         strokeWidth="1.7"
       />
-      <circle cx="12" cy="10" r="2.4" fill="currentColor" />
+      <circle cx="12" cy="10" r="2.4" fill={paint} />
     </svg>
   );
 }
 
-function ChevronIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
+function ChevronIcon({ className = "h-3.5 w-3.5", brand = false }: { className?: string; brand?: boolean }) {
+  const gradientId = useId();
+
   return (
     <svg
       viewBox="0 0 16 16"
@@ -303,9 +326,12 @@ function ChevronIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
       className={className}
       aria-hidden
     >
+      <MenuGradient id={gradientId} />
       <path
         d="M4 6.25 8 10.25 12 6.25"
-        stroke="currentColor"
+        stroke={brand ? "url(#" + gradientId + ")" : "currentColor"}
+        className="group-hover:[stroke:var(--menu-chevron-gradient)]"
+        style={{ "--menu-chevron-gradient": "url(#" + gradientId + ")" } as CSSProperties}
         strokeWidth="1.75"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -636,7 +662,7 @@ export function ServicesMegaMenuDesktop({
         <motion.span
           animate={{ rotate: open ? 180 : 0 }}
           transition={t(0.2)}
-          className="ml-0.5 inline-flex text-[#0b0b0b]/55 transition-colors duration-200 group-hover:text-[#FDB813]"
+          className="ml-0.5 inline-flex text-[#0b0b0b]/55 transition-colors duration-200"
           aria-hidden
         >
           <ChevronIcon className="h-3.5 w-3.5" />
@@ -776,7 +802,7 @@ export function ServicesMegaMenuDesktop({
                       <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,0.82fr)_minmax(270px,1.28fr)] gap-3">
                         {/* Copy + features */}
                         <div className="min-w-0 pt-0.5">
-                          <p className="font-poppins text-[9px] font-bold uppercase tracking-[0.16em] text-[#FDB813]">
+                          <p className="font-poppins text-[9px] font-bold uppercase tracking-[0.16em] brand-gradient-text">
                             Preview
                           </p>
                           <h3 className="mt-1 font-poppins text-[22px] font-bold leading-none tracking-tight text-[#0b0b0b]">
@@ -844,12 +870,12 @@ export function ServicesMegaMenuDesktop({
                               closeMenu();
                               onNavigate(e, active.href);
                             }}
-                            className="group inline-flex items-center gap-1.5 rounded-full bg-[#0b0b0b] px-3.5 py-1.5 font-poppins text-[11.5px] font-bold text-[#FCE001] outline-none transition-colors hover:bg-[#171717] focus-visible:ring-2 focus-visible:ring-[#FCE001]"
+                            className="group inline-flex items-center gap-1.5 rounded-full bg-[#0b0b0b] px-3.5 py-1.5 font-poppins text-[11.5px] font-bold outline-none transition-colors hover:bg-[#171717] focus-visible:ring-2 focus-visible:ring-[#FCE001]"
                           >
-                            Explore {active.label}
+                            <span className="brand-gradient-text">Explore {active.label}</span>
                             <span
                               aria-hidden
-                              className="transition-transform duration-150 group-hover:translate-x-0.5"
+                              className="brand-gradient-text transition-transform duration-150 group-hover:translate-x-0.5"
                             >
                               →
                             </span>
@@ -1013,19 +1039,19 @@ export function ServicesMobileAccordion({
         onClick={() => setExpanded((v) => !v)}
         className={`flex min-h-[48px] w-full items-center justify-between rounded-2xl px-3.5 font-poppins text-[15px] font-semibold leading-none outline-none transition-colors ${
           anyServiceActive || expanded
-            ? "bg-[#0b0b0b] text-[#FCE001]"
+            ? "bg-[#0b0b0b]"
             : "text-[#0b0b0b] active:bg-[#f5f2ea]"
         }`}
         aria-expanded={expanded}
       >
-        Services
+        <span className={anyServiceActive || expanded ? "brand-gradient-text" : undefined}>Services</span>
         <motion.span
           animate={{ rotate: expanded ? 180 : 0 }}
           transition={t(0.2)}
           className="inline-flex text-current opacity-70"
           aria-hidden
         >
-          <ChevronIcon className="h-4 w-4" />
+          <ChevronIcon className="h-4 w-4" brand={anyServiceActive || expanded} />
         </motion.span>
       </button>
 
@@ -1054,7 +1080,7 @@ export function ServicesMobileAccordion({
                       onClick={() => selectService(service.id, true)}
                       className={`relative flex min-h-[42px] shrink-0 snap-center items-center gap-2 rounded-full px-3 py-1.5 outline-none transition-colors duration-200 ${
                         selected
-                          ? "bg-[#0b0b0b] text-[#FCE001]"
+                          ? "bg-[#0b0b0b]"
                           : "bg-[#f3f0e7] text-[#0b0b0b]"
                       }`}
                     >
@@ -1081,7 +1107,7 @@ export function ServicesMobileAccordion({
                       </span>
                       <span
                         className={`font-poppins text-[12px] ${
-                          selected ? "font-bold" : "font-semibold"
+                          selected ? "font-bold brand-gradient-text" : "font-semibold"
                         }`}
                       >
                         {service.label}
@@ -1098,7 +1124,7 @@ export function ServicesMobileAccordion({
                     key={service.id}
                     className={`h-1.5 rounded-full transition-all duration-300 ${
                       service.id === activeId
-                        ? "w-4 bg-[#FDB813]"
+                        ? "w-4 brand-gradient-fill"
                         : "w-1.5 bg-black/15"
                     }`}
                   />
@@ -1220,10 +1246,10 @@ export function ServicesMobileAccordion({
                       onClose();
                       onNavigate(e, active.href);
                     }}
-                    className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-[#0b0b0b] px-4 font-poppins text-[13px] font-bold text-[#FCE001] active:bg-[#171717]"
+                    className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-[#0b0b0b] px-4 font-poppins text-[13px] font-bold active:bg-[#171717]"
                   >
-                    Explore {active.label}
-                    <span aria-hidden>→</span>
+                    <span className="brand-gradient-text">Explore {active.label}</span>
+                    <span className="brand-gradient-text" aria-hidden>→</span>
                   </Link>
                 </div>
               </div>

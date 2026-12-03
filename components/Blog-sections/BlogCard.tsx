@@ -96,7 +96,7 @@ export default function BlogCard({ blog, getImageSrc, priority = false }: BlogCa
 
   return (
     <Link href={detailHref} className="group block h-full">
-      <article className="flex h-full flex-col overflow-hidden rounded-[24px] border border-[#eceae4] bg-white shadow-[0_8px_28px_rgba(0,0,0,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_36px_rgba(0,0,0,0.1)] sm:rounded-[28px]">
+      <article className="blog-card-surface flex h-full flex-col overflow-hidden">
         {/* Image */}
         <div className="relative aspect-[8/3] overflow-hidden bg-[#f7f4ec]">
           <Image

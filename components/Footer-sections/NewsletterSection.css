@@ -71,9 +71,9 @@
   gap: 0.45rem;
   padding: 0.4rem 0.85rem;
   border-radius: 999px;
-  background: #0b0b0b;
-  border: 1.5px solid #FCE001;
-  color: #FCE001;
+  border: 1.5px solid transparent;
+  background: linear-gradient(#0b0b0b, #0b0b0b) padding-box,
+    var(--brand-yellow-gradient) border-box;
   font-family: var(--font-poppins), Poppins, system-ui, sans-serif;
   font-size: 0.625rem;
   font-weight: 700;
@@ -85,7 +85,6 @@
 .sil__badge-icon {
   width: 0.85rem;
   height: 0.85rem;
-  color: #FCE001;
   flex-shrink: 0;
 }
 
@@ -141,7 +140,7 @@
   width: 1.85rem;
   height: 1.85rem;
   border-radius: 0.55rem;
-  background: #fce001;
+  background: var(--brand-yellow-gradient);
   color: #0b0b0b;
   flex-shrink: 0;
 }
@@ -243,7 +242,7 @@
   border-radius: 999px;
   padding: 0.65rem 1.1rem;
   background: #0b0b0b;
-  color: #fce001;
+
   font-family: var(--font-poppins), Poppins, system-ui, sans-serif;
   font-size: 0.8125rem;
   font-weight: 600;

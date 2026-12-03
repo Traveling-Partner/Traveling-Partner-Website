@@ -110,7 +110,7 @@ export default function BlogDetailHero({ blog }: { blog: BlogDetailHeroData }) {
           {(primaryCategory || dateLabel || readTimeLabel) && (
             <div className="flex max-w-full flex-wrap items-center gap-x-2.5 gap-y-1 text-[12px] sm:text-[13px]">
               {primaryCategory ? (
-                <span className="font-bold uppercase tracking-[0.12em] text-[#c9a40a]">
+                <span className="font-bold uppercase tracking-[0.12em] brand-gradient-text">
                   {primaryCategory}
                 </span>
               ) : null}
