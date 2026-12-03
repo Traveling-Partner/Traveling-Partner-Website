@@ -1752,8 +1752,13 @@ img {
   border-radius: 0 !important;
 }
 
+.ad-slot-live.blog-list-ad {
+  /* Size the creative within the card from the first ad request. */
+  padding: 12px;
+}
+
 .blog-card-surface,
-.ad-slot-live.ad-infeed.blog-list-ad:has(.adsbygoogle[data-ad-status="filled"]) {
+.ad-slot-live.blog-list-ad:is(:has(.adsbygoogle[data-ad-status="filled"]), :has(.adsbygoogle:not([data-ad-status="unfilled"]) iframe)) {
   border: 1px solid #eceae4 !important;
   border-radius: 24px !important;
   background: #fff !important;
@@ -1762,21 +1767,24 @@ img {
 }
 
 .blog-card-surface:hover,
-.ad-slot-live.ad-infeed.blog-list-ad:has(.adsbygoogle[data-ad-status="filled"]):hover {
+.ad-slot-live.blog-list-ad:is(:has(.adsbygoogle[data-ad-status="filled"]), :has(.adsbygoogle:not([data-ad-status="unfilled"]) iframe)):hover {
   transform: translateY(-0.25rem);
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.1) !important;
 }
 
-.ad-slot-live.ad-infeed.blog-list-ad:has(.adsbygoogle[data-ad-status="filled"]) {
+.ad-slot-live.blog-list-ad:is(:has(.adsbygoogle[data-ad-status="filled"]), :has(.adsbygoogle:not([data-ad-status="unfilled"]) iframe)) {
   width: 100% !important;
   height: 100% !important;
-  justify-content: center;
   overflow: visible !important;
 }
 
 @media (min-width: 640px) {
+  .ad-slot-live.blog-list-ad {
+    padding: 20px;
+  }
+
   .blog-card-surface,
-  .ad-slot-live.ad-infeed.blog-list-ad:has(.adsbygoogle[data-ad-status="filled"]) {
+  .ad-slot-live.blog-list-ad:is(:has(.adsbygoogle[data-ad-status="filled"]), :has(.adsbygoogle:not([data-ad-status="unfilled"]) iframe)) {
     border-radius: 28px !important;
   }
 }
