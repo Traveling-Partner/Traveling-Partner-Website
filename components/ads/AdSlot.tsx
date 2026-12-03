@@ -39,7 +39,8 @@ const STATUS_POLL_MS = 500;
 export default function AdSlot({ placement, className = "", format = "auto" }: AdSlotProps) {
   const pathname = usePathname();
   const allowed = isAdsAllowedPath(pathname);
-  const { variant, client, slotId, test } = getAdPlacement(placement);
+  const { variant, client, slotId, test, layoutKey } = getAdPlacement(placement);
+  const blogListAd = placement === "blogList1" || placement === "blogList2";
   const insRef = useRef<HTMLModElement | null>(null);
   const [attempt, setAttempt] = useState(0);
 
@@ -105,10 +106,13 @@ export default function AdSlot({ placement, className = "", format = "auto" }: A
       }, delay);
     };
 
+    const isSettled = (status: string | null) =>
+      status === "filled" || (blogListAd && status === "unfill-optimized");
+
     const onFillOutcome = () => {
       if (stopped) return;
       const status = ins.getAttribute("data-ad-status");
-      if (status === "filled") {
+      if (isSettled(status)) {
         clearStatusWatch();
         return;
       }
@@ -126,12 +130,12 @@ export default function AdSlot({ placement, className = "", format = "auto" }: A
       });
       // Poll as a backup — some fills update status without a reliable attribute mutation.
       pollTimer = window.setInterval(onFillOutcome, STATUS_POLL_MS);
-      onFillOutcome();
       fillTimer = window.setTimeout(() => {
         if (stopped) return;
-        if (ins.getAttribute("data-ad-status") === "filled") return;
+        if (isSettled(ins.getAttribute("data-ad-status"))) return;
         scheduleRetry();
       }, FILL_TIMEOUT_MS);
+      onFillOutcome();
     };
 
     const push = () => {
@@ -141,7 +145,7 @@ export default function AdSlot({ placement, className = "", format = "auto" }: A
       // do not ask Google twice for the same DOM node.
       if (requestedUnits.has(ins) || ins.getAttribute("data-adsbygoogle-status")) {
         clearSizeWatch();
-        if (ins.getAttribute("data-ad-status") === "filled") return;
+        if (isSettled(ins.getAttribute("data-ad-status"))) return;
         watchFill();
         return;
       }
@@ -188,7 +192,7 @@ export default function AdSlot({ placement, className = "", format = "auto" }: A
       clearStatusWatch();
       if (retryTimer) window.clearTimeout(retryTimer);
     };
-  }, [allowed, slotId, pathname, attempt]);
+  }, [allowed, slotId, pathname, attempt, blogListAd]);
 
   if (!allowed || !slotId) return null;
 
@@ -223,9 +227,10 @@ export default function AdSlot({ placement, className = "", format = "auto" }: A
         data-ad-attempt={String(attempt)}
         // "fixed": no format attributes, so Google fills exactly the box's CSS
         // size and never serves a creative taller than the card (no cropping).
-        data-ad-format={format === "fixed" ? undefined : format}
+        data-ad-format={layoutKey ? "fluid" : format === "fixed" ? undefined : format}
+        data-ad-layout-key={layoutKey}
         data-full-width-responsive={
-          format === "fixed" ? undefined : fullWidthResponsive ? "true" : "false"
+          layoutKey || format === "fixed" ? undefined : fullWidthResponsive ? "true" : "false"
         }
         data-adtest={test ? "on" : undefined}
       />
