@@ -5,7 +5,7 @@ import { Phone, Share2, ShieldAlert } from "lucide-react";
 
 /**
  * Contact and SOS both call the real, existing Traveling Partner support
- * line (+92 325 2801261 — already used in ContactFormSection.tsx). There is
+ * line (+92 325 2111261 — already used in ContactFormSection.tsx). There is
  * no dedicated emergency-dispatch API in this project, so SOS intentionally
  * routes to the same real support number rather than faking an emergency
  * pipeline.
@@ -15,7 +15,7 @@ import { Phone, Share2, ShieldAlert } from "lucide-react";
  * alone, the same way a camera shutter button stands out from the controls
  * beside it.
  */
-const SUPPORT_TEL = "tel:+923252801261";
+const SUPPORT_TEL = "tel:+923252111261";
 
 function ActionButton({
   href,

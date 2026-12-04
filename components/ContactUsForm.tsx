@@ -29,8 +29,8 @@ import {
 import { useClearOnRouteChange } from "@/lib/useClearOnRouteChange";
 
 /** Figma Contact — node 124:3877 */
-const PHONE_DISPLAY = "+92 325 2801261";
-const PHONE_HREF = "tel:+923252801261";
+const PHONE_DISPLAY = "+92 325 2111261";
+const PHONE_HREF = "tel:+923252111261";
 
 const accentItalicClass =
   "font-poppins font-normal italic bg-gradient-to-b from-[#fce001] to-[#fdb813] bg-clip-text text-transparent";

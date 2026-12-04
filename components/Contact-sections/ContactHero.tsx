@@ -134,12 +134,12 @@ export default function ContactHero() {
           <PlusSep />
 
           <a
-            href="tel:+923252801261"
+            href="tel:+923252111261"
             className="inline-flex items-center justify-center gap-2 transition-opacity hover:opacity-80 sm:justify-start"
           >
             <PhoneIcon className="h-4 w-4 shrink-0 text-[#8a8983]" />
             <span className="text-[13px] font-bold text-[#0b0b0b] sm:text-[14px]">
-              +92 325 2801261
+              +92 325 2111261
             </span>
           </a>
         </div>
