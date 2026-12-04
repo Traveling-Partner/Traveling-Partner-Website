@@ -149,6 +149,7 @@ const EMPTY: RideLocationViewData = {
   vehiclePlate: null,
   vehicleColor: null,
   vehicleKind: "car",
+  vehiclePhoto: null,
   pickupLatitude: null,
   pickupLongitude: null,
   pickupAddress: null,
@@ -165,6 +166,20 @@ function merge(
   patch: Partial<RideLocationViewData>
 ): RideLocationViewData {
   return { ...base, ...patch };
+}
+
+function resolveVehiclePhoto(
+  data: { vehiclePhoto?: string | null; vehicleImageUrl?: string | null; vehicleImage?: string | null },
+  previous: string | null
+): string | null {
+  for (const candidate of [data.vehiclePhoto, data.vehicleImageUrl, data.vehicleImage]) {
+    const url = asNullableString(candidate);
+    if (!url) continue;
+    const lower = url.toLowerCase();
+    if (lower.startsWith("https://") || lower.startsWith("http://")) return url;
+    if (url.startsWith("/") && !url.startsWith("//") && !url.includes("\\")) return url;
+  }
+  return previous;
 }
 
 function patchFromUpdate(
@@ -193,6 +208,7 @@ function patchFromUpdate(
     vehicleModel: asNullableString(data.vehicleModel) ?? base.vehicleModel,
     vehiclePlate: asNullableString(data.vehiclePlate) ?? base.vehiclePlate,
     vehicleColor: asNullableString(data.vehicleColor) ?? base.vehicleColor,
+    vehiclePhoto: resolveVehiclePhoto(data, base.vehiclePhoto),
     vehicleKind:
       vehicleKindFromText([
         data.vehicleType,
@@ -255,6 +271,7 @@ export function viewFromSnapshot(
     partnerPhoto: base.partnerPhoto ?? asNullableString(data.driverPhoto),
     vehiclePlate: asNullableString(data.vehicleRegistrationNo) ?? base.vehiclePlate,
     vehicleColor: asNullableString(data.vehicleColor) ?? base.vehicleColor,
+    vehiclePhoto: resolveVehiclePhoto(data, base.vehiclePhoto),
     vehicleKind:
       vehicleKindFromText([
         data.vehicleType,

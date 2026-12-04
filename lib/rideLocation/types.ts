@@ -61,6 +61,9 @@ export interface RideLocationUpdatePayload {
   vehicleModel?: string | null;
   vehiclePlate?: string | null;
   vehicleColor?: string | null;
+  vehiclePhoto?: string | null;
+  vehicleImageUrl?: string | null;
+  vehicleImage?: string | null;
   /** CAR, MOTORCYCLE, BIKE, or a service name from the share payload. */
   vehicleType?: string | null;
   rideType?: string | null;
@@ -85,6 +88,9 @@ export interface RideLocationSnapshotData {
   driverName?: string | null;
   driverPhoto?: string | null;
   vehicleColor?: string | null;
+  vehiclePhoto?: string | null;
+  vehicleImageUrl?: string | null;
+  vehicleImage?: string | null;
   vehicleRegistrationNo?: string | null;
   vehicleType?: string | null;
   rideType?: string | null;
@@ -122,6 +128,7 @@ export interface RideLocationViewData {
   vehicleModel: string | null;
   vehiclePlate: string | null;
   vehicleColor: string | null;
+  vehiclePhoto: string | null;
   vehicleKind: VehicleKind;
   pickupLatitude: number | null;
   pickupLongitude: number | null;

@@ -1,6 +1,8 @@
-import { Compass, MapPin, Navigation, User } from "lucide-react";
+"use client";
+
+import { useState } from "react";
+import { Bike, CarFront, Compass, MapPin, Navigation, User } from "lucide-react";
 import PersonInfo from "@/components/live-trip/PersonInfo";
-import VehicleInfo from "@/components/live-trip/VehicleInfo";
 import { firstName } from "@/lib/rideLocation/parse";
 import type { RideLocationPageState, RideLocationViewData } from "@/lib/rideLocation/types";
 import { RIDE_STATUS_LINE } from "@/lib/rideLocation/types";
@@ -85,6 +87,50 @@ function Fact({
 
 const EYEBROW = "text-[11px] font-bold uppercase tracking-[0.08em] text-[#6f6e68]";
 
+function RideVehicleCard({ data }: { data: RideLocationViewData }) {
+  const [failedPhoto, setFailedPhoto] = useState<string | null>(null);
+  const photo = data.vehiclePhoto === failedPhoto ? null : data.vehiclePhoto;
+  const model = [data.vehicleMake, data.vehicleModel].filter(Boolean).join(" ") || "Vehicle";
+  const VehicleIcon = data.vehicleKind === "motorcycle" ? Bike : CarFront;
+
+  return (
+    <div className="rounded-xl border border-[#eae6db] bg-[#faf9f5] p-3">
+      <div className="flex items-center gap-3">
+        {photo ? (
+          <div className="flex h-[58px] w-[88px] shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#eee9dc] bg-white p-1 sm:h-[65px] sm:w-[104px]">
+            {/* API photos can use hosts outside Next Image's configured list. */}
+            <img
+              key={photo}
+              src={photo}
+              alt={model}
+              onError={() => setFailedPhoto(photo)}
+              className="h-full w-full object-contain"
+            />
+          </div>
+        ) : (
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl brand-gradient-fill text-[#0b0b0b]" aria-hidden="true">
+            <VehicleIcon className="h-6 w-6" strokeWidth={1.8} />
+          </span>
+        )}
+        <div className="min-w-0">
+          <p className="break-words text-sm font-bold leading-tight text-[#0b0b0b]">{model}</p>
+          {data.vehicleColor && (
+            <p className="mt-0.5 text-xs font-medium text-[#625f55]">{data.vehicleColor}</p>
+          )}
+          {data.vehiclePlate && (
+            <span className="mt-1.5 inline-block max-w-full break-words rounded border border-[#ddd5bd] bg-[#fff8dc] px-2 py-0.5 font-mono text-xs font-bold tracking-wide text-[#0b0b0b]" aria-label={"License plate " + data.vehiclePlate}>
+              {data.vehiclePlate}
+            </span>
+          )}
+        </div>
+      </div>
+      <p className="mt-2 border-t border-[#eae6db] pt-2 text-xs text-[#625f55]">
+        Confirm the plate and color before boarding.
+      </p>
+    </div>
+  );
+}
+
 interface RideLocationPanelProps {
   data: RideLocationViewData;
   pageState: RideLocationPageState;
@@ -101,7 +147,7 @@ export default function RideLocationPanel({
   const passengerName = data.passengerFirstName;
   const driverName = data.driverName;
   const vehicleReady = Boolean(
-    data.vehicleMake || data.vehicleModel || data.vehiclePlate || data.vehicleColor
+    data.vehicleMake || data.vehicleModel || data.vehiclePlate || data.vehicleColor || data.vehiclePhoto
   );
   const pickupLat = formatCoord(data.pickupLatitude);
   const pickupLng = formatCoord(data.pickupLongitude);
@@ -279,14 +325,7 @@ export default function RideLocationPanel({
             {vehicleReady && (
               <div className="flex flex-col gap-2.5">
                 <span className={EYEBROW}>Vehicle</span>
-                <VehicleInfo
-                  vehicle={{
-                    make: data.vehicleMake || "Vehicle",
-                    model: data.vehicleModel || "",
-                    plateNumber: data.vehiclePlate || "—",
-                    color: data.vehicleColor || undefined,
-                  }}
-                />
+                <RideVehicleCard data={data} />
               </div>
             )}
           </div>

@@ -3,11 +3,9 @@
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { MapPinOff, TimerOff } from "lucide-react";
+import { ArrowRight, MapPinOff, TimerOff } from "lucide-react";
 import LiveTripHeader from "@/components/live-trip/LiveTripHeader";
-import TripLoadingState from "@/components/live-trip/TripLoadingState";
-import TripRouteBar from "@/components/live-trip/TripRouteBar";
-import TripSpinner from "@/components/live-trip/TripSpinner";
+import TPLoader from "@/components/TPLoader";
 import TripStateShell from "@/components/live-trip/TripStateShell";
 import { useRideLocation } from "@/hooks/useRideLocation";
 import {
@@ -21,16 +19,31 @@ import {
 } from "@/lib/rideLocation/token";
 import type { ConnectionState } from "@/lib/liveTrip/types";
 import type { RideLocationConnection } from "@/lib/rideLocation/types";
+import RideLocationLoading from "./RideLocationLoading";
 import RideLocationPanel from "./RideLocationPanel";
+
+const MINIMUM_STARTUP_LOADER_MS = 450;
 
 const RideLocationMap = dynamic(() => import("./RideLocationMap"), {
   ssr: false,
   loading: () => (
     <div className="flex h-full w-full items-center justify-center bg-[#f3f2ee]">
-      <TripSpinner label="Loading map…" />
+      <TPLoader size={60} />
     </div>
   ),
 });
+
+function RideStop({ label, address, icon }: { label: string; address: string; icon: string }) {
+  return (
+    <div className="flex min-w-0 items-center gap-2.5 rounded-xl bg-[#f7f6f1] px-2.5 py-2 sm:px-3">
+      <img src={icon} alt="" width={34} height={34} className="h-[34px] w-[34px] shrink-0" />
+      <div className="min-w-0">
+        <p className="text-[11px] font-semibold uppercase tracking-wide text-[#625f55]">{label}</p>
+        <p className="break-words text-sm font-semibold leading-snug text-[#0b0b0b]">{address}</p>
+      </div>
+    </div>
+  );
+}
 
 function toHeaderConnection(connection: RideLocationConnection): ConnectionState | undefined {
   if (connection === "reconnecting") return "reconnecting";
@@ -47,6 +60,12 @@ export default function RideLocationView() {
   const searchParams = useSearchParams();
   const [token, setToken] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
+  const [showStartupLoader, setShowStartupLoader] = useState(true);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setShowStartupLoader(false), MINIMUM_STARTUP_LOADER_MS);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     const fromQuery = tokenFromSearch(searchParams?.toString() ?? "");
@@ -61,13 +80,8 @@ export default function RideLocationView() {
   const connection = isDemo ? "live" : live.connection;
   const closeReason = isDemo ? null : live.closeReason;
 
-  if (!ready || pageState === "connecting") {
-    return (
-      <div className="flex min-h-dvh flex-col">
-        <LiveTripHeader showLiveBadge={false} />
-        <TripLoadingState label="Connecting…" />
-      </div>
-    );
+  if (showStartupLoader || !ready || pageState === "connecting") {
+    return <RideLocationLoading />;
   }
 
   if (pageState === "invalid") {
@@ -107,12 +121,7 @@ export default function RideLocationView() {
   }
 
   if (!data) {
-    return (
-      <div className="flex min-h-dvh flex-col">
-        <LiveTripHeader showLiveBadge={false} />
-        <TripLoadingState label="Connecting…" />
-      </div>
-    );
+    return <RideLocationLoading />;
   }
 
   const pickupLabel = data.pickupAddress || "Pickup";
@@ -131,20 +140,14 @@ export default function RideLocationView() {
       <div className="flex flex-1 flex-col lg:flex-row lg:overflow-hidden">
         <div className="flex flex-col lg:min-w-0 lg:flex-1">
           {(data.pickupAddress || data.dropoffAddress) && (
-            <TripRouteBar
-              pickup={{
-                lat: data.pickupLatitude ?? 0,
-                lng: data.pickupLongitude ?? 0,
-                label: pickupLabel,
-                address: data.pickupAddress || pickupLabel,
-              }}
-              destination={{
-                lat: data.dropoffLatitude ?? 0,
-                lng: data.dropoffLongitude ?? 0,
-                label: dropoffLabel,
-                address: data.dropoffAddress || dropoffLabel,
-              }}
-            />
+            <section
+              aria-label="Ride route"
+              className="grid shrink-0 gap-2 border-b border-[#eceae4] bg-white px-2.5 py-2.5 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-center sm:gap-3 sm:px-3 lg:px-5"
+            >
+              <RideStop label="Pickup" address={pickupLabel} icon="/images/ride-map-pickup-pin.png" />
+              <ArrowRight aria-hidden="true" className="hidden h-4 w-4 text-[#6f6e68] sm:block" />
+              <RideStop label="Drop-off" address={dropoffLabel} icon="/images/ride-map-dropoff-pin.png" />
+            </section>
           )}
 
           <div className="sticky top-14 z-10 h-[30vh] w-full shrink-0 bg-[#f7f6f1] p-2.5 sm:top-16 sm:h-[34vh] sm:p-3 lg:relative lg:top-0 lg:h-auto lg:min-h-0 lg:flex-1 lg:p-5">
