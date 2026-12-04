@@ -13,7 +13,7 @@ interface TripStateShellProps {
 
 const TONE_CLASSES: Record<string, string> = {
   neutral: "bg-black/5 text-[#0b0b0b]",
-  brand: "bg-[#fdb813]/15 text-[#8a5a00]",
+  brand: "brand-gradient-fill text-[#0b0b0b]",
   success: "bg-[#16a34a]/10 text-[#16a34a]",
   danger: "bg-[#b91c1c]/10 text-[#b91c1c]",
 };

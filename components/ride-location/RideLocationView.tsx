@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { ArrowRight, MapPinOff, TimerOff } from "lucide-react";
+import { MapPinOff, TimerOff } from "lucide-react";
 import LiveTripHeader from "@/components/live-trip/LiveTripHeader";
 import TPLoader from "@/components/TPLoader";
 import TripStateShell from "@/components/live-trip/TripStateShell";
@@ -32,18 +32,6 @@ const RideLocationMap = dynamic(() => import("./RideLocationMap"), {
     </div>
   ),
 });
-
-function RideStop({ label, address, icon }: { label: string; address: string; icon: string }) {
-  return (
-    <div className="flex min-w-0 items-center gap-2.5 rounded-xl bg-[#f7f6f1] px-2.5 py-2 sm:px-3">
-      <img src={icon} alt="" width={34} height={34} className="h-[34px] w-[34px] shrink-0" />
-      <div className="min-w-0">
-        <p className="text-[11px] font-semibold uppercase tracking-wide text-[#625f55]">{label}</p>
-        <p className="break-words text-sm font-semibold leading-snug text-[#0b0b0b]">{address}</p>
-      </div>
-    </div>
-  );
-}
 
 function toHeaderConnection(connection: RideLocationConnection): ConnectionState | undefined {
   if (connection === "reconnecting") return "reconnecting";
@@ -124,8 +112,6 @@ export default function RideLocationView() {
     return <RideLocationLoading />;
   }
 
-  const pickupLabel = data.pickupAddress || "Pickup";
-  const dropoffLabel = data.dropoffAddress || "Drop-off";
   const frozen =
     pageState === "ended" || pageState === "completed" || pageState === "cancelled";
 
@@ -139,18 +125,7 @@ export default function RideLocationView() {
 
       <div className="flex flex-1 flex-col lg:flex-row lg:overflow-hidden">
         <div className="flex flex-col lg:min-w-0 lg:flex-1">
-          {(data.pickupAddress || data.dropoffAddress) && (
-            <section
-              aria-label="Ride route"
-              className="grid shrink-0 gap-2 border-b border-[#eceae4] bg-white px-2.5 py-2.5 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-center sm:gap-3 sm:px-3 lg:px-5"
-            >
-              <RideStop label="Pickup" address={pickupLabel} icon="/images/ride-map-pickup-pin.png" />
-              <ArrowRight aria-hidden="true" className="hidden h-4 w-4 text-[#6f6e68] sm:block" />
-              <RideStop label="Drop-off" address={dropoffLabel} icon="/images/ride-map-dropoff-pin.png" />
-            </section>
-          )}
-
-          <div className="sticky top-14 z-10 h-[30vh] w-full shrink-0 bg-[#f7f6f1] p-2.5 sm:top-16 sm:h-[34vh] sm:p-3 lg:relative lg:top-0 lg:h-auto lg:min-h-0 lg:flex-1 lg:p-5">
+          <div className="sticky top-14 z-10 h-[44dvh] w-full shrink-0 bg-[#f7f6f1] p-2.5 sm:top-16 sm:h-[48dvh] sm:p-3 lg:relative lg:top-0 lg:h-auto lg:min-h-0 lg:flex-1 lg:p-5">
             <div className="relative h-full w-full overflow-hidden rounded-2xl border border-[#eceae4] shadow-[0_6px_20px_rgba(11,11,11,0.08)]">
               <RideLocationMap
                 data={data}

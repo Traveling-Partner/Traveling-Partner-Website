@@ -1,3 +1,5 @@
+import { useId } from "react";
+import TrackingIconGradient from "./TrackingIconGradient";
 import Image from "next/image";
 import { BadgeCheck, Star } from "lucide-react";
 
@@ -36,6 +38,8 @@ export default function PersonInfo({
   totalTrips,
   memberSince,
 }: PersonInfoProps) {
+  const ratingGradientId = useId();
+  const ratingPaint = "url(#" + ratingGradientId + ")";
   const meta: string[] = [];
   if (subtitle) meta.push(subtitle);
   if (totalTrips !== undefined) meta.push(`${totalTrips.toLocaleString()} trips`);
@@ -44,7 +48,7 @@ export default function PersonInfo({
   return (
     <div className="flex items-center gap-3">
       {avatarUrl ? (
-        <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full ring-2 ring-[#fdb813]/60 ring-offset-2 ring-offset-white">
+        <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border-2 border-transparent brand-gradient-fill">
           <Image
             src={avatarUrl}
             alt={`Photo of ${name}`}
@@ -54,8 +58,8 @@ export default function PersonInfo({
           />
         </div>
       ) : (
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#0b0b0b] text-sm font-bold text-[#fce001]">
-          {initials(name)}
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#0b0b0b] text-sm font-bold">
+          <span className="brand-gradient-text">{initials(name)}</span>
         </div>
       )}
 
@@ -76,7 +80,9 @@ export default function PersonInfo({
         <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs font-medium text-[#6f6e68]">
           {rating !== undefined && (
             <span className="inline-flex items-center gap-1">
-              <Star className="h-3.5 w-3.5 fill-[#fdb813] text-[#fdb813]" />
+              <Star className="h-3.5 w-3.5" fill={ratingPaint} stroke={ratingPaint} aria-hidden="true">
+                <TrackingIconGradient id={ratingGradientId} />
+              </Star>
               {rating.toFixed(1)}
             </span>
           )}

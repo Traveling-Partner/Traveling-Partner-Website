@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import { Bike, CarFront, Compass, MapPin, Navigation, User } from "lucide-react";
+import { useId, useState } from "react";
+import { Bike, CarFront, Compass, User } from "lucide-react";
 import PersonInfo from "@/components/live-trip/PersonInfo";
+import TrackingIconGradient from "@/components/live-trip/TrackingIconGradient";
 import { firstName } from "@/lib/rideLocation/parse";
 import type { RideLocationPageState, RideLocationViewData } from "@/lib/rideLocation/types";
 import { RIDE_STATUS_LINE } from "@/lib/rideLocation/types";
@@ -143,6 +144,7 @@ export default function RideLocationPanel({
   preview = false,
 }: RideLocationPanelProps) {
   const meta = statusMeta(data, pageState);
+  const compassGradientId = useId();
   const trackedName = data.partnerName || data.driverName;
   const passengerName = data.passengerFirstName;
   const driverName = data.driverName;
@@ -162,28 +164,28 @@ export default function RideLocationPanel({
     <div className="relative w-full rounded-t-[24px] bg-white pt-4 shadow-[0_-8px_30px_rgba(11,11,11,0.06)] lg:w-[440px] lg:shrink-0 lg:overflow-y-auto lg:rounded-none lg:border-l lg:border-[#eceae4] lg:pt-5 lg:shadow-none xl:w-[500px]">
       <div className="flex flex-col gap-4 px-4 pb-6 pt-1 sm:px-5">
         {preview ? (
-          <div className="rounded-full bg-[#0b0b0b] px-3 py-1.5 text-center text-[10px] font-bold uppercase tracking-[0.12em] text-[#fce001]">
-            Preview · sample payload
+          <div className="rounded-full bg-[#0b0b0b] px-3 py-1.5 text-center text-[10px] font-bold uppercase tracking-[0.12em]">
+            <span className="brand-gradient-text">Preview · sample payload</span>
           </div>
         ) : null}
 
         <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#111110] via-[#0b0b0b] to-[#0b0b0b] px-5 py-5 shadow-[0_20px_45px_rgba(11,11,11,0.3)] sm:px-6 sm:py-6">
-          <div className="pointer-events-none absolute -right-12 -top-16 h-44 w-44 rounded-full bg-[#fdb813]/20 blur-3xl" />
+          <div className="pointer-events-none absolute -right-12 -top-16 h-44 w-44 rounded-full brand-gradient-fill opacity-20 blur-3xl" />
           <div className="relative flex flex-wrap items-center gap-2">
             {pageState === "live" ? (
               <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813]" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full brand-gradient-fill opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full brand-gradient-fill" />
               </span>
             ) : (
               <span className="h-2 w-2 rounded-full bg-white/40" />
             )}
-            <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#fce001]">
+            <span className="text-[11px] font-bold uppercase tracking-[0.12em] brand-gradient-text">
               {meta.label}
             </span>
             {data.sharingActive ? (
-              <span className="rounded-full bg-[#fce001]/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] text-[#fce001]">
-                Sharing on
+              <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em]">
+                <span className="brand-gradient-text">Sharing on</span>
               </span>
             ) : (
               <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] text-white/55">
@@ -213,10 +215,10 @@ export default function RideLocationPanel({
                 <img
                   src={data.partnerPhoto || data.driverPhoto || ""}
                   alt=""
-                  className="h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-[#fdb813] ring-offset-2 ring-offset-[#0b0b0b]"
+                  className="h-12 w-12 shrink-0 rounded-full object-cover border-2 border-transparent brand-gradient-fill"
                 />
               ) : (
-                <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/10 text-sm font-bold text-white ring-2 ring-[#fdb813] ring-offset-2 ring-offset-[#0b0b0b]">
+                <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full brand-gradient-fill text-sm font-bold text-[#0b0b0b]">
                   {initials(trackedName)}
                 </div>
               )}
@@ -235,7 +237,7 @@ export default function RideLocationPanel({
             <span className={EYEBROW}>Route</span>
             <div className="mt-3 flex flex-col gap-3">
               <div className="flex gap-3">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#fdb813]" />
+                <img src="/images/ride-map-pickup-pin.png" alt="" width={32} height={32} className="h-8 w-8 shrink-0" />
                 <div className="min-w-0">
                   <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#9b9a93]">
                     Pickup
@@ -250,9 +252,9 @@ export default function RideLocationPanel({
                   ) : null}
                 </div>
               </div>
-              <div className="ml-[7px] h-4 w-px bg-[#eceae4]" />
+              <div className="ml-[15px] h-4 w-px bg-[#eceae4]" />
               <div className="flex gap-3">
-                <Navigation className="mt-0.5 h-4 w-4 shrink-0 text-[#0b0b0b]" />
+                <img src="/images/ride-map-dropoff-pin.png" alt="" width={32} height={32} className="h-8 w-8 shrink-0" />
                 <div className="min-w-0">
                   <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#9b9a93]">
                     Drop-off
@@ -274,7 +276,9 @@ export default function RideLocationPanel({
         {(liveLat || heading || updated) && (
           <div className="rounded-2xl border border-[#eceae4] bg-white p-4 shadow-[0_4px_16px_rgba(11,11,11,0.04)]">
             <div className="mb-3 flex items-center gap-2">
-              <Compass className="h-4 w-4 text-[#fdb813]" />
+              <Compass className="h-4 w-4" stroke={"url(#" + compassGradientId + ")"} aria-hidden="true">
+                <TrackingIconGradient id={compassGradientId} />
+              </Compass>
               <span className={EYEBROW}>Live position</span>
             </div>
             <div className="grid grid-cols-2 gap-2">
