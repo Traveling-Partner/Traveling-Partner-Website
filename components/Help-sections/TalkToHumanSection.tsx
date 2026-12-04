@@ -9,7 +9,7 @@ const SUPPORT_CARDS = [
     icon: HELP_ICONS.phone,
     title: "Talk to support",
     subtitle: "Speak with our team directly",
-    href: "tel:+923252801261",
+    href: "tel:+923252111261",
   },
   {
     icon: HELP_ICONS.chat,

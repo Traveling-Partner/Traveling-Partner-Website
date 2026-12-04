@@ -20,8 +20,8 @@ const CONTACT_CARDS = [
   {
     icon: HELP_ICONS.phone,
     label: "PHONE SUPPORT",
-    value: "+92 325 2801261",
-    href: "tel:+923252801261",
+    value: "+92 325 2111261",
+    href: "tel:+923252111261",
   },
   {
     icon: HELP_ICONS.chat,

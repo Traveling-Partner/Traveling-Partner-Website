@@ -24,9 +24,9 @@ const CONTACT_ACTIONS = [
   },
   {
     label: "Call",
-    href: "tel:+923252801261",
+    href: "tel:+923252111261",
     icon: "/images/terms/icon-contact-phone.png",
-    detail: "+92 325 2801261",
+    detail: "+92 325 2111261",
   },
   {
     label: "Message",

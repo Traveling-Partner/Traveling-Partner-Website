@@ -2,7 +2,7 @@
 
 import { ShieldAlert } from "lucide-react";
 
-const SUPPORT_TEL = "tel:+923252801261";
+const SUPPORT_TEL = "tel:+923252111261";
 
 /**
  * Always-visible safety affordance, independent of the info sheet's
