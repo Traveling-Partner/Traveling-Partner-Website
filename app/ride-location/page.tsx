@@ -1,9 +1,8 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/pageMetadata";
-import LiveTripHeader from "@/components/live-trip/LiveTripHeader";
 import RideLocationView from "@/components/ride-location/RideLocationView";
-import TripLoadingState from "@/components/live-trip/TripLoadingState";
+import RideLocationLoading from "@/components/ride-location/RideLocationLoading";
 
 // Fixed, generic preview: the share token is read in the browser only, so no
 // rider, driver or location detail can reach a link preview.
@@ -17,15 +16,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-function RideLocationFallback() {
-  return (
-    <div className="flex min-h-dvh flex-col">
-      <LiveTripHeader showLiveBadge={false} />
-      <TripLoadingState />
-    </div>
-  );
-}
-
 /**
  * Public family share page. Backend links are /ride-location/{token}.
  * Static export cannot emit a file per token, so unknown paths hit 404.html
@@ -35,7 +25,7 @@ function RideLocationFallback() {
  */
 export default function RideLocationPage() {
   return (
-    <Suspense fallback={<RideLocationFallback />}>
+    <Suspense fallback={<RideLocationLoading />}>
       <RideLocationView />
     </Suspense>
   );

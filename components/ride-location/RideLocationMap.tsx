@@ -6,7 +6,7 @@ import "leaflet/dist/leaflet.css";
 import { LocateFixed } from "lucide-react";
 import { hasLivePosition, isFiniteCoord } from "@/lib/rideLocation/parse";
 import type { RideLocationViewData } from "@/lib/rideLocation/types";
-import TripSpinner from "@/components/live-trip/TripSpinner";
+import TPLoader from "@/components/TPLoader";
 
 const TILE_URL = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
 const TILE_ATTRIBUTION =
@@ -17,8 +17,9 @@ const LOAD_TIMEOUT_MS = 12_000;
 const DEMO_KMH = 36;
 const LIVE_MIN_KMH = 18;
 const LIVE_MAX_KMH = 52;
-const CAR_W = 24;
-const CAR_H = 54;
+const CAR_W = 29;
+const CAR_H = 58;
+const CAR_SRC = "/images/ride-map-yellow-car.webp?v=2";
 const BIKE_W = 28;
 const BIKE_H = 72;
 const BIKE_SRC = "/images/map-bike.png?v=2";
@@ -89,15 +90,15 @@ function markerBox(kind: "car" | "motorcycle") {
   return { w, h, iconW: w + 4, iconH: h + 6 };
 }
 
-/** Top-down photo, nose up. Car for car rides, motorcycle for bike rides. */
+/** Both marker images face north at zero degrees. */
 function markerIconHtml(bearingDeg: number, kind: "car" | "motorcycle"): string {
   const box = markerBox(kind);
-  const src = kind === "motorcycle" ? BIKE_SRC : "/images/map-car.png";
+  const src = kind === "motorcycle" ? BIKE_SRC : CAR_SRC;
   const rounded = Math.round(bearingDeg);
   return (
     `<div style="width:${box.iconW}px;height:${box.iconH}px;display:flex;align-items:center;justify-content:center;">` +
     `<div data-car-rotator="1" data-bearing="${rounded}" style="transform:rotate(${rounded}deg);width:${box.w}px;height:${box.h}px;line-height:0;filter:drop-shadow(0 1px 1px rgba(32,33,36,0.35));">` +
-    `<img src="${src}" alt="" width="${box.w}" height="${box.h}" draggable="false" style="display:block;width:${box.w}px;height:${box.h}px;pointer-events:none;" />` +
+    `<img src="${src}" alt="" width="${box.w}" height="${box.h}" draggable="false" style="display:block;width:${box.w}px;height:${box.h}px;object-fit:contain;pointer-events:none;" />` +
     `</div></div>`
   );
 }
@@ -610,6 +611,7 @@ export default function RideLocationMap({
       zoomAnimation: true,
       markerZoomAnimation: true,
     });
+    map.attributionControl.setPrefix(false);
     mapRef.current = map;
 
     const fitRoute = () => {
@@ -751,7 +753,7 @@ export default function RideLocationMap({
     const kind = data.vehicleKind === "motorcycle" ? "motorcycle" : "car";
     const marker = carMarkerRef.current;
     const markerImg = marker?.getElement()?.querySelector("img");
-    const markerSrc = kind === "motorcycle" ? BIKE_SRC : "/images/map-car.png";
+    const markerSrc = kind === "motorcycle" ? BIKE_SRC : CAR_SRC;
     if (marker && markerImg && markerImg.getAttribute("src") !== markerSrc) {
       marker.setIcon(markerDivIcon(bearingRef.current, kind));
     }
@@ -919,7 +921,7 @@ export default function RideLocationMap({
 
       {!mapReady && (
         <div className="absolute inset-0 z-10 flex items-center justify-center bg-[#f3f2ee]">
-          <TripSpinner label="Loading map…" />
+          <TPLoader size={60} />
         </div>
       )}
     </div>

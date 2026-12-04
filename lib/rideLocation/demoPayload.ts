@@ -36,6 +36,8 @@ export function getDemoRideLocationView(): RideLocationViewData {
     vehicleModel: "Corolla",
     vehiclePlate: "LEA-1234",
     vehicleColor: "White",
+    vehicleKind: "car",
+    vehiclePhoto: null,
     pickupLatitude: 31.5204,
     pickupLongitude: 74.3587,
     pickupAddress: "Gulberg, Lahore",
