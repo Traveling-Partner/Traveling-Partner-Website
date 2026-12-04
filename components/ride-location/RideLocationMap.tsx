@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { LocateFixed } from "lucide-react";
@@ -24,7 +24,7 @@ const BIKE_H = 72;
 const BIKE_SRC = "/images/map-bike.png?v=2";
 /** Only a real junction slows the car. Gentle bends stay at road speed. */
 const SHARP_TURN_DEG = 55;
-const ROUTE_BLUE = "#1a73e8";
+const SVG_NS = "http://www.w3.org/2000/svg";
 const LOOK_BACK_KM = 0.4;
 const LOOK_AHEAD_KM = 20;
 
@@ -32,14 +32,56 @@ type GeoPoint = { lat: number; lng: number };
 
 type RouteSnap = { point: GeoPoint; bearing: number; along: number };
 
-function pinIconHtml(color: string): string {
-  return (
-    `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="30" viewBox="0 0 22 30">` +
-    `<line x1="11" y1="16" x2="11" y2="28" stroke="${color}" stroke-width="2" stroke-opacity="0.5"/>` +
-    `<circle cx="11" cy="10" r="8" fill="${color}" stroke="white" stroke-width="3"/>` +
-    `</svg>`
-  );
+function applyRouteGradient(route: L.Polyline, map: L.Map, id: string) {
+  const path = route.getElement();
+  const svg = path?.ownerSVGElement;
+  if (!path || !svg) return;
+
+  const defs = document.createElementNS(SVG_NS, "defs");
+  const gradient = document.createElementNS(SVG_NS, "linearGradient");
+  gradient.id = id;
+  gradient.setAttribute("gradientUnits", "userSpaceOnUse");
+
+  const start = document.createElementNS(SVG_NS, "stop");
+  start.setAttribute("offset", "0%");
+  start.style.stopColor = "var(--brand-yellow-start, #FCE001)";
+  const end = document.createElementNS(SVG_NS, "stop");
+  end.setAttribute("offset", "100%");
+  end.style.stopColor = "var(--brand-yellow-end, #FDB813)";
+  gradient.append(start, end);
+  defs.append(gradient);
+  svg.prepend(defs);
+
+  // Use the rendered bounds so even a perfectly horizontal or vertical route
+  // gets a usable gradient. Leaflet redraws and clips the path after map moves.
+  const update = () => {
+    const { x, y, width, height } = path.getBBox();
+    gradient.setAttribute("x1", String(x));
+    gradient.setAttribute("y1", String(y));
+    gradient.setAttribute("x2", String(x + (width || (height ? 0 : 1))));
+    gradient.setAttribute("y2", String(y + height));
+  };
+
+  update();
+  path.style.stroke = 'url(#' + id + ') #FDB813';
+  map.on("moveend zoomend", update);
+  route.once("remove", () => {
+    map.off("moveend zoomend", update);
+    defs.remove();
+  });
 }
+
+const pickupIcon = L.icon({
+  iconUrl: "/images/ride-map-pickup-pin.png",
+  iconSize: [36, 36],
+  iconAnchor: [18, 34.5],
+});
+
+const dropoffIcon = L.icon({
+  iconUrl: "/images/ride-map-dropoff-pin.png",
+  iconSize: [36, 36],
+  iconAnchor: [18, 34.5],
+});
 
 function markerBox(kind: "car" | "motorcycle") {
   const w = kind === "motorcycle" ? BIKE_W : CAR_W;
@@ -367,6 +409,7 @@ export default function RideLocationMap({
   const pickup = pickupPoint(data);
   const dropoff = dropoffPoint(data);
   const live = hasLivePosition(data) ? { lat: data.latitude as number, lng: data.longitude as number } : null;
+  const routeGradientId = useId();
   const layoutKey = `${pickup?.lat ?? ""}:${pickup?.lng ?? ""}:${dropoff?.lat ?? ""}:${dropoff?.lng ?? ""}`;
 
   const [mapReady, setMapReady] = useState(false);
@@ -633,12 +676,7 @@ export default function RideLocationMap({
 
     if (pickup) {
       L.marker([pickup.lat, pickup.lng], {
-        icon: L.divIcon({
-          html: pinIconHtml("#16a34a"),
-          className: "",
-          iconSize: [22, 30],
-          iconAnchor: [11, 28],
-        }),
+        icon: pickupIcon,
         title: data.pickupAddress || "Pickup",
         interactive: false,
       }).addTo(map);
@@ -646,12 +684,7 @@ export default function RideLocationMap({
 
     if (dropoff) {
       L.marker([dropoff.lat, dropoff.lng], {
-        icon: L.divIcon({
-          html: pinIconHtml("#0b0b0b"),
-          className: "",
-          iconSize: [22, 30],
-          iconAnchor: [11, 28],
-        }),
+        icon: dropoffIcon,
         title: data.dropoffAddress || "Drop-off",
         interactive: false,
       }).addTo(map);
@@ -673,7 +706,8 @@ export default function RideLocationMap({
         cumulativeRef.current = cumulativeDistances(road);
         const latLngs = road.map((p) => [p.lat, p.lng] as [number, number]);
         L.polyline(latLngs, { color: "#ffffff", weight: 12, opacity: 0.9 }).addTo(map);
-        L.polyline(latLngs, { color: ROUTE_BLUE, weight: 8, opacity: 0.95 }).addTo(map);
+        const route = L.polyline(latLngs, { color: "#FDB813", weight: 8, opacity: 0.95 }).addTo(map);
+        applyRouteGradient(route, map, routeGradientId);
         const bounds = L.latLngBounds(latLngs);
         boundsRef.current = bounds;
         fitRoute();
@@ -705,7 +739,7 @@ export default function RideLocationMap({
     };
     // Re-init only when the trip endpoints change, not on every GPS ping.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [layoutKey]);
+  }, [layoutKey, routeGradientId]);
 
   useEffect(() => {
     const map = mapRef.current;
