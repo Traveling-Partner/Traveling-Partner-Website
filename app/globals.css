@@ -1809,3 +1809,17 @@ img {
   background: linear-gradient(#0b0b0b, #0b0b0b) padding-box,
     var(--brand-yellow-gradient) border-box;
 }
+
+.office-map-label.leaflet-tooltip {
+  border: 0;
+  border-radius: 999px;
+  background: var(--brand-yellow-gradient);
+  color: #0b0b0b;
+  font-family: var(--font-poppins), sans-serif;
+  font-weight: 700;
+  padding: 4px 10px;
+}
+
+.office-map-label.leaflet-tooltip-top::before {
+  border-top-color: var(--brand-yellow-end);
+}

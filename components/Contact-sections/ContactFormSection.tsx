@@ -17,6 +17,7 @@ import FormStatusOverlay from "@/components/FormStatusOverlay";
 import { submitContactForm } from "@/services/contact";
 import ContactFileAttach from "@/components/ContactFileAttach";
 import { SOCIAL_LINKS } from "@/lib/socialLinks";
+import { OFFICE_ADDRESS, OFFICE_MAPS_LINK } from "@/lib/officeLocation";
 import {
   CONTACT_LIMITS,
   CONTACT_SUCCESS,
@@ -265,7 +266,7 @@ function ContactInfoCard({
         <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#FCE001]">
           {label}
         </span>
-        <span className="mt-0.5 block truncate text-[13px] font-semibold text-white sm:text-[14px]">
+        <span className={"mt-0.5 block text-[13px] font-semibold text-white sm:text-[14px] " + (isHttp ? "break-words" : "truncate")}>
           {value}
         </span>
       </span>
@@ -481,8 +482,8 @@ export default function ContactFormSection() {
             <div className="flex max-w-md flex-col gap-2.5 sm:gap-3">
               <ContactInfoCard
                 label="Address"
-                value="Eagle Plaza, Blue Area, Islamabad"
-                href="https://www.google.com/maps/search/?api=1&query=Eagle%20Plaza%2C%20G%207%2F3%20Blue%20Area%2C%20Islamabad%2C%2046000%2C%20Pakistan"
+                value={OFFICE_ADDRESS}
+                href={OFFICE_MAPS_LINK}
                 icon={<PinIcon />}
               />
               <ContactInfoCard
