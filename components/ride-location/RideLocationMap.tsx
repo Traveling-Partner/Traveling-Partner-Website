@@ -332,21 +332,25 @@ function setCarBearing(marker: L.Marker | null, bearing: number) {
 }
 
 async function fetchRoadRoute(from: GeoPoint, to: GeoPoint): Promise<GeoPoint[] | null> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
   try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 8000);
     const url =
       `${OSRM_URL}/${from.lng},${from.lat};${to.lng},${to.lat}` +
       `?overview=full&geometries=geojson`;
     const res = await fetch(url, { signal: controller.signal });
-    clearTimeout(timer);
     if (!res.ok) return null;
     const json = await res.json();
     const coords: [number, number][] | undefined = json?.routes?.[0]?.geometry?.coordinates;
-    if (!coords || coords.length < 2) return null;
+    if (!Array.isArray(coords) || coords.length < 2 ||
+      coords.some((point) => !Array.isArray(point) || !isFiniteCoord(point[0]) || !isFiniteCoord(point[1]))) {
+      return null;
+    }
     return coords.map(([lng, lat]) => ({ lat, lng }));
   } catch {
     return null;
+  } finally {
+    clearTimeout(timer);
   }
 }
 
@@ -693,12 +697,22 @@ export default function RideLocationMap({
     }
 
     if (pickup && dropoff) {
-      const rough = L.latLngBounds(
+      const endpoints: L.LatLngTuple[] = [
         [pickup.lat, pickup.lng],
-        [dropoff.lat, dropoff.lng]
-      );
-      boundsRef.current = rough;
+        [dropoff.lat, dropoff.lng],
+      ];
+      boundsRef.current = L.latLngBounds(endpoints);
       fitRoute();
+
+      // An approximate line remains visible if the road-routing service fails.
+      // Only a confirmed road route is used for vehicle snapping.
+      const approximateRoute = L.polyline(endpoints, {
+        color: "#FDB813",
+        weight: 5,
+        opacity: 0.85,
+        dashArray: "8 7",
+      }).addTo(map);
+      applyRouteGradient(approximateRoute, map, routeGradientId);
 
       void (async () => {
         const fetched = await fetchRoadRoute(pickup, dropoff);
@@ -706,7 +720,8 @@ export default function RideLocationMap({
         const road = simplifyRoute(fetched);
         routeRef.current = road;
         cumulativeRef.current = cumulativeDistances(road);
-        const latLngs = road.map((p) => [p.lat, p.lng] as [number, number]);
+        const latLngs = road.map((p) => [p.lat, p.lng] as L.LatLngTuple);
+        approximateRoute.remove();
         L.polyline(latLngs, { color: "#ffffff", weight: 12, opacity: 0.9 }).addTo(map);
         const route = L.polyline(latLngs, { color: "#FDB813", weight: 8, opacity: 0.95 }).addTo(map);
         applyRouteGradient(route, map, routeGradientId);

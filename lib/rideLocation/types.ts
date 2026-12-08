@@ -95,7 +95,11 @@ export interface RideLocationSnapshotData {
   vehicleType?: string | null;
   rideType?: string | null;
   serviceType?: string | null;
+  pickupLatitude?: number | null;
+  pickupLongitude?: number | null;
   pickupAddress?: string | null;
+  dropoffLatitude?: number | null;
+  dropoffLongitude?: number | null;
   dropoffAddress?: string | null;
   estimatedDuration?: string | null;
   estimatedDurationInSeconds?: number | null;
