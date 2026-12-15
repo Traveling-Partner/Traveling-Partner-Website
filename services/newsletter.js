@@ -1,14 +1,14 @@
 function buildSubscribeUrl(apiBaseUrl) {
   const normalized = apiBaseUrl.replace(/\/$/, "");
   if (normalized.endsWith("/api")) {
-    return `${normalized}/subscribers/subscribe`;
+    return `${normalized}/website/newsletter/subscribe`;
   }
-  return `${normalized}/api/subscribers/subscribe`;
+  return `${normalized}/api/website/newsletter/subscribe`;
 }
 
 /**
  * Subscribe an email to the Traveling Partner newsletter.
- * POST {NEXT_PUBLIC_API_BASE_URL}/subscribers/subscribe
+ * POST /api/website/newsletter/subscribe
  * Body: { email }
  */
 export async function subscribeNewsletter(email) {

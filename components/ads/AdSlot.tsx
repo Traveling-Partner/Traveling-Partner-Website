@@ -81,7 +81,13 @@ function AdUnit({
           window.adsbygoogle = window.adsbygoogle || [];
           window.adsbygoogle.push({ element: unit });
         }
-        timeout = window.setTimeout(() => setState("empty"), FILL_TIMEOUT_MS);
+        timeout = window.setTimeout(() => {
+          if (unit.dataset.adStatus === "filled") {
+            readStatus();
+          } else {
+            setState("empty");
+          }
+        }, FILL_TIMEOUT_MS);
         readStatus();
       } catch {
         setState("empty");
