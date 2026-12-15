@@ -3,6 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import ServiceStoreButtons from "@/components/common/ServiceStoreButtons";
 import {
   HERO_FRAME_HEIGHT,
   HERO_FRAME_WIDTH,
@@ -17,7 +18,6 @@ const FH = HERO_FRAME_HEIGHT;
 
 const pct = (px: number, base: number) => `${(px / base) * 100}%`;
 
-/** Figma Component 2 — 124:3588 (267.09 × 81.45) — fixed outer size, slightly smaller label */
 function ExploreServicesButton({
   className = "",
 }: {
@@ -46,7 +46,7 @@ function ExploreServicesButtonCompact({
   return (
     <Link
       href="#services"
-      className={`group inline-flex h-[54px] w-[220px] items-center justify-between gap-2 overflow-hidden rounded-[100px] border border-[#0b0b0b] bg-[#0b0b0b] py-2 pl-5 pr-2.5 shadow-[0_8px_24px_rgba(11,11,11,0.18)] transition-all duration-300 hover:border-[#fce001] hover:bg-gradient-to-b hover:from-[#fce001] hover:to-[#fdb813] sm:h-[56px] sm:w-[228px] sm:gap-2.5 sm:pl-[22px] sm:pr-[9px] ${className}`}
+      className={`group inline-flex h-[54px] w-[320px] max-w-full items-center justify-between gap-2 overflow-hidden rounded-[100px] border border-[#0b0b0b] bg-[#0b0b0b] py-2 pl-5 pr-2.5 shadow-[0_8px_24px_rgba(11,11,11,0.18)] transition-all duration-300 hover:border-[#fce001] hover:bg-gradient-to-b hover:from-[#fce001] hover:to-[#fdb813] sm:h-[56px] sm:gap-2.5 sm:pl-[22px] sm:pr-[9px] ${className}`}
     >
       <span className="min-w-0 whitespace-nowrap font-poppins text-[13px] font-semibold leading-none text-white transition-colors duration-300 group-hover:text-[#0b0b0b] sm:text-[13.5px]">
         Explore Services
@@ -150,7 +150,7 @@ function HeroManWithCard({
         className={
           isMobile
             ? "absolute bottom-[5%] left-[1.5%] z-[3] w-[65%] max-w-[258px]"
-            : "absolute bottom-[6%] left-0 w-[58%] max-w-[220px]"
+            : "absolute bottom-[6%] left-0 w-[58%] max-w-[320px] max-w-full"
         }
       >
         <Image
@@ -323,11 +323,12 @@ export default function HeroSection(): React.ReactElement {
               style={{
                 left: pct(930.91, FW),
                 top: pct(916, FH),
-                width: pct(267.09, FW),
+                width: pct(460, FW),
                 height: pct(81.45, FH),
               }}
             >
               <ExploreServicesButton />
+              <ServiceStoreButtons homeHero className="absolute inset-x-0 top-full mt-[14cqh] h-full" />
             </div>
           </div>
         </div>
@@ -338,8 +339,9 @@ export default function HeroSection(): React.ReactElement {
             <div className="flex w-full max-w-[350px] flex-col items-center text-center">
               <HeroHeadline size="tablet" align="center" />
               <HeroSubtext className="mt-4 max-w-[318px]" align="center" />
-              <div className="mt-5">
-                <ExploreServicesButtonCompact />
+              <div className="mt-5 w-full">
+                <ExploreServicesButtonCompact className="min-w-full" />
+                <ServiceStoreButtons homeHero className="mt-2.5 h-[56px]" />
               </div>
             </div>
             <div className="-mx-6 mt-7 w-[calc(100%+48px)]">

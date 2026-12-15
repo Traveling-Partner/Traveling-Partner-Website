@@ -3,6 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import ServiceStoreButtons from "@/components/common/ServiceStoreButtons";
 import { heroBottomFadeStyle } from "@/lib/heroBackground";
 import { HeroBodyCopy } from "@/lib/homeContentEmphasis";
 
@@ -35,7 +36,7 @@ function ExploreServicesButtonMobile(): React.ReactElement {
       className="group inline-flex items-center justify-between overflow-hidden rounded-[100px] border border-[#0b0b0b] bg-[#0b0b0b] shadow-[0_12px_35px_rgba(11,11,11,0.18),0_4px_12px_rgba(11,11,11,0.12)] transition-all duration-300 hover:border-[#fce001] hover:bg-gradient-to-b hover:from-[#fce001] hover:to-[#fdb813]"
       style={{
         height: cqw(52),
-        width: cqw(272),
+        width: "100%",
         gap: cqw(8),
         paddingLeft: cqw(24),
         paddingRight: cqw(12),
@@ -198,8 +199,9 @@ export default function HeroMobileSection(): React.ReactElement {
             </p>
           </div>
 
-          <div style={{ marginTop: cqw(20) }}>
+          <div className="w-full" style={{ marginTop: cqw(20), maxWidth: cqw(340) }}>
             <ExploreServicesButtonMobile />
+            <ServiceStoreButtons homeHero className="mt-2 h-[13.333333cqw]" />
           </div>
         </div>
 
