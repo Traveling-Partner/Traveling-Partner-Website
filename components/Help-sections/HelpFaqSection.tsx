@@ -295,12 +295,7 @@ export default function HelpFaqSection({
               />
             ) : null}
 
-            {filteredCategories.map((category, categoryIndex) => {
-              const nextCategory = filteredCategories[categoryIndex + 1];
-              const showHelpAd =
-                category.id !== "safety-and-security" &&
-                (nextCategory?.id === "safety-and-security" || !nextCategory);
-
+            {filteredCategories.map((category) => {
               return (
               <div key={category.id}>
               <section
@@ -396,12 +391,14 @@ export default function HelpFaqSection({
                             </div>
                           </div>
                         </div>
+                        {isOpen && category.id !== "safety-and-security" ? (
+                          <AdSlot placement="help" />
+                        ) : null}
                       </div>
                     );
                   })}
                 </div>
               </section>
-              {showHelpAd ? <AdSlot placement="help" /> : null}
               </div>
               );
             })}

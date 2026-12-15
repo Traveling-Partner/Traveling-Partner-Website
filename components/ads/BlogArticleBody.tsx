@@ -1,11 +1,7 @@
 "use client";
 
+import { Fragment, useEffect, useState } from "react";
 import AdSlot from "@/components/ads/AdSlot";
-import {
-  countHtmlWords,
-  isParagraphBlock,
-  splitHtmlBlocks,
-} from "@/lib/ads/blogHtml";
 
 type BlogArticleBodyProps = {
   html: string;
@@ -13,44 +9,54 @@ type BlogArticleBodyProps = {
 };
 
 export default function BlogArticleBody({ html, className = "" }: BlogArticleBodyProps) {
-  const blocks = splitHtmlBlocks(html);
-  if (!blocks.length) return null;
+  const [sections, setSections] = useState<{ source: string; parts: string[] }>();
 
-  const wordCount = countHtmlWords(html);
-  const showMiddle = wordCount >= 500;
-  let paragraphCount = 0;
-  let afterSecondIndex = -1;
+  useEffect(() => {
+    const template = document.createElement("template");
+    template.innerHTML = html;
 
-  blocks.forEach((block, index) => {
-    if (isParagraphBlock(block)) {
-      paragraphCount += 1;
-      if (paragraphCount === 2 && afterSecondIndex < 0) {
-        afterSecondIndex = index;
+    // Split between complete top-level elements so lists, tables and wrapped
+    // markup stay intact.
+    const boundaries = Array.from(template.content.children).filter(
+      (element) => element.tagName === "P" && element.textContent?.trim(),
+    );
+    if (boundaries.length < 3) {
+      setSections(undefined);
+      return;
+    }
+
+    const breakCount = boundaries.length >= 9 ? 3 : 2;
+    const breaks = new Set(
+      Array.from({ length: breakCount }, (_, index) =>
+        boundaries[Math.floor((index + 1) * boundaries.length / (breakCount + 1)) - 1],
+      ),
+    );
+
+    const parts: string[] = [];
+    let section = document.createElement("div");
+    for (const node of Array.from(template.content.childNodes)) {
+      section.append(node);
+      if (node instanceof Element && breaks.has(node)) {
+        parts.push(section.innerHTML);
+        section = document.createElement("div");
       }
     }
-  });
+    parts.push(section.innerHTML);
+    setSections({ source: html, parts });
+  }, [html]);
 
-  const middleIndex =
-    showMiddle && blocks.length >= 6 ? Math.floor(blocks.length / 2) : -1;
-
-  let placed = false;
+  if (sections?.source !== html) {
+    return <div className={className} dangerouslySetInnerHTML={{ __html: html }} />;
+  }
 
   return (
     <div className={className}>
-      {blocks.map((block, index) => {
-        const showAd =
-          !placed &&
-          (index === afterSecondIndex ||
-            (afterSecondIndex < 0 && index === middleIndex));
-        if (showAd) placed = true;
-        return (
-          <div key={`blog-block-${index}`}>
-            <div dangerouslySetInnerHTML={{ __html: block }} />
-            {showAd ? <AdSlot placement="blogArticle" /> : null}
-          </div>
-        );
-      })}
-      {placed ? null : <AdSlot placement="blogArticle" />}
+      {sections.parts.map((part, index) => (
+        <Fragment key={index}>
+          <div dangerouslySetInnerHTML={{ __html: part }} />
+          {index < sections.parts.length - 1 ? <AdSlot placement="blogArticle" /> : null}
+        </Fragment>
+      ))}
     </div>
   );
 }

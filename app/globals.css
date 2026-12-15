@@ -1328,452 +1328,7 @@ img {
   }
 }
 
-.ad-slot {
-  margin: 0 auto;
-  overflow: hidden;
-  border-radius: 0;
-  background: transparent;
-  text-align: center;
-  line-height: 0;
-}
-
-.ad-rect {
-  width: 100%;
-  max-width: 336px;
-  min-height: 0;
-}
-
-.ad-banner {
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-  width: 100%;
-  max-width: none;
-  height: auto;
-  min-height: 0;
-  margin: 0;
-  border-radius: 0;
-}
-
-.ad-sidebar {
-  display: none;
-  width: 100%;
-  max-width: 300px;
-  min-height: 0;
-}
-
-.ad-infeed,
-.ad-sponsor {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  margin: 0;
-  overflow: visible;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  text-align: left;
-}
-
-@media (min-width: 640px) {
-  .ad-infeed,
-  .ad-sponsor {
-    border-radius: 28px;
-  }
-}
-
-.ad-infeed {
-  position: relative;
-}
-
-.ad-infeed .ad-label {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  z-index: 2;
-  padding: 4px 8px;
-  border-radius: 999px;
-  background: rgba(11, 11, 11, 0.72);
-  color: #fff;
-  font-size: 10px;
-  letter-spacing: 0.08em;
-}
-
-.ad-infeed .ad-slot-fill,
-.ad-infeed .ad-test-creative,
-.ad-infeed .ad-infeed-creative {
-  flex: 1 1 auto;
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-}
-
-.ad-infeed .adsbygoogle {
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: 100%;
-  height: auto;
-  min-height: 0;
-}
-
-.ad-infeed:has(.adsbygoogle[data-ad-status="filled"]) .ad-infeed-creative {
-  visibility: hidden;
-}
-
-.ad-infeed .adsbygoogle[data-ad-status="unfilled"] {
-  display: none !important;
-}
-
-.ad-infeed-creative {
-  display: flex;
-  height: 100%;
-  min-height: 22rem;
-  flex-direction: column;
-  overflow: hidden;
-  background: #fff;
-}
-
-.ad-infeed-creative__media {
-  position: relative;
-  display: block;
-  aspect-ratio: 8 / 3;
-  width: 100%;
-  flex-shrink: 0;
-  overflow: hidden;
-  background-color: #f7f4ec;
-  background-image: url("/images/trip/ready-to-trip/bg-phone-car-v2.png");
-  background-position: 82% 90%;
-  background-size: cover;
-}
-
-.ad-infeed-creative__body {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  padding: 12px 16px 16px;
-}
-
-.ad-infeed-creative__kicker {
-  margin-bottom: 8px;
-  font-size: 11px;
-  font-weight: 500;
-  color: #9a968c;
-}
-
-.ad-infeed-creative strong {
-  display: block;
-  margin-bottom: 8px;
-  font-family: var(--font-poppins), Poppins, sans-serif;
-  font-size: 16px;
-  font-weight: 800;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  color: #0b0b0b;
-}
-
-.ad-infeed-creative__copy {
-  display: -webkit-box;
-  flex: 1 1 auto;
-  overflow: hidden;
-  font-size: 13px;
-  line-height: 1.6;
-  color: #5c5b55;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-}
-
-.ad-infeed-creative__cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  align-self: flex-start;
-  margin-top: 14px;
-  border-radius: 999px;
-  background: #0b0b0b;
-  padding: 8px 14px;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1;
-  color: #fff;
-}
-
-.ad-slot .ad-label,
-.ad-infeed .ad-label {
-  position: absolute;
-  top: auto;
-  left: auto;
-  z-index: auto;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-  background: transparent;
-  color: transparent;
-}
-
-.ad-slot-fill {
-  display: block;
-  min-height: inherit;
-}
-
-.ad-test-creative {
-  display: flex;
-  width: 100%;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  min-height: inherit;
-  padding: 16px 12px;
-  color: #5c5a54;
-  font-size: 12px;
-  line-height: 1.4;
-}
-
-.ad-test-creative strong {
-  font-size: 14px;
-  font-weight: 600;
-  color: #222;
-}
-
-.ad-slot .adsbygoogle,
-.ad-slot iframe {
-  display: block;
-  margin: 0;
-  background: transparent !important;
-  line-height: 0;
-}
-
-.ad-slot .adsbygoogle {
-  width: 100%;
-  min-height: 0;
-}
-
-.ad-frame {
-  overflow: hidden;
-  background: transparent;
-  line-height: 0;
-}
-
-/* Hero and blog frames size the box. Don't stretch these to the viewport banner. */
-.ad-embedded.ad-slot {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  max-width: none;
-  height: 100%;
-  min-height: 0 !important;
-  margin: 0;
-  background: transparent !important;
-}
-
-.ad-slot-live:has(iframe) {
-  background: transparent !important;
-}
-
-.ad-embedded.ad-slot:has(iframe) {
-  width: max-content;
-  max-width: 100%;
-  height: max-content;
-  max-height: 100%;
-  margin-right: auto;
-  margin-left: auto;
-}
-
-.ad-banner.ad-slot-live:has(iframe),
-.ad-rect.ad-slot-live:has(iframe),
-.ad-sidebar.ad-slot-live:has(iframe),
-.ad-infeed.ad-slot-live:has(iframe) {
-  height: auto;
-  min-height: 0 !important;
-  border-color: transparent;
-  box-shadow: none;
-}
-
-.ad-banner .adsbygoogle,
-.ad-banner .ad-test-creative,
-.ad-banner .ad-slot-fill {
-  width: 100%;
-  height: auto;
-  min-height: 0;
-  flex: 1 1 auto;
-}
-
-/* Phones only. Tablets keep the 336px rectangle like desktop instead of a stretched 712px box at exactly 768px. */
-@media (max-width: 767px) {
-  .ad-rect {
-    max-width: 100%;
-  }
-}
-
-@media (min-width: 1024px) {
-  .ad-sidebar {
-    display: block;
-  }
-}
-
-/*
-  Google skips a unit that is width 0 or display:none, so every slot
-  stays in the page at a real width on first paint (including while we
-  remount and retry a failed fill). Hide only after the final attempt
-  is still unfilled — data-ad-attempt="3" is the last try.
-*/
-.ad-slot .adsbygoogle {
-  display: block;
-  width: 100%;
-}
-
-.ad-slot-live:has(.adsbygoogle[data-ad-status="unfilled"][data-ad-attempt="3"]),
-.ad-frame:has(.adsbygoogle[data-ad-status="unfilled"][data-ad-attempt="3"]):not(:has(.adsbygoogle:not([data-ad-status="unfilled"]))) {
-  display: none !important;
-}
-
-.ad-slot-live:has(.adsbygoogle[data-ad-status="filled"]),
-.ad-frame:not(.absolute):has(.adsbygoogle[data-ad-status="filled"]) {
-  position: relative !important;
-  width: max-content !important;
-  max-width: 100% !important;
-  height: auto !important;
-  min-height: 0 !important;
-  margin-right: auto !important;
-  margin-left: auto !important;
-  overflow: hidden !important;
-  background: transparent !important;
-  pointer-events: auto !important;
-}
-
-/* Hero overlays stay in their corner and shrink to the creative. */
-.ad-frame.absolute:has(.adsbygoogle[data-ad-status="filled"]) {
-  position: absolute !important;
-  width: max-content !important;
-  max-width: 100% !important;
-  height: max-content !important;
-  min-height: 0 !important;
-  overflow: hidden !important;
-  background: transparent !important;
-  pointer-events: auto !important;
-}
-
-/*
-  Home hero ad cards. Before Google answers, the card is an unpainted box that
-  only gives the ad its size, so nothing empty ever shows. Once an ad fills, the
-  card hugs the creative in a frosted white frame with the same shadow as the
-  hero's Active Drivers card. The creative itself is never cropped or rounded,
-  so Google's AdChoices badge stays fully visible.
-*/
-.ad-hero-card {
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(6px, 0.625vw, 12px);
-  border: 1px solid transparent;
-  border-radius: clamp(14px, 1.15vw, 22px);
-  background: transparent;
-  line-height: 0;
-  transition:
-    background-color 0.3s ease,
-    box-shadow 0.3s ease,
-    border-color 0.3s ease;
-}
-
-.ad-hero-card:has(.adsbygoogle[data-ad-status="filled"]) {
-  width: auto !important;
-  height: auto !important;
-  border-color: rgba(255, 255, 255, 0.95);
-  background: rgba(255, 255, 255, 0.82);
-  box-shadow:
-    0 23px 70px rgba(11, 11, 11, 0.1),
-    0 6px 17px rgba(11, 11, 11, 0.06);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-}
-
-/* Google pins the box to the requested size; let it hug a smaller creative so the card does too. */
-.ad-hero-card .adsbygoogle[data-ad-status="filled"] {
-  width: max-content !important;
-  max-width: 100% !important;
-  height: auto !important;
-  min-height: 0 !important;
-}
-
-/* Keep the card sized while retries run; hide only after the final attempt. */
-.ad-hero-card:has(.adsbygoogle[data-ad-status="unfilled"][data-ad-attempt="3"]) {
-  display: none !important;
-}
-
-/* Phone/tablet card sits in the hero text column instead of on the artwork. */
-.ad-hero-card--inline {
-  position: relative;
-  width: 100%;
-  margin: 0 auto;
-}
-
-.ad-hero-card--inline:has(.adsbygoogle[data-ad-status="filled"]) {
-  width: fit-content !important;
-  max-width: 100%;
-}
-
-.ad-slot-live:has(.adsbygoogle[data-ad-status="filled"]) .adsbygoogle {
-  position: relative !important;
-  opacity: 1 !important;
-}
-
-/*
-  No paint from us. A filled ad is only as big as Google's creative,
-  so a smaller ad does not leave a colored empty box.
-*/
-.ad-slot,
-.ad-slot-live,
-.ad-frame,
-.ad-banner,
-.ad-rect,
-.ad-sidebar,
-.ad-infeed,
-.ad-sponsor,
-.ad-slot .adsbygoogle,
-.ad-slot iframe {
-  background: transparent !important;
-  background-color: transparent !important;
-  box-shadow: none !important;
-}
-
-.ad-slot-live.ad-infeed,
-.ad-slot-live.ad-sponsor {
-  border: 0 !important;
-  border-radius: 0 !important;
-}
-
-/* Keep pending units measurable without allocating a cell in the stories grid. */
-.ad-slot-live.blog-list-ad:not(:has(> .adsbygoogle[data-ad-status="filled"])) {
-  position: absolute;
-  grid-column: 1 / 2;
-  inset-inline: 0;
-  inset-block-start: 0;
-  width: 100%;
-}
-
-.ad-slot-live.blog-list-ad:last-child:not(:has(> .adsbygoogle[data-ad-status="filled"])) {
-  grid-column: -2 / -1;
-  inset-block-start: auto;
-  inset-block-end: 0;
-}
-
-.ad-slot-live.blog-list-ad:has(> .adsbygoogle[data-ad-status="unfill-optimized"]) {
-  display: none !important;
-}
-
-/* Apply the blog surface to styled In-feed units. Display ads keep their own size. */
-.blog-card-surface,
-.ad-slot-live.blog-list-ad:has(> .adsbygoogle[data-ad-layout-key][data-ad-status="filled"]) {
+.blog-card-surface {
   border: 1px solid #eceae4 !important;
   border-radius: 24px !important;
   background: #fff !important;
@@ -1781,21 +1336,13 @@ img {
   transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.blog-card-surface:hover,
-.ad-slot-live.blog-list-ad:has(> .adsbygoogle[data-ad-layout-key][data-ad-status="filled"]):hover {
+.blog-card-surface:hover {
   transform: translateY(-0.25rem);
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.1) !important;
 }
 
-.ad-slot-live.blog-list-ad:has(> .adsbygoogle[data-ad-layout-key][data-ad-status="filled"]) {
-  width: 100% !important;
-  height: auto !important;
-  overflow: visible !important;
-}
-
 @media (min-width: 640px) {
-  .blog-card-surface,
-  .ad-slot-live.blog-list-ad:has(> .adsbygoogle[data-ad-layout-key][data-ad-status="filled"]) {
+  .blog-card-surface {
     border-radius: 28px !important;
   }
 }
@@ -1822,4 +1369,117 @@ img {
 
 .office-map-label.leaflet-tooltip-top::before {
   border-top-color: var(--brand-yellow-end);
+}
+/* Ad creative dimensions exclude the disclosure label. */
+.placement-ad {
+  box-sizing: border-box;
+  position: relative;
+  width: min(100%, var(--ad-width, 300px));
+  min-width: 0;
+  margin: 24px auto;
+  border-radius: 14px;
+  background: #f5f5f5;
+  color: #474747;
+  overflow: visible;
+}
+
+.placement-ad__label {
+  display: block;
+  padding: 5px 8px;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.placement-ad > .adsbygoogle {
+  display: block;
+  width: 100%;
+  height: var(--ad-height, 250px);
+}
+
+.placement-ad--banner {
+  --ad-width: 728px;
+  --ad-height: 90px;
+}
+
+.placement-ad--sidebar {
+  --ad-height: 600px;
+}
+
+.placement-ad--infeed {
+  --ad-width: 100%;
+  margin: 0;
+  border: 1px solid rgba(17, 24, 39, .08);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, .05);
+}
+
+.placement-ad--infeed > .adsbygoogle[data-ad-layout-key] {
+  height: auto;
+  min-height: 250px;
+}
+
+.placement-ad--sponsor {
+  min-height: 250px;
+}
+
+.placement-ad[data-ad-state="empty"],
+.placement-ad--infeed[data-ad-state="pending"] {
+  position: absolute;
+  margin: 0;
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+
+.placement-ad--infeed[data-ad-state="pending"] {
+  grid-column: 1 / 2;
+}
+
+.placement-ad[data-ad-state="pending"] .placement-ad__label {
+  visibility: hidden;
+}
+
+.placement-ad--sidebar[data-ad-state="filled"],
+.placement-ad--sidebar[data-ad-state="pending"] {
+  position: sticky;
+  top: 7rem;
+}
+
+@media (max-width: 767px) {
+  .placement-ad--banner {
+    --ad-width: 320px;
+    --ad-height: 100px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .placement-ad--sidebar {
+    display: none;
+  }
+}
+
+.placement-ad--home-b {
+  margin-bottom: 48px;
+}
+
+.placement-ad--service-first,
+.placement-ad--tourism-first {
+  margin-top: 32px;
+}
+
+@media (min-width: 1024px) {
+  #main-content:has(.placement-ad--sidebar) {
+    overflow-x: clip;
+  }
+}
+
+/* Reserve space in the website layout only while Google's mobile anchor is open. */
+@media (max-width: 767px) {
+  html:has([data-home-ad-layout]):has(ins.adsbygoogle[data-anchor-status="displayed"]) {
+    scroll-padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+  }
+
+  body:has([data-home-ad-layout]):has(ins.adsbygoogle[data-anchor-status="displayed"]) footer {
+    margin-bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+  }
 }

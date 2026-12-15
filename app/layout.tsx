@@ -5,7 +5,7 @@ import { Poppins } from "next/font/google";
 import Footer from "@/components/Footer";
 import Navigation from "@/components/Navigation";
 import AppSplashLoader from "@/components/AppSplashLoader";
-import { getAdSenseClient } from "@/lib/ads/config";
+import AdSenseLoader from "@/components/ads/AdSenseLoader";
 import { getSiteUrl } from "@/lib/blogShare";
 import { ogImage, ogImageUrl } from "@/lib/pageMetadata";
 import "./globals.css";
@@ -82,13 +82,7 @@ export default function RootLayout({
             title="Google Tag Manager"
           />
         </noscript>
-        <Script
-          id="google-adsense"
-          async
-          strategy="beforeInteractive"
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${getAdSenseClient()}`}
-          crossOrigin="anonymous"
-        />
+        <AdSenseLoader />
         <AppSplashLoader />
         <a
           href="#main-content"

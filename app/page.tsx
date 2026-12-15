@@ -29,7 +29,7 @@ const OurServicesSection = dynamic(
 
 export default function Home(): React.ReactElement {
   return (
-    <div className="min-w-0 overflow-x-hidden">
+    <div className="min-w-0 overflow-x-hidden" data-home-ad-layout>
       <link
         rel="preload"
         as="image"
@@ -48,8 +48,8 @@ export default function Home(): React.ReactElement {
 
       <BlogSection />
       <SafetySecuritySection />
+      <AdSlot placement="homeB" className="placement-ad--home-b" />
       <ContactSection />
-      <AdSlot placement="homeB" />
       <OurServicesSection />
       <AdSlot placement="homeC" />
     </div>

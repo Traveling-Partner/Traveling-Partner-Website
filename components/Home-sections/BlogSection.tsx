@@ -19,13 +19,11 @@ const BlogSlider = dynamic(() => import("../BlogSlider"), {
 
 export default function BlogSection(): React.ReactElement | null {
   const [postCount, setPostCount] = useState<number | null>(null);
-  const [loadFailed, setLoadFailed] = useState(false);
-  const handleResolved = useCallback((count: number, status: "ok" | "error") => {
+  const handleResolved = useCallback((count: number) => {
     setPostCount(count);
-    setLoadFailed(status === "error");
   }, []);
 
-  if (postCount === 0 && !loadFailed) return null;
+  if (postCount === 0) return null;
 
   return (
     <section

@@ -1,11 +1,6 @@
 "use client";
 
 import type { FormEvent } from "react";
-import {
-  BlogHeroAdsStack,
-  BlogHeroChromeAd,
-  BlogHeroSideAd,
-} from "@/components/ads/BlogHeroAds";
 
 export type BlogHeroCategory = {
   key: string;
@@ -80,13 +75,11 @@ export default function BlogHero({
       />
 
       <div
-        className={`relative mx-auto grid w-full max-w-[1680px] items-start px-4 pt-[110px] sm:px-6 sm:pt-[128px] md:pt-[140px] lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-4 lg:px-5 lg:pt-[120px] xl:gap-6 xl:px-8 ${
+        className={`relative mx-auto grid w-full max-w-[1680px] items-start px-4 pt-[110px] sm:px-6 sm:pt-[128px] md:pt-[140px] lg:px-5 lg:pt-[120px] xl:px-8 ${
           hideCategories ? "pb-10 sm:pb-12" : "pb-8 lg:pb-10"
         }`}
       >
-        <BlogHeroSideAd side="left" />
-
-        <div className="flex flex-col items-center text-center lg:col-start-2">
+        <div className="flex flex-col items-center text-center">
           {/* Badge */}
           <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-[#0b0b0b] px-3.5 py-1.5 sm:mb-6">
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813]" />
@@ -139,14 +132,8 @@ export default function BlogHero({
               </button>
             </div>
           </form>
-
-          <BlogHeroChromeAd />
         </div>
-
-        <BlogHeroSideAd side="right" />
       </div>
-
-      <BlogHeroAdsStack />
 
       {!hideCategories ? (
         <div className="relative border-y border-dashed border-[#9ec5ff]/70 py-4 sm:py-5">

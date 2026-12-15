@@ -380,10 +380,11 @@ export default function BlogSlider({ onResolved }: BlogSliderProps = {}) {
       const page = await fetchBlogListPageClient({ page: 1, size: 3 });
       const next = page.items
         .map(mapBlogCard)
-        .filter((b) => b.id && b.main_title)
+        .filter((b) => b.id && b.main_title && b.cover_image && displayApiDate(b.date))
         .slice(0, 3);
-      setBlogs(next);
-      onResolved?.(next.length, "ok");
+      const usable = next.length === 3 ? next : [];
+      setBlogs(usable);
+      onResolved?.(usable.length, "ok");
     } catch {
       setBlogs([]);
       setError("Unable to load blogs right now.");

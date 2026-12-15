@@ -1,5 +1,7 @@
 "use client";
 
+import { Fragment } from "react";
+
 import { useMemo, useState } from "react";
 import { parseBlogDate } from "@/lib/blogFormat";
 import BlogCard, { type BlogCardData } from "@/components/Blog-sections/BlogCard";
@@ -230,24 +232,14 @@ export default function LatestStoriesSection({
         </div>
 
         <div className="relative grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-          <AdSlot
-            key="blog-list-1"
-            placement="blogList1"
-            className="blog-list-ad"
-          />
           {sortedBlogs.map((blog, index) => (
-            <BlogCard
-              key={blog.id}
-              blog={blog}
-              getImageSrc={getImageSrc}
-              priority={index < 2}
-            />
+            <Fragment key={blog.id}>
+              <BlogCard blog={blog} getImageSrc={getImageSrc} priority={index < 2} />
+              {(index + 1) % 5 === 0 && index < sortedBlogs.length - 1 ? (
+                <AdSlot placement={index % 10 < 5 ? "blogList1" : "blogList2"} />
+              ) : null}
+            </Fragment>
           ))}
-          <AdSlot
-            key="blog-list-2"
-            placement="blogList2"
-            className="blog-list-ad"
-          />
         </div>
 
         <StoryPagination

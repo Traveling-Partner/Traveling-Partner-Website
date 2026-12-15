@@ -1,20 +1,24 @@
 "use client";
 
 import Image from "next/image";
-import { getActiveTourismSponsor, trackAdEvent } from "@/lib/ads/config";
+import { useEffect, useState } from "react";
+import { areAdsEnabled, getActiveTourismSponsor, trackAdEvent } from "@/lib/ads/config";
 import AdSlot from "./AdSlot";
 
 export default function TourismSponsorSlot() {
-  const sponsor = getActiveTourismSponsor();
+  const [sponsor, setSponsor] = useState<ReturnType<typeof getActiveTourismSponsor>>();
+  useEffect(() => setSponsor(getActiveTourismSponsor()), []);
+
+  if (!areAdsEnabled() || sponsor === undefined) return null;
   if (!sponsor) {
-    return <AdSlot placement="tourism" />;
+    return <AdSlot placement="tourism" className="placement-ad--tourism-first" />;
   }
 
   const text = sponsor.text.slice(0, 140);
 
   return (
-    <aside className="ad-slot ad-sponsor" aria-label="Sponsored">
-      <span className="ad-label">Sponsored</span>
+    <aside className="placement-ad placement-ad--sponsor placement-ad--tourism-first" aria-label="Sponsored">
+      <span className="placement-ad__label">Sponsored</span>
       <div className="flex h-full flex-col items-center justify-center gap-3 px-5 py-5 text-center">
         {sponsor.logo ? (
           <Image
@@ -25,7 +29,7 @@ export default function TourismSponsorSlot() {
             className="h-12 w-auto max-w-[160px] object-contain"
           />
         ) : null}
-        <p className="text-[15px] font-bold text-[#0b0b0b]">{sponsor.name}</p>
+        <p className="text-[15px] font-bold text-[#0b0b0b]">Featured Partner · {sponsor.name}</p>
         {text ? (
           <p className="line-clamp-2 max-w-[280px] text-[13px] leading-relaxed text-[#5c5a54]">
             {text}

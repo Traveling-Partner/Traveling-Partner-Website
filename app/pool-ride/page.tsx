@@ -10,7 +10,7 @@ export default function PoolRide() {
     <div className="w-full min-w-0 overflow-x-hidden font-poppins">
       <HeroSection />
       <BenefitsSection />
-      <AdSlot placement="service1" />
+      <AdSlot placement="service1" className="placement-ad--service-first" />
       <FeaturesSection />
       <OurServicesSection />
       <GoingSameWaySection />

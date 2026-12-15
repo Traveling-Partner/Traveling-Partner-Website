@@ -11,11 +11,11 @@ export default function TaxiRide() {
   return (
     <div className="w-full min-w-0 overflow-x-hidden font-[Poppins]">
       <HeroSection />
+      <AdSlot placement="service1" className="placement-ad--service-first" />
       <ForDriversSection />
       <DriveWithUsSection />
       <ForPartnersSection />
       <BenefitsSection />
-      <AdSlot placement="service1" />
       <OurServicesSection />
       <NeedARideSection />
       <AdSlot placement="service2" />

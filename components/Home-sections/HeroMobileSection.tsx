@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { heroBottomFadeStyle } from "@/lib/heroBackground";
 import { HeroBodyCopy } from "@/lib/homeContentEmphasis";
-import { HeroAdsStack } from "@/components/ads/HeroAds";
 
 /** Figma mobile hero reference frame — 390px wide */
 const FW = 390;
@@ -201,9 +200,6 @@ export default function HeroMobileSection(): React.ReactElement {
 
           <div style={{ marginTop: cqw(20) }}>
             <ExploreServicesButtonMobile />
-          </div>
-          <div className="w-full" style={{ marginTop: cqw(16) }}>
-            <HeroAdsStack query="(max-width: 767px)" />
           </div>
         </div>
 

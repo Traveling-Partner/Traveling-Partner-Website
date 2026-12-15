@@ -11,7 +11,6 @@ import {
 import { HeroBodyCopy } from "@/lib/homeContentEmphasis";
 import { HeroBackgroundRoot } from "@/components/Home-sections/HeroBackground";
 import HeroMobileSection from "@/components/Home-sections/HeroMobileSection";
-import HeroAds, { HeroAdsStack } from "@/components/ads/HeroAds";
 
 const FW = HERO_FRAME_WIDTH;
 const FH = HERO_FRAME_HEIGHT;
@@ -330,8 +329,6 @@ export default function HeroSection(): React.ReactElement {
             >
               <ExploreServicesButton />
             </div>
-
-            <HeroAds />
           </div>
         </div>
 
@@ -343,9 +340,6 @@ export default function HeroSection(): React.ReactElement {
               <HeroSubtext className="mt-4 max-w-[318px]" align="center" />
               <div className="mt-5">
                 <ExploreServicesButtonCompact />
-              </div>
-              <div className="mt-5 w-full">
-                <HeroAdsStack query="(min-width: 768px) and (max-width: 1023px)" />
               </div>
             </div>
             <div className="-mx-6 mt-7 w-[calc(100%+48px)]">

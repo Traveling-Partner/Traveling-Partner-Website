@@ -208,7 +208,7 @@ export default function BlogDetailClient({
   };
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#FEFBF6]">
+    <div className="min-h-screen overflow-x-clip bg-[#FEFBF6]">
       <BlogDetailHero blog={blog} />
       <BlogDetailBody
         blog={blog}
