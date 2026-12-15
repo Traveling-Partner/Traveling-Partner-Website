@@ -11,8 +11,8 @@ export default function Logistics() {
   return (
     <div className="w-full min-w-0 overflow-x-hidden">
       <LogisticsHero />
+      <AdSlot placement="service1" className="placement-ad--service-first" />
       <LogisticsBenefitsSection />
-      <AdSlot placement="service1" />
       <LogisticsFasterSaferSection />
       <LogisticsServices />
       <OurServicesSection />

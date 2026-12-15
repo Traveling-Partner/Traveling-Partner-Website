@@ -12,7 +12,7 @@ export default function Delivery() {
     <div className="w-full min-w-0 overflow-x-hidden">
       <DeliveryHero />
       <DeliveryTreasureSection />
-      <AdSlot placement="service1" />
+      <AdSlot placement="service1" className="placement-ad--service-first" />
       <HowDeliveryWorks />
       <WhyChooseUs />
       <OurServicesSection />

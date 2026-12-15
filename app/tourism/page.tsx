@@ -11,8 +11,8 @@ export default function Tourism() {
   return (
     <div className="w-full min-w-0 overflow-x-hidden">
       <TripHero />
-      <TripWeekend />
       <TourismSponsorSlot />
+      <TripWeekend />
       <TripReliable />
       <TripHowItWorks />
       <OurServicesSection />

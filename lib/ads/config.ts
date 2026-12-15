@@ -22,36 +22,25 @@ export type AdPlacement =
   | "blogList2"
   | "blogArticle"
   | "blogSidebar"
-  | "blogFeatured"
-  | "heroLeft"
-  | "heroRight"
-  | "heroBanner"
   | "help"
   | "tourism";
 
 const PLACEMENT_VARIANT: Record<AdPlacement, AdVariant> = {
   homeA: "banner",
-  homeB: "banner",
+  homeB: "rect",
   homeC: "banner",
-  service1: "banner",
+  service1: "rect",
   service2: "banner",
   blogList1: "infeed",
   blogList2: "infeed",
   blogArticle: "rect",
   blogSidebar: "sidebar",
-  blogFeatured: "infeed",
-  heroLeft: "sidebar",
-  heroRight: "rect",
-  heroBanner: "banner",
   help: "rect",
   tourism: "rect",
 };
 
-/** Units the social team created. One number is never used twice on the same page. */
+/** Publisher ad units, with optional deployment overrides. */
 const SLOT_DEFAULTS: Record<AdPlacement, string> = {
-  heroLeft: "7637768005",
-  heroRight: "3121093447",
-  heroBanner: "1790544956",
   homeA: "1616440083",
   homeB: "3492628532",
   homeC: "2402908140",
@@ -61,7 +50,6 @@ const SLOT_DEFAULTS: Record<AdPlacement, string> = {
   blogList2: "3123807925",
   blogArticle: "8181848430",
   blogSidebar: "9702813667",
-  blogFeatured: "2912054938",
   help: "7916969603",
   tourism: "4997281894",
 };
@@ -73,14 +61,7 @@ declare global {
   }
 }
 
-const AD_FREE_PREFIXES = [
-  "/privacy-policy",
-  "/privacy",
-  "/terms-conditions",
-  "/contact",
-  "/ride-location",
-  "/trip",
-];
+const AD_PAGES = new Set(["/", "/taxi-ride", "/pool-ride", "/delivery", "/logistic", "/tourism", "/help"]);
 
 function envFlag(value: string | undefined): boolean {
   if (value == null || value.trim() === "") return true;
@@ -123,14 +104,6 @@ function slotIdFor(placement: AdPlacement): string {
       return envSlot(process.env.NEXT_PUBLIC_ADSENSE_SLOT_BLOG_ARTICLE, fallback);
     case "blogSidebar":
       return envSlot(process.env.NEXT_PUBLIC_ADSENSE_SLOT_BLOG_SIDEBAR, fallback);
-    case "blogFeatured":
-      return envSlot(process.env.NEXT_PUBLIC_ADSENSE_SLOT_BLOG_FEATURED, fallback);
-    case "heroLeft":
-      return envSlot(process.env.NEXT_PUBLIC_ADSENSE_SLOT_HERO_LEFT, fallback);
-    case "heroRight":
-      return envSlot(process.env.NEXT_PUBLIC_ADSENSE_SLOT_HERO_RIGHT, fallback);
-    case "heroBanner":
-      return envSlot(process.env.NEXT_PUBLIC_ADSENSE_SLOT_HERO_BANNER, fallback);
     case "help":
       return envSlot(process.env.NEXT_PUBLIC_ADSENSE_SLOT_HELP, fallback);
     case "tourism":
@@ -170,9 +143,9 @@ export function getAdPlacement(placement: AdPlacement): {
 
 export function isAdsAllowedPath(pathname: string | null | undefined): boolean {
   if (!areAdsEnabled()) return false;
-  if (!pathname) return true;
+  if (!pathname) return false;
   const path = pathname.endsWith("/") && pathname.length > 1 ? pathname.slice(0, -1) : pathname;
-  return !AD_FREE_PREFIXES.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
+  return AD_PAGES.has(path) || path === "/blog" || path.startsWith("/blog/");
 }
 
 export type TourismSponsor = {

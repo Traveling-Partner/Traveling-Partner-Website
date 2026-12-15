@@ -195,13 +195,9 @@ export default function BlogDetailBody({
   const layoutRef = useRef<HTMLDivElement>(null);
   const shareColRef = useRef<HTMLDivElement>(null);
   const shareInnerRef = useRef<HTMLElement>(null);
-  const sidebarColRef = useRef<HTMLDivElement>(null);
-  const sidebarInnerRef = useRef<HTMLElement>(null);
 
   const [sharePin, setSharePin] = useState<PinMode>("static");
-  const [sidebarPin, setSidebarPin] = useState<PinMode>("static");
   const [shareCoords, setShareCoords] = useState({ left: 0, width: 72 });
-  const [sidebarCoords, setSidebarCoords] = useState({ left: 0, width: 300 });
 
   const updatePins = useCallback(() => {
     const layout = layoutRef.current;
@@ -210,7 +206,6 @@ export default function BlogDetailBody({
     const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
     if (!isDesktop) {
       setSharePin("static");
-      setSidebarPin("static");
       return;
     }
 
@@ -244,12 +239,6 @@ export default function BlogDetailBody({
     };
 
     updateColumn(shareColRef.current, shareInnerRef.current, setSharePin, setShareCoords);
-    updateColumn(
-      sidebarColRef.current,
-      sidebarInnerRef.current,
-      setSidebarPin,
-      setSidebarCoords
-    );
   }, []);
 
   useEffect(() => {
@@ -426,19 +415,9 @@ export default function BlogDetailBody({
             </div>
           </article>
 
-          <div ref={sidebarColRef} className="relative min-h-[1px] order-last lg:order-none">
-            <div className="mb-8 hidden lg:block">
-              <AdSlot placement="blogSidebar" className="lg:sticky lg:top-28" />
-            </div>
-            <div
-              style={
-                sidebarPin === "static"
-                  ? undefined
-                  : getPinStyle(sidebarPin, sidebarCoords)
-              }
-            >
-              <BlogDetailSidebar ref={sidebarInnerRef} tocItems={tocItems} />
-            </div>
+          <div className="relative min-w-0 order-last lg:order-none">
+            <BlogDetailSidebar tocItems={tocItems} />
+            <AdSlot placement="blogSidebar" />
           </div>
         </div>
 
