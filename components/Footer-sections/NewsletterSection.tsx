@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Image from "next/image";
 import { Bell, Gift, Mail, MapPin, ArrowRight } from "lucide-react";
 import FormAlert from "@/components/FormAlert";
@@ -13,6 +13,8 @@ import "./NewsletterSection.css";
 
 /** Original full artwork — rings, airplane, clouds, dots, mailbox */
 const SCENE = "/images/footer/stay-in-the-loop/bg-desktop-lg.webp";
+const GRADIENT_ID = "site-footer-newsletter-icon-gradient";
+const GRADIENT_STROKE = `url(#${GRADIENT_ID})`;
 
 const AVATARS = [
   "/images/footer/stay-in-the-loop/avatar-1.png",
@@ -39,7 +41,6 @@ const FEATURES = [
 ] as const;
 
 export default function NewsletterSection() {
-  const gradientId = useId();
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [alertVisible, setAlertVisible] = useState(false);
@@ -112,11 +113,11 @@ export default function NewsletterSection() {
               <Mail
                 className="sil__badge-icon"
                 aria-hidden="true"
-                stroke={'url(#' + gradientId + ')'}
+                stroke={GRADIENT_STROKE}
                 strokeWidth={2.4}
               >
                 <defs>
-                  <linearGradient id={gradientId} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="24">
+                  <linearGradient id={GRADIENT_ID} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="24">
                     <stop offset="0%" stopColor="var(--brand-yellow-start)" />
                     <stop offset="100%" stopColor="var(--brand-yellow-end)" />
                   </linearGradient>
@@ -177,7 +178,7 @@ export default function NewsletterSection() {
               <button type="submit" className="sil__submit" disabled={loading}>
                 <span className="brand-gradient-text">{loading ? "Subscribing…" : "Subscribe"}</span>
                 {!loading ? (
-                  <ArrowRight size={16} strokeWidth={2.4} aria-hidden="true" stroke={'url(#' + gradientId + ')'} />
+                  <ArrowRight size={16} strokeWidth={2.4} aria-hidden="true" stroke={GRADIENT_STROKE} />
                 ) : null}
               </button>
             </form>
