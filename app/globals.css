@@ -1423,24 +1423,19 @@ img {
   min-height: 250px;
 }
 
-.placement-ad[data-ad-state="empty"],
-.placement-ad--infeed[data-ad-state="pending"] {
+.placement-ad:has(> .adsbygoogle:is([data-ad-status="unfilled"], [data-ad-status="unfill-optimized"])),
+.placement-ad[data-ad-state="empty"]:not(:has(> .adsbygoogle[data-ad-status="filled"])) {
   position: absolute;
   margin: 0;
   clip-path: inset(50%);
   pointer-events: none;
 }
 
-.placement-ad--infeed[data-ad-state="pending"] {
-  grid-column: 1 / 2;
-}
-
-.placement-ad[data-ad-state="pending"] .placement-ad__label {
+.placement-ad:not(:has(> .adsbygoogle[data-ad-status="filled"])) .placement-ad__label {
   visibility: hidden;
 }
 
-.placement-ad--sidebar[data-ad-state="filled"],
-.placement-ad--sidebar[data-ad-state="pending"] {
+.placement-ad--sidebar:has(> .adsbygoogle[data-ad-status="filled"]) {
   position: sticky;
   top: 7rem;
 }

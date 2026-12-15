@@ -32,7 +32,7 @@ async function uploadContactFile(file, apiBaseUrl) {
   body.append("file", file);
 
   const response = await fetch(
-    buildApiUrl(apiBaseUrl, "/documents/contact-us"),
+    buildApiUrl(apiBaseUrl, "/website/documents/contact-us"),
     { method: "POST", body }
   );
 
@@ -50,8 +50,8 @@ async function uploadContactFile(file, apiBaseUrl) {
 
 /**
  * Public website contact:
- * 1. optional file → POST /api/documents/contact-us (form-data `file`)
- * 2. POST /api/web/contact/submit with ContactUsDto (`photo` = uploaded URL)
+ * 1. optional file → POST /api/website/documents/contact-us (form-data `file`)
+ * 2. POST /api/website/contact/submit with ContactUsDto (`photo` = uploaded URL)
  */
 export async function submitContactForm(formData) {
   const apiBaseUrl =
@@ -72,7 +72,7 @@ export async function submitContactForm(formData) {
   }
 
   const response = await fetch(
-    buildApiUrl(apiBaseUrl, "/web/contact/submit"),
+    buildApiUrl(apiBaseUrl, "/website/contact/submit"),
     {
       method: "POST",
       headers: {
