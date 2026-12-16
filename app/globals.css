@@ -1431,8 +1431,15 @@ img {
   pointer-events: none;
 }
 
-.placement-ad:not(:has(> .adsbygoogle[data-ad-status="filled"])) .placement-ad__label {
+/* The label stays visible on reserved, filled and sponsor slots (design guide);
+   empty slots are already collapsed by the rule above. */
+.placement-ad[data-ad-state="empty"] .placement-ad__label {
   visibility: hidden;
+}
+
+/* Tourism placeholder before the sponsor check: label height (28px) + creative. */
+.placement-ad--reserve {
+  min-height: calc(28px + var(--ad-height, 250px));
 }
 
 .placement-ad--sidebar:has(> .adsbygoogle[data-ad-status="filled"]) {
