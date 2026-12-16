@@ -1,5 +1,7 @@
-// A slot is requested once, after its size is known. AdSense can fill it late,
-// so a timed-out unit stays mounted outside the layout until it actually fills.
+// A slot is pushed to AdSense once, after its size is known. AdSense may hold
+// the actual request until the slot nears the viewport, so the slot keeps its
+// reserved space until Google answers. It collapses only when Google reports
+// no fill, or when AdSense never processed it (script blocked or failed).
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
@@ -12,7 +14,8 @@ type AdSlotProps = {
 };
 
 const requestedUnits = new WeakSet<HTMLElement>();
-const FILL_TIMEOUT_MS = 8000;
+/** How long AdSense gets to pick up a pushed slot before we assume it is blocked. */
+const PROCESS_TIMEOUT_MS = 8000;
 const MOBILE_BANNER_QUERY = "(max-width: 767px)";
 
 function subscribeToBannerSize(onChange: () => void) {
@@ -82,12 +85,12 @@ function AdUnit({
           window.adsbygoogle.push({ element: unit });
         }
         timeout = window.setTimeout(() => {
-          if (unit.dataset.adStatus === "filled") {
-            readStatus();
-          } else {
-            setState("empty");
-          }
-        }, FILL_TIMEOUT_MS);
+          // "data-adsbygoogle-status" means AdSense has taken the slot, even if
+          // it is waiting for the visitor to scroll near it before requesting.
+          // Hiding such a slot would stop that request from ever happening.
+          if (!unit.dataset.adsbygoogleStatus) setState("empty");
+          else readStatus();
+        }, PROCESS_TIMEOUT_MS);
         readStatus();
       } catch {
         setState("empty");

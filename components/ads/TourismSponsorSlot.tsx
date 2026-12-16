@@ -9,7 +9,17 @@ export default function TourismSponsorSlot() {
   const [sponsor, setSponsor] = useState<ReturnType<typeof getActiveTourismSponsor>>();
   useEffect(() => setSponsor(getActiveTourismSponsor()), []);
 
-  if (!areAdsEnabled() || sponsor === undefined) return null;
+  if (!areAdsEnabled()) return null;
+  // Sponsor dates are checked in the browser, so the exported HTML holds the
+  // 300×250 space until we know whether the sponsor card or Google ad shows.
+  if (sponsor === undefined) {
+    return (
+      <div
+        className="placement-ad placement-ad--rect placement-ad--tourism-first placement-ad--reserve"
+        aria-hidden="true"
+      />
+    );
+  }
   if (!sponsor) {
     return <AdSlot placement="tourism" className="placement-ad--tourism-first" />;
   }
