@@ -1419,21 +1419,23 @@ img {
   min-height: 250px;
 }
 
+/* Same space as a Google rectangle: 28px label + 250px creative. */
 .placement-ad--sponsor {
-  min-height: 250px;
+  min-height: calc(28px + 250px);
 }
 
-.placement-ad:has(> .adsbygoogle:is([data-ad-status="unfilled"], [data-ad-status="unfill-optimized"])),
-.placement-ad[data-ad-state="empty"]:not(:has(> .adsbygoogle[data-ad-status="filled"])) {
+/* Collapse only when AdSlot decides it is safe (off screen, or never processed).
+   A late fill still shows. "unfill-optimized" is Google content, never hidden. */
+.placement-ad[data-ad-state="empty"]:not(:has(> .adsbygoogle:is([data-ad-status="filled"], [data-ad-status="unfill-optimized"]))) {
   position: absolute;
   margin: 0;
   clip-path: inset(50%);
   pointer-events: none;
 }
 
-/* The label stays visible on reserved, filled and sponsor slots (design guide);
-   empty slots are already collapsed by the rule above. */
-.placement-ad[data-ad-state="empty"] .placement-ad__label {
+/* The label stays visible on reserved, filled and sponsor slots (design guide).
+   An unfilled slot keeps blank space while on screen, without the label. */
+.placement-ad:is([data-ad-state="empty"], [data-ad-state="blank"]) .placement-ad__label {
   visibility: hidden;
 }
 
@@ -1442,12 +1444,13 @@ img {
   min-height: calc(28px + var(--ad-height, 250px));
 }
 
-.placement-ad--sidebar:has(> .adsbygoogle[data-ad-status="filled"]) {
+.placement-ad--sidebar:has(> .adsbygoogle:is([data-ad-status="filled"], [data-ad-status="unfill-optimized"])) {
   position: sticky;
   top: 7rem;
 }
 
-@media (max-width: 767px) {
+/* Matches MOBILE_BANNER_QUERY in AdSlot.tsx. */
+@media (max-width: 799px) {
   .placement-ad--banner {
     --ad-width: 320px;
     --ad-height: 100px;
