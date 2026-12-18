@@ -78,8 +78,8 @@ const BlogDetailSidebar = forwardRef<HTMLElement, BlogDetailSidebarProps>(
     return (
       <aside ref={ref} className="space-y-5">
         <div className="overflow-hidden rounded-[28px] border border-[#eceae4] bg-white shadow-[0_8px_28px_rgba(0,0,0,0.06)] sm:rounded-[32px]">
-          <div className="bg-gradient-to-br from-[#FCE001] to-[#FDB813] px-5 py-5 sm:px-6 sm:py-6">
-            <span className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#0b0b0b] text-[#FCE001]">
+          <div className="bg-tp-gradient px-5 py-5 sm:px-6 sm:py-6">
+            <span className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#0b0b0b] tp-gradient-icon">
               <Mail size={20} strokeWidth={2.2} aria-hidden="true" />
             </span>
             <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#0b0b0b]/60 sm:text-[11px]">
@@ -113,15 +113,15 @@ const BlogDetailSidebar = forwardRef<HTMLElement, BlogDetailSidebarProps>(
                 required
                 disabled={loading}
                 autoComplete="email"
-                className="w-full rounded-full border border-[#e8e4da] bg-[#faf8f3] px-4 py-3.5 text-[14px] text-[#0b0b0b] outline-none transition-colors placeholder:text-[#9a968c] autofill:[-webkit-text-fill-color:#0b0b0b] autofill:shadow-[inset_0_0_0_1000px_#faf8f3] focus:border-[#FDB813] focus:bg-white focus:autofill:shadow-[inset_0_0_0_1000px_#ffffff] disabled:opacity-60"
+                className="w-full rounded-full border border-[#e8e4da] bg-[#faf8f3] px-4 py-3.5 text-[14px] text-[#0b0b0b] outline-none transition-colors placeholder:text-[#9a968c] autofill:[-webkit-text-fill-color:#0b0b0b] autofill:shadow-[inset_0_0_0_1000px_#faf8f3] focus:tp-gradient-border focus:autofill:shadow-[inset_0_0_0_1000px_#ffffff] disabled:opacity-60"
               />
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0b0b0b] px-4 py-3.5 text-[14px] font-bold text-[#FCE001] transition-opacity hover:opacity-90 disabled:opacity-60"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0b0b0b] px-4 py-3.5 text-[14px] font-bold transition-opacity hover:opacity-90 disabled:opacity-60"
               >
-                {loading ? "Subscribing…" : "Subscribe"}
-                {!loading ? <span aria-hidden="true">→</span> : null}
+                <span className="tp-gradient-text">{loading ? "Subscribing…" : "Subscribe"}</span>
+                {!loading ? <span aria-hidden="true" className="tp-gradient-text">→</span> : null}
               </button>
             </form>
             {status.type === "error" ? (
@@ -143,7 +143,7 @@ const BlogDetailSidebar = forwardRef<HTMLElement, BlogDetailSidebarProps>(
 
         {tocItems.length > 0 ? (
           <div className="rounded-[28px] border border-[#eceae4] bg-white p-5 shadow-[0_8px_28px_rgba(0,0,0,0.06)] sm:rounded-[32px] sm:p-6">
-            <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.16em] text-[#FCE001] sm:text-[11px]">
+            <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.16em] tp-gradient-text sm:text-[11px]">
               In This Story
             </p>
             <ul className="space-y-3.5">
@@ -151,9 +151,9 @@ const BlogDetailSidebar = forwardRef<HTMLElement, BlogDetailSidebarProps>(
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
-                    className="group flex items-start gap-2.5 text-[13px] font-medium leading-snug text-[#0b0b0b] transition-colors hover:text-[#FDB813] sm:text-[14px]"
+                    className="group flex items-start gap-2.5 text-[13px] font-medium leading-snug text-[#0b0b0b] transition-colors hover:tp-gradient-text sm:text-[14px]"
                   >
-                    <span className="mt-[0.45em] h-2 w-2 shrink-0 rounded-full bg-gradient-to-br from-[#fce001] to-[#fdb813]" />
+                    <span className="mt-[0.45em] h-2 w-2 shrink-0 rounded-full bg-tp-gradient" />
                     <span>{item.text}</span>
                   </a>
                 </li>

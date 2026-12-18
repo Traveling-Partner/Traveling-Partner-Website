@@ -6,6 +6,105 @@
   .text-balance {
     text-wrap: balance;
   }
+
+  /* Brand gradient utilities (TP-1421). Use these instead of flat #FCE001 / #FDB813. */
+  .tp-gradient-bg {
+    background-image: var(--tp-gradient);
+  }
+
+  /* Text only: never on an element that has its own background colour (wrap the text in a span). */
+  .tp-gradient-text {
+    background-image: var(--tp-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* Icons inside gradient text would turn transparent: paint them with the SVG gradient. */
+  .tp-gradient-text [stroke="currentColor"] {
+    stroke: url(#tp-gradient);
+  }
+  .tp-gradient-text [fill="currentColor"] {
+    fill: url(#tp-gradient);
+  }
+
+  /* Full gradient border. Set --tp-border-fill to the element's own background (default white). */
+  .tp-gradient-border {
+    border-color: transparent;
+    background: linear-gradient(var(--tp-border-fill, #fff), var(--tp-border-fill, #fff)) padding-box,
+      var(--tp-gradient) border-box;
+  }
+
+  /* SVG icons: paints currentColor strokes and fills with the shared <TpGradientDefs /> gradient. */
+  .tp-gradient-icon {
+    color: var(--brand-yellow-end);
+  }
+  .tp-gradient-icon[stroke="currentColor"],
+  .tp-gradient-icon [stroke="currentColor"] {
+    stroke: url(#tp-gradient);
+  }
+  .tp-gradient-icon[fill="currentColor"],
+  .tp-gradient-icon [fill="currentColor"] {
+    fill: url(#tp-gradient);
+  }
+
+  /* Gradient ring drawn over the element's edge (works on any background, any radius).
+     The element must be positioned (relative/absolute). Width: --tp-ring-w (default 1px).
+     Hidden until .tp-ring-visible (use with hover: / focus-visible: variants), or always with .tp-ring-on. */
+  .tp-gradient-ring::before {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--tp-ring-w, 1px));
+    padding: var(--tp-ring-w, 1px);
+    border-radius: inherit;
+    background: var(--tp-gradient);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .tp-ring-visible::before,
+  .tp-ring-on::before {
+    opacity: 1;
+  }
+
+  /* One-sided gradient edges (left accent bars, table header underlines). Keep the side's width class;
+     the colour comes from this background strip, so the side's border colour is made transparent. */
+  .tp-gradient-edge-l {
+    border-left-color: transparent;
+    background-image: linear-gradient(180deg, var(--brand-yellow-start), var(--brand-yellow-end));
+    background-origin: border-box;
+    background-size: var(--tp-edge-w, 4px) 100%;
+    background-position: left top;
+    background-repeat: no-repeat;
+  }
+  .tp-gradient-edge-b {
+    border-bottom-color: transparent;
+    background-image: var(--tp-gradient);
+    background-origin: border-box;
+    background-size: 100% var(--tp-edge-w, 2px);
+    background-position: left bottom;
+    background-repeat: no-repeat;
+  }
+
+  /* Loading spinner in the brand gradient (replaces solid border-t spinners). */
+  .tp-gradient-spinner {
+    border-radius: 9999px;
+    background: conic-gradient(from 0deg, rgba(252, 224, 1, 0.12), #FCE001 70%, #FDB813);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+  }
+
+  /* Underline in the brand gradient, for small links on light backgrounds where gradient text is unreadable. */
+  .tp-gradient-underline {
+    text-decoration: none;
+    background-image: var(--tp-gradient);
+    background-size: 100% 2px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    padding-bottom: 1px;
+  }
 }
 
 @layer base {
@@ -17,7 +116,9 @@
     /* Colors */
     --brand-yellow-start: #FCE001;
     --brand-yellow-end: #FDB813;
-    --brand-yellow-gradient: linear-gradient(to bottom, var(--brand-yellow-start), var(--brand-yellow-end));
+    /* Brand gradient (TP-1421): one token, left to right. Every gradient on the site uses it. */
+    --tp-gradient: linear-gradient(90deg, var(--brand-yellow-start) 0%, var(--brand-yellow-end) 100%);
+    --brand-yellow-gradient: var(--tp-gradient);
     --background: 0 0% 100%;
     --foreground: 0 0% 3.9%;
     --card: 0 0% 100%;
@@ -138,12 +239,12 @@
 }
 
 .scrollbar-brand::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #fce001 0%, #fdb813 100%);
+  background: var(--tp-gradient);
   border-radius: 999px;
 }
 
 .scrollbar-brand::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #fce001 0%, #fdb813 100%);
+  background: var(--tp-gradient);
 }
 
 /* Help center FAQ answer typography */
@@ -461,7 +562,10 @@ html {
 }
 
 .slider-container .slick-dots li.slick-active button:before {
-  color: #fce001;
+  background-image: var(--tp-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   opacity: 1;
 }
 
@@ -497,7 +601,7 @@ img {
 
 /* Custom gradient text utility */
 .text-gradient-yellow {
-  background: linear-gradient(to bottom, #fce001, #fdb813);
+  background: var(--tp-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -530,25 +634,33 @@ img {
 }
 
 .form-input-underline:focus {
-  border-bottom-color: #fce001;
+  border-image: var(--tp-gradient) 1;
 }
 
 /* Traveling Partner specific utilities */
 @layer utilities {
   .bg-tp-gradient {
-    background: linear-gradient(to bottom, #fce001, #fdb813);
+    background-image: var(--tp-gradient);
   }
   
   .text-tp-yellow {
-    color: #fce001;
+    background-image: var(--tp-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
   
   .text-tp-orange {
-    color: #fdb813;
+    background-image: var(--tp-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
   
   .border-tp-yellow {
-    border-color: #fce001;
+    border-color: transparent;
+    background: linear-gradient(var(--tp-border-fill, #fff), var(--tp-border-fill, #fff)) padding-box,
+      var(--tp-gradient) border-box;
   }
 }
 
@@ -597,7 +709,7 @@ img {
 }
 
 .blog-detail-content a {
-  @apply text-[#FDB813] font-medium underline underline-offset-2 decoration-[#fce001]/60 hover:text-[#fce001] transition-colors;
+  @apply font-medium text-[#0b0b0b] tp-gradient-underline transition-colors hover:text-[#5c5b55];
 }
 
 .blog-detail-content strong {
@@ -609,7 +721,7 @@ img {
 }
 
 .blog-detail-content blockquote {
-  @apply my-8 border-l-4 border-[#fce001] bg-[#fce001]/5 rounded-r-xl py-4 px-5 text-gray-800 italic;
+  @apply my-8 border-l-4 tp-gradient-edge-l bg-[#fce001]/5 rounded-r-xl py-4 px-5 text-gray-800 italic;
 }
 
 .blog-detail-content img {
@@ -712,7 +824,7 @@ img {
 .blog-detail-figma ul > li::before {
   content: "";
   @apply absolute left-0 top-[0.62em] h-2 w-2 rotate-45 rounded-[1px];
-  background: linear-gradient(135deg, #fce001 0%, #fdb813 100%);
+  background: var(--tp-gradient);
 }
 
 .blog-detail-figma ol {
@@ -733,7 +845,7 @@ img {
   width: 1.25rem;
   height: 1.25rem;
   border-radius: 9999px;
-  background: linear-gradient(180deg, #fce001 0%, #fdb813 100%);
+  background: var(--tp-gradient);
   color: #0b0b0b;
   font-size: 11px;
   font-weight: 700;
@@ -750,7 +862,7 @@ img {
 }
 
 .blog-detail-figma a {
-  @apply font-semibold text-[#0b0b0b] underline decoration-[#FCE001] decoration-2 underline-offset-2 transition-colors hover:text-[#FDB813];
+  @apply font-semibold text-[#0b0b0b] tp-gradient-underline transition-colors hover:text-[#5c5b55];
 }
 
 .blog-detail-figma strong {
@@ -762,7 +874,12 @@ img {
 }
 
 .blog-detail-figma blockquote {
-  @apply relative my-8 overflow-hidden rounded-r-[20px] rounded-l-[4px] border-l-[5px] border-[#FDB813] bg-gradient-to-r from-[#fce001]/25 via-[#fce001]/10 to-[#fdb813]/10 px-5 py-5 pl-6 text-[15px] font-medium italic leading-[1.75] text-[#0b0b0b] sm:px-6 sm:py-6;
+  @apply relative my-8 overflow-hidden rounded-r-[20px] rounded-l-[4px] border-l-[5px] border-transparent px-5 py-5 pl-6 text-[15px] font-medium italic leading-[1.75] text-[#0b0b0b] sm:px-6 sm:py-6;
+  background-image: linear-gradient(180deg, var(--brand-yellow-start), var(--brand-yellow-end)),
+    linear-gradient(90deg, rgba(252, 224, 1, 0.25), rgba(252, 224, 1, 0.1), rgba(253, 184, 19, 0.1));
+  background-origin: border-box;
+  background-size: 5px 100%, 100% 100%;
+  background-repeat: no-repeat;
 }
 
 .blog-detail-figma blockquote::before {
@@ -776,7 +893,7 @@ img {
 
 .blog-detail-figma blockquote em,
 .blog-detail-figma blockquote strong {
-  @apply text-[#e67e22] not-italic font-semibold;
+  @apply text-[#0b0b0b] tp-gradient-underline not-italic font-semibold;
 }
 
 /* Unified section headings — same look on every blog detail page */
@@ -794,13 +911,13 @@ img {
   width: 4px;
   height: 1.05em;
   border-radius: 9999px;
-  background: linear-gradient(180deg, #fce001 0%, #fdb813 100%);
+  background: var(--tp-gradient);
 }
 
 /* Brand gradient callout blocks for key highlight paragraphs */
 .blog-detail-figma .blog-insight-card {
   @apply my-8 overflow-hidden rounded-[22px] border border-[#0b0b0b]/25 px-6 py-5 text-[#0b0b0b] shadow-[0_8px_24px_rgba(252,224,1,0.2)] sm:px-7 sm:py-6;
-  background: linear-gradient(135deg, #fce001 0%, #fdb813 100%);
+  background: var(--tp-gradient);
 }
 
 .blog-detail-figma .blog-insight-card p {
@@ -841,7 +958,7 @@ img {
 
 .blog-detail-figma .blog-table-wrap::-webkit-scrollbar-thumb {
   border-radius: 8px;
-  background: linear-gradient(90deg, #fce001, #fdb813);
+  background: var(--tp-gradient);
 }
 
 .blog-detail-figma table {
@@ -853,7 +970,7 @@ img {
 }
 
 .blog-detail-figma th {
-  @apply whitespace-nowrap border-b-2 border-[#fdb813] bg-[#fffaf0] px-5 py-3.5 text-left text-[11px] font-bold uppercase tracking-[0.06em] text-[#0b0b0b] sm:text-[12px];
+  @apply whitespace-nowrap border-b-2 tp-gradient-edge-b bg-[#fffaf0] px-5 py-3.5 text-left text-[11px] font-bold uppercase tracking-[0.06em] text-[#0b0b0b] sm:text-[12px];
 }
 
 .blog-detail-figma td {
@@ -886,11 +1003,11 @@ img {
 }
 
 .blog-detail-figma pre {
-  @apply my-8 overflow-x-auto rounded-[16px] bg-[#0b0b0b] p-5 text-sm text-[#FCE001];
+  @apply my-8 overflow-x-auto rounded-[16px] bg-[#0b0b0b] p-5 text-sm text-white;
 }
 
 .blog-detail-figma pre code {
-  @apply bg-transparent p-0 text-inherit;
+  @apply bg-transparent p-0 tp-gradient-text;
 }
 
 /* Our Services — orbit pointer blink wave */

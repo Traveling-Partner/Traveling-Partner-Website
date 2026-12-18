@@ -26,12 +26,12 @@ function ExploreServicesButton({
   return (
     <Link
       href="#services"
-      className={`group relative box-border flex h-full w-full items-center justify-between gap-[8cqh] overflow-hidden rounded-[100px] border-[1.78cqh] border-[#0b0b0b] bg-[#0b0b0b] pl-[11cqw] pr-[4.9cqw] transition-all duration-300 hover:border-[#fce001] hover:bg-gradient-to-b hover:from-[#fce001] hover:to-[#fdb813] ${className}`}
+      className={`group relative box-border flex h-full w-full items-center justify-between gap-[8cqh] overflow-hidden rounded-[100px] border-[1.78cqh] border-[#0b0b0b] bg-[#0b0b0b] pl-[11cqw] pr-[4.9cqw] transition-all duration-300 hover:border-transparent hover:bg-tp-gradient ${className}`}
     >
       <span className="min-w-0 whitespace-nowrap font-poppins text-[20cqh] font-semibold leading-none text-white transition-colors duration-300 group-hover:text-[#0b0b0b]">
         Explore Services
       </span>
-      <span className="flex h-[67.9cqh] w-[67.9cqh] shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-[#fce001] to-[#fdb813] text-[26.8cqh] font-bold leading-none text-[#0b0b0b] transition-all duration-300 group-hover:from-[#0b0b0b] group-hover:to-[#0b0b0b] group-hover:text-[#fce001]">
+      <span className="flex h-[67.9cqh] w-[67.9cqh] shrink-0 items-center justify-center rounded-full bg-tp-gradient text-[26.8cqh] font-bold leading-none text-[#0b0b0b] transition-all duration-300 group-hover:bg-none group-hover:bg-[#0b0b0b] group-hover:tp-gradient-text">
         →
       </span>
     </Link>
@@ -46,12 +46,12 @@ function ExploreServicesButtonCompact({
   return (
     <Link
       href="#services"
-      className={`group inline-flex h-[54px] w-[320px] max-w-full items-center justify-between gap-2 overflow-hidden rounded-[100px] border border-[#0b0b0b] bg-[#0b0b0b] py-2 pl-5 pr-2.5 shadow-[0_8px_24px_rgba(11,11,11,0.18)] transition-all duration-300 hover:border-[#fce001] hover:bg-gradient-to-b hover:from-[#fce001] hover:to-[#fdb813] sm:h-[56px] sm:gap-2.5 sm:pl-[22px] sm:pr-[9px] ${className}`}
+      className={`group inline-flex h-[54px] w-[320px] max-w-full items-center justify-between gap-2 overflow-hidden rounded-[100px] border border-[#0b0b0b] bg-[#0b0b0b] py-2 pl-5 pr-2.5 shadow-[0_8px_24px_rgba(11,11,11,0.18)] transition-all duration-300 hover:border-transparent hover:bg-tp-gradient sm:h-[56px] sm:gap-2.5 sm:pl-[22px] sm:pr-[9px] ${className}`}
     >
       <span className="min-w-0 whitespace-nowrap font-poppins text-[13px] font-semibold leading-none text-white transition-colors duration-300 group-hover:text-[#0b0b0b] sm:text-[13.5px]">
         Explore Services
       </span>
-      <span className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-[#fce001] to-[#fdb813] text-[15px] font-bold leading-none text-[#0b0b0b] transition-all duration-300 group-hover:from-[#0b0b0b] group-hover:to-[#0b0b0b] group-hover:text-[#fce001] sm:h-[38px] sm:w-[38px] sm:text-[15px]">
+      <span className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full bg-tp-gradient text-[15px] font-bold leading-none text-[#0b0b0b] transition-all duration-300 group-hover:bg-none group-hover:bg-[#0b0b0b] group-hover:tp-gradient-text sm:h-[38px] sm:w-[38px] sm:text-[15px]">
         →
       </span>
     </Link>
@@ -77,7 +77,7 @@ function HeroHeadline({
       style={{ fontSize: size === "tablet" ? tabletSize : mobileSize }}
       aria-hidden="true"
     >
-      <span className="block text-[#fdb813]">One App,</span>
+      <span className="block tp-gradient-text">One App,</span>
       <span className="block text-[#0b0b0b]">Every way</span>
       <span className="block text-[#0b0b0b]">to move.</span>
     </p>
@@ -250,7 +250,7 @@ export default function HeroSection(): React.ReactElement {
                 letterSpacing: "-4.68px",
               }}
             >
-              <span className="block whitespace-nowrap text-[#fdb813]">One App,</span>
+              <span className="block whitespace-nowrap tp-gradient-text">One App,</span>
             </p>
 
             <p

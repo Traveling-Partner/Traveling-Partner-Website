@@ -4,7 +4,7 @@ import BlogDetailByQuery from "../BlogDetailByQuery";
 function BlogDetailFallback() {
   return (
     <div className="flex min-h-[50vh] items-center justify-center">
-      <div className="h-12 w-12 animate-spin rounded-full border-2 border-[#fce001]/30 border-t-[#fdb813]" />
+      <div className="h-12 w-12 animate-spin tp-gradient-spinner" />
     </div>
   );
 }

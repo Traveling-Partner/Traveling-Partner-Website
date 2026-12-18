@@ -23,7 +23,7 @@ const partnerSteps: PartnerStep[] = [
     watermark: "01",
     title: (
       <>
-        Download <em className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">the app</em>
+        Download <em className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">the app</em>
       </>
     ),
     description:
@@ -48,7 +48,7 @@ const partnerSteps: PartnerStep[] = [
     watermark: "03",
     title: (
       <>
-        Become a <em className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">Partner</em>
+        Become a <em className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">Partner</em>
       </>
     ),
     description: emphasizePhrases(
@@ -85,7 +85,7 @@ function PartnerCard({ step, index }: { step: PartnerStep; index: number }) {
       whileHover={{ y: -8, transition: { duration: 0.3 } }}
       className={`relative flex h-full min-h-0 w-full flex-col overflow-hidden rounded-[28px] p-5 sm:p-6 ${
         featured
-          ? "border border-black bg-gradient-to-b from-[#FCE001] to-[#FDB813] shadow-[0_18px_50px_rgba(253,184,19,0.35)]"
+          ? "border border-black bg-tp-gradient shadow-[0_18px_50px_rgba(253,184,19,0.35)]"
           : "border border-transparent bg-white shadow-[0_14px_40px_rgba(0,0,0,0.06)]"
       }`}
     >
@@ -199,7 +199,7 @@ export default function ForPartnersSection() {
           transition={{ duration: 0.45 }}
           className="mx-auto mb-12 max-w-2xl text-center sm:mb-14"
         >
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] px-3.5 py-1.5">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-tp-gradient px-3.5 py-1.5">
             <span className="h-1.5 w-1.5 rounded-full bg-black" />
             <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-black sm:text-[11px]">
               For Partners
@@ -208,7 +208,7 @@ export default function ForPartnersSection() {
 
           <h2 className="mb-4 text-[28px] font-extrabold leading-[1.15] tracking-tight text-[#0b0b0b] sm:text-4xl md:text-5xl lg:whitespace-nowrap lg:text-[52px]">
             Let&apos;s Get You{" "}
-            <span className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium text-transparent">Moving.</span>
+            <span className="bg-tp-gradient bg-clip-text font-medium text-transparent">Moving.</span>
           </h2>
 
           <p className="mx-auto max-w-xl text-[15px] leading-relaxed text-[#5c5b55] sm:text-base">

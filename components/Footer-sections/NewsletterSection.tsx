@@ -117,7 +117,7 @@ export default function NewsletterSection() {
                 strokeWidth={2.4}
               >
                 <defs>
-                  <linearGradient id={GRADIENT_ID} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="24">
+                  <linearGradient id={GRADIENT_ID} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="0">
                     <stop offset="0%" stopColor="var(--brand-yellow-start)" />
                     <stop offset="100%" stopColor="var(--brand-yellow-end)" />
                   </linearGradient>

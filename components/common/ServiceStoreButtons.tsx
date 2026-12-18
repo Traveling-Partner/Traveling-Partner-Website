@@ -32,7 +32,7 @@ function StoreButton({
       onClick={handleStoreClick}
       target="_blank"
       rel="noopener noreferrer"
-      className={`group inline-flex items-center rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] shadow-[0_10px_28px_rgba(253,184,19,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(253,184,19,0.45)] ${homeHero ? "h-full min-w-0 justify-center gap-1.5 px-2 lg:gap-[10cqh]" : "h-[56px] w-full gap-3 px-5 sm:h-[60px] sm:w-auto sm:min-w-[190px]"}`}
+      className={`group inline-flex items-center rounded-full bg-tp-gradient shadow-[0_10px_28px_rgba(253,184,19,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(253,184,19,0.45)] ${homeHero ? "h-full min-w-0 justify-center gap-1.5 px-2 lg:gap-[10cqh]" : "h-[56px] w-full gap-3 px-5 sm:h-[60px] sm:w-auto sm:min-w-[190px]"}`}
     >
       <span className={`flex shrink-0 items-center justify-center transition-transform duration-300 group-hover:scale-105 ${homeHero ? "size-5 lg:size-[40cqh]" : "size-8"}`}>
         {icon}

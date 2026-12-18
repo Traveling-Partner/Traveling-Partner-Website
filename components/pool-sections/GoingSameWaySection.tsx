@@ -24,15 +24,15 @@ function AppleIcon({ className = "" }: { className?: string }) {
 function PeopleIcon({ className = "" }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="8.5" cy="8" r="3.2" fill="#fce001" />
+      <circle cx="8.5" cy="8" r="3.2" fill="url(#tp-gradient)" />
       <path
         d="M2.8 18.2c0-3.1 2.6-5.2 5.7-5.2s5.7 2.1 5.7 5.2v.8H2.8v-.8z"
-        fill="#fce001"
+        fill="url(#tp-gradient)"
       />
-      <circle cx="16.2" cy="8" r="2.8" fill="#fdb813" />
+      <circle cx="16.2" cy="8" r="2.8" fill="url(#tp-gradient)" />
       <path
         d="M14.6 12.9c2.9.2 5.2 2.2 5.2 5.3v.8h-4.4v-.8c0-2-.7-3.8-1.9-5.1.4-.1.7-.2 1.1-.2z"
-        fill="#fdb813"
+        fill="url(#tp-gradient)"
       />
     </svg>
   );
@@ -43,7 +43,7 @@ function StarIcon({ className = "" }: { className?: string }) {
     <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
       <path
         d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9L12 2.5z"
-        fill="#fce001"
+        fill="url(#tp-gradient)"
       />
     </svg>
   );
@@ -67,7 +67,7 @@ function StoreButton({
       rel="noopener noreferrer"
       className="group inline-flex h-[46px] w-full min-w-0 items-center gap-2 rounded-full pl-1.5 pr-3 shadow-[0_10px_28px_rgba(252,224,1,0.28)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(252,224,1,0.4)] sm:gap-2.5 sm:pl-1.5 sm:pr-4 lg:h-[48px] lg:w-auto lg:pr-5"
       style={{
-        background: "linear-gradient(90deg, #FCE001 0%, #FDB813 100%)",
+        background: "var(--tp-gradient)",
       }}
     >
       <span className="flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-full bg-white transition-transform duration-300 group-hover:scale-105 lg:h-[34px] lg:w-[34px]">
@@ -137,7 +137,7 @@ function FloatChip({
       className={`gsw-float flex items-center gap-2 rounded-full bg-white py-1.5 pl-1.5 pr-3.5 shadow-[0_16px_40px_rgba(0,0,0,0.35)] lg:gap-2.5 lg:py-1.5 lg:pl-1.5 lg:pr-4 ${className}`}
       style={{ animationDelay: delay }}
     >
-      <span className="flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] lg:h-[40px] lg:w-[40px]">
+      <span className="flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-full bg-tp-gradient lg:h-[40px] lg:w-[40px]">
         {icon}
       </span>
       <span className="leading-tight">
@@ -209,10 +209,10 @@ export default function GoingSameWaySection() {
             {/* Badge */}
             <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-[#fce001]/80 px-3.5 py-1.5 lg:mb-2.5">
               <span className="relative flex h-[6px] w-[6px] items-center justify-center">
-                <span className="absolute h-[12px] w-[12px] rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813]/35 blur-[3px]" />
-                <span className="relative h-[6px] w-[6px] rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813]" />
+                <span className="absolute h-[12px] w-[12px] rounded-full bg-gradient-to-r from-[#FCE001] to-[#FDB813]/35 blur-[3px]" />
+                <span className="relative h-[6px] w-[6px] rounded-full bg-tp-gradient" />
               </span>
-              <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#fce001] lg:text-[10px]">
+              <span className="text-[9px] font-bold uppercase tracking-[0.2em] tp-gradient-text lg:text-[10px]">
                 Going same way?
               </span>
             </div>
@@ -223,7 +223,7 @@ export default function GoingSameWaySection() {
                 Share it,
               </span>
               <em
-                className="my-[2px] inline-block rounded-[7px] border border-[#fce001]/50 px-2 pb-0.5 text-[clamp(28px,7vw,34px)] bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent lg:my-[3px] lg:px-2.5 lg:text-[40px]"
+                className="my-[2px] inline-block rounded-[7px] border border-[#fce001]/50 px-2 pb-0.5 text-[clamp(28px,7vw,34px)] bg-tp-gradient bg-clip-text font-medium italic text-transparent lg:my-[3px] lg:px-2.5 lg:text-[40px]"
                 style={{ fontStyle: "italic" }}
               >
                 save it,
@@ -283,7 +283,7 @@ export default function GoingSameWaySection() {
               <StatItem
                 boxed
                 icon={
-                  <span className="text-[13px] font-extrabold text-[#fce001]">
+                  <span className="text-[13px] font-extrabold tp-gradient-text">
                     Rs
                   </span>
                 }
@@ -312,7 +312,7 @@ export default function GoingSameWaySection() {
               />
               <StatItem
                 icon={
-                  <span className="text-[13px] font-extrabold text-[#fce001]">
+                  <span className="text-[13px] font-extrabold tp-gradient-text">
                     Rs
                   </span>
                 }

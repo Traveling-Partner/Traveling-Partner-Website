@@ -39,7 +39,7 @@ const FEATURES = [
 ] as const;
 
 const accentItalicClass =
-  "font-medium italic bg-gradient-to-b from-[#fce001] to-[#fdb813] bg-clip-text text-transparent";
+  "font-medium italic bg-tp-gradient bg-clip-text text-transparent";
 
 export default function WhyChooseUs() {
   return (
@@ -94,7 +94,7 @@ export default function WhyChooseUs() {
               className="group flex h-full flex-col rounded-[24px] border border-[#0b0b0b]/[0.05] bg-white p-4 shadow-[0_12px_36px_rgba(11,11,11,0.06)] transition-transform duration-300 hover:-translate-y-1"
             >
               <div className="mb-4 flex items-center justify-between">
-                <span className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-b from-[#fce001] to-[#fdb813] p-[3px] shadow-[0_4px_14px_rgba(252,224,1,0.28)] ring-2 ring-white">
+                <span className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-2xl bg-tp-gradient p-[3px] shadow-[0_4px_14px_rgba(252,224,1,0.28)] ring-2 ring-white">
                   <span className="h-full w-full overflow-hidden rounded-[13px]">
                     <Image
                       src={feature.icon}
@@ -134,7 +134,7 @@ export default function WhyChooseUs() {
               className="flex flex-col rounded-[22px] border border-[#0b0b0b]/[0.05] bg-white p-4 shadow-[0_12px_32px_rgba(11,11,11,0.06)] sm:p-5"
             >
               <div className="mb-3 flex items-center justify-between">
-                <span className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-b from-[#fce001] to-[#fdb813] p-[2.5px] shadow-[0_4px_12px_rgba(252,224,1,0.25)] ring-2 ring-white">
+                <span className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl bg-tp-gradient p-[2.5px] shadow-[0_4px_12px_rgba(252,224,1,0.25)] ring-2 ring-white">
                   <span className="h-full w-full overflow-hidden rounded-[10px]">
                     <Image
                       src={feature.icon}

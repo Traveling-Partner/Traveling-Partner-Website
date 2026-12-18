@@ -120,8 +120,8 @@ function ContactCard({
         />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-[9px] font-bold uppercase tracking-[0.14em] text-[#6b5a00] sm:text-[10px]">
-          {label}
+        <span className="inline-block rounded-full bg-[#0b0b0b] px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.14em] sm:text-[10px]">
+          <span className="tp-gradient-text">{label}</span>
         </span>
         <span className="mt-0.5 block break-words text-[13px] font-bold text-[#0b0b0b] sm:text-[14px]">
           {value}
@@ -163,8 +163,8 @@ function SectionCopy({
         className={`inline-flex items-center gap-2 rounded-full bg-[#0b0b0b] px-3 py-1.5 sm:gap-2.5 sm:px-3.5 sm:py-1.5 ${badgeClassName}`}
       >
         <span className="relative flex h-[6px] w-[6px] items-center justify-center">
-          <span className="absolute h-[11px] w-[11px] rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813]/35 blur-[2px]" />
-          <span className="relative h-[6px] w-[6px] rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813]" />
+          <span className="absolute h-[11px] w-[11px] rounded-full bg-gradient-to-r from-[#FCE001] to-[#FDB813]/35 blur-[2px]" />
+          <span className="relative h-[6px] w-[6px] rounded-full bg-tp-gradient" />
         </span>
         <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-white sm:text-[10px]">
           Still Need Help?

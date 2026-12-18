@@ -328,7 +328,7 @@ export default function NotFoundPage() {
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <div
           ref={pushBlob}
-          className="absolute left-[8%] top-[18%] h-[220px] w-[220px] rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813]/25 blur-3xl"
+          className="absolute left-[8%] top-[18%] h-[220px] w-[220px] rounded-full bg-gradient-to-r from-[#FCE001] to-[#FDB813]/25 blur-3xl"
         />
         <div
           ref={pushBlob}
@@ -336,7 +336,7 @@ export default function NotFoundPage() {
         />
         <div
           ref={pushBlob}
-          className="absolute bottom-[10%] left-[42%] h-[200px] w-[200px] rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813]/18 blur-3xl"
+          className="absolute bottom-[10%] left-[42%] h-[200px] w-[200px] rounded-full bg-gradient-to-r from-[#FCE001] to-[#FDB813]/18 blur-3xl"
         />
       </div>
 
@@ -359,7 +359,7 @@ export default function NotFoundPage() {
       >
         <span
           ref={ghostRef}
-          className="inline-block bg-gradient-to-b from-[#fce001] to-[#fdb813] bg-clip-text font-poppins font-extrabold leading-none text-transparent opacity-[0.16]"
+          className="inline-block bg-tp-gradient bg-clip-text font-poppins font-extrabold leading-none text-transparent opacity-[0.16]"
           style={{ fontSize: "clamp(7rem, 26vw, 17rem)", willChange: "transform" }}
         >
           404
@@ -370,10 +370,10 @@ export default function NotFoundPage() {
         <div ref={badgeRef} className="relative mb-5 inline-flex items-center gap-2 rounded-full bg-[#0b0b0b] px-3.5 py-1.5 sm:mb-6">
           <span
             ref={pushDot}
-            className="pointer-events-none absolute -right-1.5 -top-1.5 h-1.5 w-1.5 rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813]"
+            className="pointer-events-none absolute -right-1.5 -top-1.5 h-1.5 w-1.5 rounded-full bg-tp-gradient"
             aria-hidden="true"
           />
-          <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813]" />
+          <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-tp-gradient" />
           <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-white sm:text-[11px]">
             Error 404 · Off Route
           </span>
@@ -388,7 +388,7 @@ export default function NotFoundPage() {
           </span>
           <span
             ref={stickerRef}
-            className="relative inline-block origin-center -rotate-[3deg] rounded-[10px] border-b-[5px] border-r-[5px] border-black bg-gradient-to-b from-[#FCE001] to-[#FDB813] px-3 py-0.5 shadow-[0_8px_24px_rgba(253,184,19,0.35)] sm:rounded-[12px] sm:px-4 sm:py-1"
+            className="relative inline-block origin-center -rotate-[3deg] rounded-[10px] border-b-[5px] border-r-[5px] border-black bg-tp-gradient px-3 py-0.5 shadow-[0_8px_24px_rgba(253,184,19,0.35)] sm:rounded-[12px] sm:px-4 sm:py-1"
           >
             <span
               className="pointer-events-none absolute inset-[1px] overflow-hidden rounded-[8px] sm:rounded-[10px]"
@@ -409,7 +409,7 @@ export default function NotFoundPage() {
           </span>
         </h1>
 
-        <p ref={tagRef} className="mb-2 text-[13px] font-bold uppercase tracking-[0.14em] text-[#fdb813] sm:text-sm sm:tracking-[0.18em]">
+        <p ref={tagRef} className="mb-2 text-[13px] font-bold uppercase tracking-[0.14em] tp-gradient-text sm:text-sm sm:tracking-[0.18em]">
           Wrong turn. Right company.
         </p>
 
@@ -429,7 +429,7 @@ export default function NotFoundPage() {
                 <HomeIcon className="h-[18px] w-[18px]" />
                 Back to Home
               </span>
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-[#fce001] to-[#fdb813] text-[16px] font-bold leading-none text-[#0b0b0b] transition-transform duration-300 group-hover:translate-x-0.5">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-tp-gradient text-[16px] font-bold leading-none text-[#0b0b0b] transition-transform duration-300 group-hover:translate-x-0.5">
                 →
               </span>
             </Link>
@@ -472,18 +472,18 @@ export default function NotFoundPage() {
           ref={pillRef}
           className="inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-full border border-dashed border-[#d4d0c6] bg-white px-5 py-2.5 text-[13px] shadow-[0_4px_14px_rgba(0,0,0,0.04)] sm:gap-x-3 sm:px-6 sm:py-3 sm:text-[14px]"
         >
-          <CompassIcon className="nf-compass h-4 w-4 shrink-0 text-[#fdb813]" />
+          <CompassIcon className="nf-compass h-4 w-4 shrink-0 tp-gradient-icon" />
           <span className="text-[#6b6960]">Still lost?</span>
           <Link
             href="/help"
-            className="font-bold text-[#0b0b0b] underline-offset-4 transition-colors hover:text-[#fdb813] hover:underline"
+            className="font-bold text-[#0b0b0b] underline-offset-4 transition-colors hover:tp-gradient-text hover:underline"
           >
             Visit our Help Center
           </Link>
           <span className="text-[#d4d0c6]">or</span>
           <Link
             href="/contact"
-            className="font-bold text-[#0b0b0b] underline-offset-4 transition-colors hover:text-[#fdb813] hover:underline"
+            className="font-bold text-[#0b0b0b] underline-offset-4 transition-colors hover:tp-gradient-text hover:underline"
           >
             contact support
           </Link>

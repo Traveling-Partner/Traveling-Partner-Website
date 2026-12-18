@@ -32,7 +32,7 @@ function ActionButton({
 }) {
   const sizeClass = danger ? "h-[68px] w-[68px]" : "h-14 w-14";
   const styleClass = danger
-    ? "bg-gradient-to-br from-[#fce001] to-[#fdb813] text-[#dc2626] shadow-[0_14px_30px_rgba(253,184,19,0.45)]"
+    ? "bg-tp-gradient text-[#dc2626] shadow-[0_14px_30px_rgba(253,184,19,0.45)]"
     : "border border-[#eceae4] bg-white text-[#0b0b0b] shadow-[0_6px_16px_rgba(11,11,11,0.08)]";
 
   const content = (
@@ -44,7 +44,7 @@ function ActionButton({
     </>
   );
 
-  const buttonClass = `relative flex ${sizeClass} items-center justify-center rounded-full ${styleClass} transition-transform active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fdb813] focus-visible:ring-offset-2`;
+  const buttonClass = `relative flex ${sizeClass} items-center justify-center rounded-full ${styleClass} transition-transform active:scale-95 focus-visible:outline-none tp-gradient-ring [--tp-ring-w:2px] focus-visible:tp-ring-visible`;
 
   return (
     <div className="flex flex-col items-center gap-1.5">

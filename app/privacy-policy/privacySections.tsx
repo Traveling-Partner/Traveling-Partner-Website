@@ -18,7 +18,7 @@ function CheckItem({ children }: { children: React.ReactNode }) {
       <span
         className="absolute left-0 top-[0.35em] flex h-4 w-4 items-center justify-center rounded-full text-[10px] font-bold text-[#0b0b0b]"
         style={{
-          backgroundImage: "linear-gradient(135deg, #FCE001 0%, #FDB813 100%)",
+          backgroundImage: "var(--tp-gradient)",
         }}
         aria-hidden="true"
       >
@@ -37,7 +37,7 @@ function CalloutCard({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-[14px] border border-[#f5e9b8] border-l-[5px] border-l-[#FCE001] bg-[#FFFBEB] px-4 py-4 sm:rounded-[16px] sm:px-5 sm:py-5">
+    <div className="rounded-[14px] border border-[#f5e9b8] border-l-[5px] tp-gradient-edge-l [--tp-edge-w:5px] bg-[#FFFBEB] px-4 py-4 sm:rounded-[16px] sm:px-5 sm:py-5">
       <p className="mb-2 text-[14px] font-bold text-[#0b0b0b] sm:text-[15px]">
         {label}
       </p>

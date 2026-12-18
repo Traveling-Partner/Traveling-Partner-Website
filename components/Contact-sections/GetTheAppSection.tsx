@@ -41,7 +41,7 @@ function StoreButton({
       rel="noopener noreferrer"
       className="group inline-flex h-[54px] w-full shrink-0 items-center gap-2.5 rounded-full pl-1.5 pr-4 shadow-[0_10px_28px_rgba(252,224,1,0.28)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(252,224,1,0.4)] lg:h-[56px] lg:w-[178px] lg:gap-2.5 lg:pl-1.5 lg:pr-5"
       style={{
-        background: "linear-gradient(90deg, #FCE001 0%, #FDB813 100%)",
+        background: "var(--tp-gradient)",
       }}
     >
       <span className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full bg-white transition-transform duration-300 group-hover:scale-105 lg:h-[40px] lg:w-[40px]">
@@ -75,7 +75,7 @@ function FeaturePill({
       className={`gta-float flex max-w-[calc(100vw-5.5rem)] items-center gap-2 rounded-full bg-white py-1 pl-1 pr-3.5 shadow-[0_12px_28px_rgba(0,0,0,0.22)] lg:max-w-none lg:gap-2.5 lg:py-1.5 lg:pl-1.5 lg:pr-4 ${className}`}
       style={{ animationDelay: delay }}
     >
-      <span className="flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] lg:h-[36px] lg:w-[36px]">
+      <span className="flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-full bg-tp-gradient lg:h-[36px] lg:w-[36px]">
         {icon}
       </span>
       <span className="truncate whitespace-nowrap pr-0.5 text-[12px] font-bold text-[#0b0b0b] lg:text-[13px]">
@@ -152,10 +152,10 @@ export default function GetTheAppSection() {
           <div className="relative z-20 w-full shrink-0 px-5 pt-9 sm:px-6 sm:pt-10">
             <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-[#fce001]/80 px-3.5 py-1.5">
               <span className="relative flex h-[6px] w-[6px] items-center justify-center">
-                <span className="absolute h-[12px] w-[12px] rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813]/35 blur-[2px]" />
-                <span className="relative h-[6px] w-[6px] rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813]" />
+                <span className="absolute h-[12px] w-[12px] rounded-full bg-gradient-to-r from-[#FCE001] to-[#FDB813]/35 blur-[2px]" />
+                <span className="relative h-[6px] w-[6px] rounded-full bg-tp-gradient" />
               </span>
-              <span className="text-[9px] font-bold uppercase tracking-[0.22em] text-[#fce001]">
+              <span className="text-[9px] font-bold uppercase tracking-[0.22em] tp-gradient-text">
                 Need Help?
               </span>
             </div>
@@ -165,7 +165,7 @@ export default function GetTheAppSection() {
                 Need Help?
               </span>
               <em
-                className="mt-0.5 block text-[34px] bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent sm:text-[36px]"
+                className="mt-0.5 block text-[34px] bg-tp-gradient bg-clip-text font-medium italic text-transparent sm:text-[36px]"
                 style={{ fontStyle: "italic" }}
               >
                 Get in touch.
@@ -219,10 +219,10 @@ export default function GetTheAppSection() {
           <div className="w-[36%] max-w-[460px] shrink-0">
             <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-[#fce001]/80 bg-[#0b0b0b]/40 px-4 py-2 backdrop-blur-sm">
               <span className="relative flex h-[7px] w-[7px] items-center justify-center">
-                <span className="absolute h-[14px] w-[14px] rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813]/35 blur-[3px]" />
-                <span className="relative h-[7px] w-[7px] rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813]" />
+                <span className="absolute h-[14px] w-[14px] rounded-full bg-gradient-to-r from-[#FCE001] to-[#FDB813]/35 blur-[3px]" />
+                <span className="relative h-[7px] w-[7px] rounded-full bg-tp-gradient" />
               </span>
-              <span className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#fce001]">
+              <span className="text-[11px] font-bold uppercase tracking-[0.24em] tp-gradient-text">
                 Need Help?
               </span>
             </div>
@@ -232,7 +232,7 @@ export default function GetTheAppSection() {
                 Need Help?
               </span>
               <em
-                className="mt-0.5 block text-[40px] bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent xl:text-[46px]"
+                className="mt-0.5 block text-[40px] bg-tp-gradient bg-clip-text font-medium italic text-transparent xl:text-[46px]"
                 style={{ fontStyle: "italic" }}
               >
                 Get in touch.

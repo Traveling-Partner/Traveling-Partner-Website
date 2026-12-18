@@ -60,9 +60,9 @@ const CategoryCard = ({
   index: number;
 }) => (
   <div className="group relative w-full p-5 justify-center shadow-[0_4px_8px_0_rgba(0,0,0,0.2),0_6px_20px_0_rgba(0,0,0,0.19)] min-h-[300px] flex flex-col items-center hover:shadow-[0_8px_16px_0_rgba(0,0,0,0.3)] transition-all duration-500 bg-white rounded-2xl border border-gray-100 overflow-hidden max-md:w-[90%] max-md:p-10 max-md:min-h-0">
-    <div className="absolute inset-0 bg-gradient-to-br from-[#fce001]/5 to-[#fdb813]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+    <div className="absolute inset-0 bg-gradient-to-r from-[#fce001]/5 to-[#fdb813]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
     <div
-      className={`absolute ${index % 2 === 0 ? "top-0 right-0" : "bottom-0 left-0"} w-32 h-32 bg-gradient-to-br from-[#fce001]/10 to-transparent rounded-full blur-2xl transform ${index % 2 === 0 ? "translate-x-16 -translate-y-16" : "-translate-x-16 translate-y-16"} group-hover:scale-150 transition-transform duration-700`}
+      className={`absolute ${index % 2 === 0 ? "top-0 right-0" : "bottom-0 left-0"} w-32 h-32 bg-gradient-to-r from-[#fce001]/10 to-transparent rounded-full blur-2xl transform ${index % 2 === 0 ? "translate-x-16 -translate-y-16" : "-translate-x-16 translate-y-16"} group-hover:scale-150 transition-transform duration-700`}
     ></div>
 
     <div className="relative z-10 flex flex-col items-center text-center">
@@ -93,7 +93,7 @@ export default function FeaturedCategoriesSection(): React.ReactElement {
         <div className="text-center mb-8">
           <div className="inline-flex items-center gap-2 bg-[#fce001]/10 border border-[#fce001]/20 px-4 py-2 rounded-full mb-6">
             <svg
-              className="w-4 h-4 text-[#fdb813]"
+              className="w-4 h-4 tp-gradient-text"
               fill="currentColor"
               viewBox="0 0 20 20"
             >
@@ -106,11 +106,11 @@ export default function FeaturedCategoriesSection(): React.ReactElement {
 
           <h2 className="uppercase text-[50px] font-bold text-[#1a1a1a] max-md:text-[30px] max-md:p-4">
             Featured{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#fce001] to-[#fdb813]">
+            <span className="text-transparent bg-clip-text bg-tp-gradient">
               Categories
             </span>
           </h2>
-          <div className="w-32 h-1.5 bg-gradient-to-r from-[#fce001] to-[#fdb813] rounded-full mx-auto mt-4"></div>
+          <div className="w-32 h-1.5 bg-tp-gradient rounded-full mx-auto mt-4"></div>
         </div>
 
         <div className="w-[90%] flex justify-center gap-10 mx-auto max-md:flex-col max-md:w-[95%] max-md:gap-10">

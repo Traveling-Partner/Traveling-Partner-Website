@@ -185,7 +185,7 @@ export default function DriveScene() {
           <filter id="nf-soft" x="-60%" y="-60%" width="220%" height="220%">
             <feGaussianBlur stdDeviation="7" />
           </filter>
-          <linearGradient id="nf-pin" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id="nf-pin" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0%" stopColor="#fce001" />
             <stop offset="100%" stopColor="#fdb813" />
           </linearGradient>
@@ -213,8 +213,8 @@ export default function DriveScene() {
         />
 
         {/* Waypoints on the route */}
-        <circle ref={pushDot} r="7" fill="#fffdf6" stroke="#fdb813" strokeWidth="3.5" />
-        <circle ref={pushDot} r="7" fill="#fffdf6" stroke="#fdb813" strokeWidth="3.5" />
+        <circle ref={pushDot} r="7" fill="#fffdf6" stroke="url(#tp-gradient)" strokeWidth="3.5" />
+        <circle ref={pushDot} r="7" fill="#fffdf6" stroke="url(#tp-gradient)" strokeWidth="3.5" />
 
         {/* Radar ping on the road beneath the floating pin */}
         <circle
@@ -223,7 +223,7 @@ export default function DriveScene() {
           cy={PIN_Y}
           r="22"
           fill="none"
-          stroke="#fdb813"
+          stroke="url(#tp-gradient)"
           strokeWidth="2.5"
           opacity="0"
         />

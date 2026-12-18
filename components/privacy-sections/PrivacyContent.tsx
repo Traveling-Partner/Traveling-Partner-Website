@@ -37,15 +37,15 @@ export default function PrivacyContent(): React.ReactElement {
             To deliver a personalized and efficient experience, we collect various types of information:
           </p>
           <div className="grid gap-4">
-            <div className="p-4 bg-gray-50 rounded-xl border-l-4 border-[#fdb813]">
+            <div className="p-4 bg-gray-50 rounded-xl border-l-4 border-transparent tp-gradient-edge-l">
               <h4 className="font-bold text-[#1a1a1a] mb-2">Personal Information</h4>
               <p className="text-gray-600 text-sm">This encompasses your name, contact details, payment information, and, if required, identification documents to comply with local regulations.</p>
             </div>
-            <div className="p-4 bg-gray-50 rounded-xl border-l-4 border-[#fdb813]">
+            <div className="p-4 bg-gray-50 rounded-xl border-l-4 border-transparent tp-gradient-edge-l">
               <h4 className="font-bold text-[#1a1a1a] mb-2">Location Data</h4>
               <p className="text-gray-600 text-sm">We rely on your location to match you swiftly with nearby ride requests, facilitating convenience for Partners and helping Drivers optimize routes. You have the option to disable location tracking but bear in mind that this may affect certain functionalities.</p>
             </div>
-            <div className="p-4 bg-gray-50 rounded-xl border-l-4 border-[#fdb813]">
+            <div className="p-4 bg-gray-50 rounded-xl border-l-4 border-transparent tp-gradient-edge-l">
               <h4 className="font-bold text-[#1a1a1a] mb-2">Transaction Data</h4>
               <p className="text-gray-600 text-sm">We gather information related to your ride bookings, payments, and comprehensive trip history, which helps us improve and customize your experience.</p>
             </div>
@@ -70,7 +70,7 @@ export default function PrivacyContent(): React.ReactElement {
               { title: "Safety and Security", desc: "Our unwavering commitment to safety includes an innovative feature that enables rides to be provided on behalf of a specific gender, ensuring a comfortable and secure journey for all." }
             ].map((item, idx) => (
               <li key={idx} className="flex gap-3">
-                <CheckCircle2 className="w-5 h-5 text-[#fdb813] flex-shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-5 h-5 tp-gradient-icon flex-shrink-0 mt-0.5" />
                 <div>
                   <span className="font-semibold text-[#1a1a1a]">{item.title}:</span>
                   <p className="text-gray-600 text-sm mt-1">{item.desc}</p>
@@ -135,15 +135,15 @@ export default function PrivacyContent(): React.ReactElement {
         <div className="space-y-4">
           <p className="text-gray-600 leading-relaxed">Your control is paramount:</p>
           <div className="flex flex-col sm:flex-row gap-4">
-            <div className="flex-1 p-5 bg-gradient-to-br from-[#fce001]/10 to-[#fdb813]/10 rounded-2xl border border-[#fce001]/20">
-              <div className="w-10 h-10 bg-gradient-to-br from-[#fce001] to-[#fdb813] rounded-lg flex items-center justify-center mb-3">
+            <div className="flex-1 p-5 bg-gradient-to-r from-[#fce001]/10 to-[#fdb813]/10 rounded-2xl border border-[#fce001]/20">
+              <div className="w-10 h-10 bg-tp-gradient rounded-lg flex items-center justify-center mb-3">
                 <FileText className="w-5 h-5 text-[#1a1a1a]" />
               </div>
               <h4 className="font-bold text-[#1a1a1a] mb-2">Review and Update</h4>
               <p className="text-gray-600 text-sm">You have the power to manage your personal information in your account settings.</p>
             </div>
-            <div className="flex-1 p-5 bg-gradient-to-br from-[#fce001]/10 to-[#fdb813]/10 rounded-2xl border border-[#fce001]/20">
-              <div className="w-10 h-10 bg-gradient-to-br from-[#fce001] to-[#fdb813] rounded-lg flex items-center justify-center mb-3">
+            <div className="flex-1 p-5 bg-gradient-to-r from-[#fce001]/10 to-[#fdb813]/10 rounded-2xl border border-[#fce001]/20">
+              <div className="w-10 h-10 bg-tp-gradient rounded-lg flex items-center justify-center mb-3">
                 <MapPin className="w-5 h-5 text-[#1a1a1a]" />
               </div>
               <h4 className="font-bold text-[#1a1a1a] mb-2">Location Tracking</h4>
@@ -187,7 +187,7 @@ export default function PrivacyContent(): React.ReactElement {
           <p className="text-gray-600 leading-relaxed">
             For questions, concerns, or inquiries related to these Terms and Conditions, please contact us:
           </p>
-          <div className="p-6 bg-gradient-to-br from-[#fce001] to-[#fdb813] rounded-2xl">
+          <div className="p-6 bg-tp-gradient rounded-2xl">
             <p className="text-[#1a1a1a] font-medium text-center mb-4">
               Thank you for choosing Travel Partner. We are dedicated to streamlining transportation, logistics, and trip planning while ensuring a secure and efficient experience for both Drivers and Partners.
             </p>
@@ -211,17 +211,17 @@ export default function PrivacyContent(): React.ReactElement {
       <div className="mx-auto w-full max-w-7xl px-4 pt-16 pb-12 sm:px-6 lg:px-8">
         <div className="text-center">
           <div className="inline-flex items-center gap-2 bg-[#fce001]/10 border border-[#fce001]/20 px-4 py-2 rounded-full mb-6">
-            <Shield className="w-4 h-4 text-[#fdb813]" />
+            <Shield className="w-4 h-4 tp-gradient-icon" />
             <span className="text-[#1a1a1a] text-sm font-semibold uppercase tracking-wider">
               Privacy Policy
             </span>
           </div>
           <h2 className="text-[32px] lg:text-[48px] font-black text-[#1a1a1a] mb-4 uppercase">
-            Your Data <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#fce001] to-[#fdb813]">Protection</span>
+            Your Data <span className="text-transparent bg-clip-text bg-tp-gradient">Protection</span>
           </h2>
           <div className="flex items-center justify-center gap-4 mb-6">
             <div className="w-20 h-[2px] bg-gray-200"></div>
-            <div className="w-3 h-3 bg-gradient-to-r from-[#fce001] to-[#fdb813] rounded-full"></div>
+            <div className="w-3 h-3 bg-tp-gradient rounded-full"></div>
             <div className="w-20 h-[2px] bg-gray-200"></div>
           </div>
           <p className="text-gray-600 max-w-2xl mx-auto">
@@ -242,7 +242,7 @@ export default function PrivacyContent(): React.ReactElement {
                 key={section.id}
                 className={`bg-white rounded-3xl border transition-all duration-300 overflow-hidden ${
                   isActive 
-                    ? "border-[#fdb813] shadow-xl shadow-[#fce001]/10" 
+                    ? "tp-gradient-border shadow-xl shadow-[#fce001]/10" 
                     : "border-gray-100 shadow-sm hover:shadow-md"
                 }`}
               >
@@ -253,7 +253,7 @@ export default function PrivacyContent(): React.ReactElement {
                   {/* Number Badge */}
                   <div className={`flex-shrink-0 w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-300 ${
                     isActive 
-                      ? "bg-gradient-to-br from-[#fce001] to-[#fdb813] shadow-lg" 
+                      ? "bg-tp-gradient shadow-lg" 
                       : "bg-gray-100"
                   }`}>
                     <Icon className={`w-6 h-6 transition-colors ${
@@ -265,7 +265,7 @@ export default function PrivacyContent(): React.ReactElement {
                   <div className="flex-1">
                     <div className="flex items-center gap-3 mb-1">
                       <span className={`text-xs font-bold uppercase tracking-wider ${
-                        isActive ? "text-[#fdb813]" : "text-gray-400"
+                        isActive ? "tp-gradient-text" : "text-gray-400"
                       }`}>
                         Section {String(section.id).padStart(2, '0')}
                       </span>
@@ -280,7 +280,7 @@ export default function PrivacyContent(): React.ReactElement {
                   {/* Toggle Icon */}
                   <div className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 ${
                     isActive 
-                      ? "bg-gradient-to-br from-[#fce001] to-[#fdb813] rotate-90" 
+                      ? "bg-tp-gradient rotate-90" 
                       : "bg-gray-100"
                   }`}>
                     <ChevronRight className={`w-5 h-5 transition-colors ${
@@ -309,7 +309,7 @@ export default function PrivacyContent(): React.ReactElement {
           <p className="text-gray-500 mb-4">Have questions about your privacy?</p>
           <a 
             href="/help"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-[#fce001] to-[#fdb813] text-[#1a1a1a] font-bold rounded-full hover:shadow-xl transition-all hover:scale-105"
+            className="inline-flex items-center gap-2 px-8 py-4 bg-tp-gradient text-[#1a1a1a] font-bold rounded-full hover:shadow-xl transition-all hover:scale-105"
           >
             Visit Help Center <ArrowRight className="w-5 h-5" />
           </a>

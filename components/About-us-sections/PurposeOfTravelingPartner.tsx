@@ -43,7 +43,7 @@ export default function PurposeOfTravelingPartner() {
           </div>
 
           <div className="absolute bottom-3 right-3 z-10 rounded-2xl bg-[#0b0b0b] px-4 py-3 shadow-[0_14px_36px_rgba(0,0,0,0.45)] sm:-bottom-4 sm:-right-4 sm:px-5 sm:py-3.5">
-            <p className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text text-[10px] font-bold uppercase tracking-[0.14em] text-transparent sm:text-[11px]">
+            <p className="bg-tp-gradient bg-clip-text text-[10px] font-bold uppercase tracking-[0.14em] text-transparent sm:text-[11px]">
               Trusted Across
             </p>
             <p className="text-[16px] font-extrabold leading-tight text-white sm:text-[18px]">
@@ -60,7 +60,7 @@ export default function PurposeOfTravelingPartner() {
           transition={{ duration: 0.5, delay: 0.08 }}
           className="flex w-full max-w-xl flex-col lg:min-w-0 lg:flex-1 lg:max-w-none"
         >
-          <div className="mb-5 inline-flex w-fit items-center rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] px-4 py-1.5 sm:mb-6">
+          <div className="mb-5 inline-flex w-fit items-center rounded-full bg-tp-gradient px-4 py-1.5 sm:mb-6">
             <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#0b0b0b] sm:text-[11px]">
               Our Purpose
             </span>
@@ -68,12 +68,12 @@ export default function PurposeOfTravelingPartner() {
 
           <h2 className="mb-3 font-poppins text-[clamp(32px,4.8vw,52px)] font-extrabold leading-[1.12] tracking-tight text-white sm:mb-4">
             Purpose of Traveling{" "}
-            <span className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">
+            <span className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">
               Partner.
             </span>
           </h2>
 
-          <p className="mb-5 bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-poppins text-[15px] font-medium italic text-transparent sm:mb-6 sm:text-[16px] md:text-[17px]">
+          <p className="mb-5 bg-tp-gradient bg-clip-text font-poppins text-[15px] font-medium italic text-transparent sm:mb-6 sm:text-[16px] md:text-[17px]">
             Built around everyday movement.
           </p>
 

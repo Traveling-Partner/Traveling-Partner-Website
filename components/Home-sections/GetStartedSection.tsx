@@ -8,7 +8,7 @@ import TutorialVideoPlayer, {
 } from "./TutorialVideoPlayer";
 
 const accentClass =
-  "bg-gradient-to-b from-[#fce001] to-[#fdb813] bg-clip-text font-normal italic text-transparent";
+  "bg-tp-gradient bg-clip-text font-normal italic text-transparent";
 
 const TUTORIALS: TutorialVideoData[] = [
   {

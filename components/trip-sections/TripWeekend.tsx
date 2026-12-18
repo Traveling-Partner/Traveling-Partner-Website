@@ -80,7 +80,7 @@ export default function TripWeekend() {
               className="absolute -left-3 -top-2 z-10 rounded-2xl bg-[#0b0b0b] px-4 py-3 shadow-[0_14px_36px_rgba(0,0,0,0.28)] sm:-left-4 sm:-top-3 sm:px-5 sm:py-3.5 lg:-left-5 lg:-top-4"
               style={{ transform: "rotate(-3deg)" }}
             >
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#FCE001] sm:text-[11px]">
+              <p className="text-[10px] font-bold uppercase tracking-[0.14em] tp-gradient-text sm:text-[11px]">
                 Trusted By
               </p>
               <p className="text-[16px] font-extrabold leading-tight text-white sm:text-[18px]">
@@ -97,7 +97,7 @@ export default function TripWeekend() {
             transition={{ duration: 0.5, delay: 0.08 }}
             className="flex w-full max-w-xl flex-col lg:min-w-0 lg:flex-1 lg:max-w-none"
           >
-            <div className="mb-5 inline-flex w-fit items-center rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] px-4 py-1.5 sm:mb-6">
+            <div className="mb-5 inline-flex w-fit items-center rounded-full bg-tp-gradient px-4 py-1.5 sm:mb-6">
               <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#0b0b0b] sm:text-[11px]">
                 Why Choose a Traveling Partner for Tourism?
               </span>
@@ -105,7 +105,7 @@ export default function TripWeekend() {
 
             <h2 className="mb-4 max-w-lg font-poppins text-[clamp(28px,4.5vw,46px)] font-extrabold leading-[1.12] tracking-tight text-[#0b0b0b] sm:mb-5">
               Why Choose a Traveling Partner for{" "}
-              <span className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">
+              <span className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">
                 Tourism?
               </span>
             </h2>
@@ -139,7 +139,7 @@ export default function TripWeekend() {
                   transition={{ duration: 0.35, delay: 0.12 + index * 0.05 }}
                   className="flex items-start gap-3"
                 >
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813]">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-tp-gradient">
                     <CheckIcon />
                   </span>
                   <span className="text-[14px] leading-snug text-[#0b0b0b] sm:text-[15px]">
@@ -157,7 +157,7 @@ export default function TripWeekend() {
             />
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
-              <div className="flex items-center gap-3 rounded-2xl border border-black bg-gradient-to-b from-[#FCE001] to-[#FDB813] px-3.5 py-3.5 shadow-[0_10px_28px_rgba(253,184,19,0.25)] sm:px-4 sm:py-4">
+              <div className="flex items-center gap-3 rounded-2xl border border-black bg-tp-gradient px-3.5 py-3.5 shadow-[0_10px_28px_rgba(253,184,19,0.25)] sm:px-4 sm:py-4">
                 <div className="relative h-11 w-11 shrink-0 sm:h-12 sm:w-12">
                   <Image
                     src="/images/trip/weekend/icon-group.png"

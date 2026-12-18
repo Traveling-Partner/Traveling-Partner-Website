@@ -26,7 +26,7 @@ const benefits: Benefit[] = [
     title: (
       <>
         Commission-Free{" "}
-        <span className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">Logistics.</span>
+        <span className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">Logistics.</span>
       </>
     ),
     description:
@@ -52,7 +52,7 @@ const benefits: Benefit[] = [
     title: (
       <>
         Shared Vehicle{" "}
-        <span className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">Options.</span>
+        <span className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">Options.</span>
       </>
     ),
     description:
@@ -66,7 +66,7 @@ const benefits: Benefit[] = [
     iconAlt: "Flexible logistics handshake",
     title: (
       <>
-        <span className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">Flexibility.</span>
+        <span className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">Flexibility.</span>
       </>
     ),
     description:
@@ -81,7 +81,7 @@ const benefits: Benefit[] = [
     title: (
       <>
         Live Shipment{" "}
-        <span className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">Tracking.</span>
+        <span className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">Tracking.</span>
       </>
     ),
     description:
@@ -97,7 +97,7 @@ const benefits: Benefit[] = [
     title: (
       <>
         Business{" "}
-        <span className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">Partnership.</span>
+        <span className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">Partnership.</span>
       </>
     ),
     description:
@@ -146,7 +146,7 @@ function BenefitCard({
       transition={{ duration: 0.45, delay }}
       className={`relative flex h-full flex-col overflow-hidden rounded-[24px] p-5 sm:rounded-[28px] sm:p-6 ${
         isYellow
-          ? "bg-gradient-to-br from-[#FCE001] to-[#FDB813] shadow-[0_14px_32px_rgba(253,184,19,0.25)]"
+          ? "bg-tp-gradient shadow-[0_14px_32px_rgba(253,184,19,0.25)]"
           : isDark
             ? "bg-[#0b0b0b] shadow-[0_14px_32px_rgba(0,0,0,0.25)]"
             : "bg-white shadow-[0_10px_28px_rgba(11,11,11,0.06)]"
@@ -169,7 +169,7 @@ function BenefitCard({
             isYellow
               ? "text-black/10"
               : isDark
-                ? "text-[#4A4614]"
+                ? "tp-gradient-text"
                 : "text-black/[0.07]"
           }`}
         >
@@ -224,7 +224,7 @@ export default function LogisticsBenefitsSection() {
           transition={{ duration: 0.45 }}
           className="mx-auto mb-12 max-w-3xl text-center sm:mb-14 lg:mb-16"
         >
-          <div className="mb-5 inline-flex items-center rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] px-4 py-1.5 sm:mb-6">
+          <div className="mb-5 inline-flex items-center rounded-full bg-tp-gradient px-4 py-1.5 sm:mb-6">
             <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#0b0b0b] sm:text-[11px]">
               Key Advantages
             </span>
@@ -232,7 +232,7 @@ export default function LogisticsBenefitsSection() {
 
           <h2 className="mb-4 font-poppins text-[clamp(32px,5.5vw,52px)] font-extrabold leading-[1.1] tracking-tight text-[#0b0b0b] sm:mb-5">
             Logistics{" "}
-            <span className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">Benefits.</span>
+            <span className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">Benefits.</span>
           </h2>
 
           <p className="mx-auto max-w-2xl text-[14px] leading-relaxed text-[#5c5b55] sm:text-[16px] sm:leading-[1.65]">

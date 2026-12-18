@@ -21,7 +21,7 @@ const steps: Step[] = [
     title: (
       <>
         Choose Your{" "}
-        <span className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">
+        <span className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">
           Route.
         </span>
       </>
@@ -50,7 +50,7 @@ const steps: Step[] = [
     title: (
       <>
         Confirm Your{" "}
-        <span className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">
+        <span className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">
           Booking.
         </span>
       </>
@@ -65,7 +65,7 @@ const steps: Step[] = [
     title: (
       <>
         Begin Your{" "}
-        <span className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">
+        <span className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">
           Journey.
         </span>
       </>
@@ -80,10 +80,10 @@ function StepBadge({ number, dark }: { number: string; dark?: boolean }) {
     <div className="absolute left-3 top-3 z-10 inline-flex items-center gap-1 rounded-full bg-white py-0.5 pl-0.5 pr-2 shadow-[0_6px_16px_rgba(0,0,0,0.12)] sm:left-3.5 sm:top-3.5 sm:gap-1.5 sm:pr-2.5">
       <span
         className={`flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-extrabold sm:h-[22px] sm:w-[22px] sm:text-[11px] ${
-          dark ? "bg-[#0b0b0b] text-[#FCE001]" : "bg-gradient-to-b from-[#FCE001] to-[#FDB813] text-[#0b0b0b]"
+          dark ? "bg-[#0b0b0b]" : "bg-tp-gradient text-[#0b0b0b]"
         }`}
       >
-        {number}
+        <span className={dark ? "tp-gradient-text" : undefined}>{number}</span>
       </span>
       <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-[#0b0b0b] sm:text-[10px]">
         Step
@@ -103,7 +103,7 @@ function StepCard({ step, delay }: { step: Step; delay: number }) {
       transition={{ duration: 0.45, delay }}
       className={`flex h-full flex-col overflow-hidden rounded-[28px] sm:rounded-[32px] ${
         featured
-          ? "border border-black/10 bg-gradient-to-b from-[#FCE001] to-[#FDB813] shadow-[0_18px_40px_rgba(253,184,19,0.28)]"
+          ? "border border-black/10 bg-tp-gradient shadow-[0_18px_40px_rgba(253,184,19,0.28)]"
           : "bg-white shadow-[0_14px_36px_rgba(11,11,11,0.07)]"
       }`}
     >
@@ -168,7 +168,7 @@ export default function TripHowItWorks() {
 
           <h2 className="mb-4 font-poppins text-[clamp(32px,5.2vw,52px)] font-extrabold leading-[1.1] tracking-tight text-[#0b0b0b] sm:mb-5">
             Plan. Book.{" "}
-            <span className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">
+            <span className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">
               Explore.
             </span>
           </h2>

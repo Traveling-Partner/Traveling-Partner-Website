@@ -33,7 +33,7 @@ function ExploreServicesButtonMobile(): React.ReactElement {
   return (
     <Link
       href="#services"
-      className="group inline-flex items-center justify-between overflow-hidden rounded-[100px] border border-[#0b0b0b] bg-[#0b0b0b] shadow-[0_12px_35px_rgba(11,11,11,0.18),0_4px_12px_rgba(11,11,11,0.12)] transition-all duration-300 hover:border-[#fce001] hover:bg-gradient-to-b hover:from-[#fce001] hover:to-[#fdb813]"
+      className="group inline-flex items-center justify-between overflow-hidden rounded-[100px] border border-[#0b0b0b] bg-[#0b0b0b] shadow-[0_12px_35px_rgba(11,11,11,0.18),0_4px_12px_rgba(11,11,11,0.12)] transition-all duration-300 hover:border-transparent hover:bg-tp-gradient"
       style={{
         height: cqw(52),
         width: "100%",
@@ -51,7 +51,7 @@ function ExploreServicesButtonMobile(): React.ReactElement {
         Explore Services
       </span>
       <span
-        className="flex shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-[#fce001] to-[#fdb813] font-bold leading-none text-[#0b0b0b] transition-all duration-300 group-hover:from-[#0b0b0b] group-hover:to-[#0b0b0b] group-hover:text-[#fce001]"
+        className="flex shrink-0 items-center justify-center rounded-full bg-tp-gradient font-bold leading-none text-[#0b0b0b] transition-all duration-300 group-hover:bg-none group-hover:bg-[#0b0b0b] group-hover:tp-gradient-text"
         style={{
           height: cqw(36),
           width: cqw(36),
@@ -85,7 +85,7 @@ function HeroManMobile(): React.ReactElement {
       />
       {/* Yellow guide dot — left of head */}
       <div
-        className="pointer-events-none absolute z-[2] -translate-y-1/2 rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] shadow-[0_0_0_4px_rgba(252,224,1,0.2),0_0_18px_rgba(252,224,1,0.42)]"
+        className="pointer-events-none absolute z-[2] -translate-y-1/2 rounded-full bg-tp-gradient shadow-[0_0_0_4px_rgba(252,224,1,0.2),0_0_18px_rgba(252,224,1,0.42)]"
         style={{
           left: "21.5%",
           top: "31.5%",
@@ -181,7 +181,7 @@ export default function HeroMobileSection(): React.ReactElement {
               letterSpacing: "-0.03em",
             }}
           >
-            <span className="block text-[#fdb813]">One App,</span>
+            <span className="block tp-gradient-text">One App,</span>
             <span className="block">Every way</span>
             <span className="block">to move.</span>
           </p>

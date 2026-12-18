@@ -24,7 +24,7 @@ export default function FeatureCard({ feature, index }: FeatureCardProps) {
 
         {/* Icon */}
         <div className="relative mb-8">
-          <div className="absolute inset-0 bg-gradient-to-br from-[#fce001] to-[#fdb813] rounded-2xl blur-lg opacity-30 group-hover:opacity-60 transition-opacity duration-300 transform scale-110"></div>
+          <div className="absolute inset-0 bg-tp-gradient rounded-2xl blur-lg opacity-30 group-hover:opacity-60 transition-opacity duration-300 transform scale-110"></div>
           <div className="relative w-20 h-20 mx-auto">
             <Image
               src={feature.imageSrc}

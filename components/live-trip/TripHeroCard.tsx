@@ -59,14 +59,14 @@ export default function TripHeroCard({
   return (
     <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#111110] via-[#0b0b0b] to-[#0b0b0b] px-5 py-5 shadow-[0_20px_45px_rgba(11,11,11,0.3)] sm:px-6 sm:py-6">
       <div className="pointer-events-none absolute -right-12 -top-16 h-44 w-44 rounded-full bg-[#fdb813]/20 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-16 -left-10 h-36 w-36 rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813]/10 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-16 -left-10 h-36 w-36 rounded-full bg-gradient-to-r from-[#FCE001] to-[#FDB813]/10 blur-3xl" />
 
       <div className="relative flex items-center gap-2">
         <span className="relative flex h-2 w-2">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] opacity-75" />
-          <span className="relative inline-flex h-2 w-2 rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813]" />
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-tp-gradient opacity-75" />
+          <span className="relative inline-flex h-2 w-2 rounded-full bg-tp-gradient" />
         </span>
-        <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#fce001]">
+        <span className="text-[11px] font-bold uppercase tracking-[0.12em] tp-gradient-text">
           {meta.label}
         </span>
       </div>
@@ -80,18 +80,26 @@ export default function TripHeroCard({
 
       <div className="relative mt-5 flex items-center gap-3 border-t border-white/10 pt-4">
         {person.avatarUrl ? (
-          <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full ring-2 ring-[#fdb813] ring-offset-2 ring-offset-[#0b0b0b]">
-            <Image
-              src={person.avatarUrl}
-              alt={`Photo of ${personName}`}
-              fill
-              sizes="48px"
-              className="object-cover"
-            />
+          <div className="shrink-0 rounded-full bg-tp-gradient p-[2px]">
+            <div className="rounded-full bg-[#0b0b0b] p-[2px]">
+              <div className="relative h-12 w-12 overflow-hidden rounded-full">
+                <Image
+                  src={person.avatarUrl}
+                  alt={`Photo of ${personName}`}
+                  fill
+                  sizes="48px"
+                  className="object-cover"
+                />
+              </div>
+            </div>
           </div>
         ) : (
-          <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/10 text-sm font-bold text-white ring-2 ring-[#fdb813] ring-offset-2 ring-offset-[#0b0b0b]">
-            {initials(personName)}
+          <div className="shrink-0 rounded-full bg-tp-gradient p-[2px]">
+            <div className="rounded-full bg-[#0b0b0b] p-[2px]">
+              <div className="relative flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-sm font-bold text-white">
+                {initials(personName)}
+              </div>
+            </div>
           </div>
         )}
         <div className="min-w-0 flex-1">
@@ -106,7 +114,7 @@ export default function TripHeroCard({
           </span>
         ) : (
           <span className="flex shrink-0 items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white/70">
-            <Star className="h-3 w-3 fill-[#fdb813] text-[#fdb813]" />
+            <Star className="h-3 w-3 [fill:url(#tp-gradient)] tp-gradient-icon" />
             {driver.rating.toFixed(1)}
           </span>
         )}

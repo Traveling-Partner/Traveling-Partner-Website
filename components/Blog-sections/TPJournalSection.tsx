@@ -32,10 +32,10 @@ function ClockIcon({ className = "" }: { className?: string }) {
       fill="none"
       aria-hidden="true"
     >
-      <circle cx="12" cy="12" r="8.25" stroke="#FCE001" strokeWidth="1.8" />
+      <circle cx="12" cy="12" r="8.25" stroke="url(#tp-gradient)" strokeWidth="1.8" />
       <path
         d="M12 8v4.2l2.6 1.6"
-        stroke="#FCE001"
+        stroke="url(#tp-gradient)"
         strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -54,19 +54,19 @@ function BookIcon({ className = "" }: { className?: string }) {
     >
       <path
         d="M5 6.2c0-.7.5-1.2 1.2-1.2H11v13H6.2c-.7 0-1.2-.5-1.2-1.2V6.2z"
-        stroke="#FCE001"
+        stroke="url(#tp-gradient)"
         strokeWidth="1.5"
         fill="none"
       />
       <path
         d="M19 6.2c0-.7-.5-1.2-1.2-1.2H13v13h4.8c.7 0 1.2-.5 1.2-1.2V6.2z"
-        stroke="#FCE001"
+        stroke="url(#tp-gradient)"
         strokeWidth="1.5"
         fill="none"
       />
       <path
         d="M12 5v12.8"
-        stroke="#FCE001"
+        stroke="url(#tp-gradient)"
         strokeWidth="1.5"
         strokeLinecap="round"
       />
@@ -163,8 +163,8 @@ function SectionCopy({
         className={`inline-flex items-center gap-2 rounded-full border border-[#FCE001]/85 bg-transparent px-3 py-1.5 sm:gap-2.5 sm:px-3.5 sm:py-1.5 lg:px-4 lg:py-2 ${badgeClassName}`}
       >
         <span className="relative flex h-[6px] w-[6px] items-center justify-center lg:h-[7px] lg:w-[7px]">
-          <span className="absolute h-[11px] w-[11px] rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813]/35 blur-[2px] lg:h-[13px] lg:w-[13px]" />
-          <span className="relative h-[6px] w-[6px] rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] lg:h-[7px] lg:w-[7px]" />
+          <span className="absolute h-[11px] w-[11px] rounded-full bg-gradient-to-r from-[#FCE001] to-[#FDB813]/35 blur-[2px] lg:h-[13px] lg:w-[13px]" />
+          <span className="relative h-[6px] w-[6px] rounded-full bg-tp-gradient lg:h-[7px] lg:w-[7px]" />
         </span>
         <span
           className={`text-[9px] font-bold uppercase tracking-[0.2em] sm:text-[10px] lg:tracking-[0.22em] ${badgeTextClassName}`}
@@ -178,7 +178,7 @@ function SectionCopy({
       >
         <span className="block">Real stories.</span>
         <em
-          className="mt-1 block bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent"
+          className="mt-1 block bg-tp-gradient bg-clip-text font-medium italic text-transparent"
           style={{ fontStyle: "italic" }}
         >
           Real journeys.
@@ -207,7 +207,7 @@ export default function TPJournalSection() {
         <div className="relative z-10 px-6 pb-4 pt-11 sm:px-7 sm:pb-5 sm:pt-12">
           <SectionCopy
             badgeClassName="mb-6"
-            badgeTextClassName="text-[#FCE001]"
+            badgeTextClassName="tp-gradient-text"
             headingClassName="mb-4 text-[32px] leading-[1.12] sm:text-[34px]"
             bodyClassName="mb-8 max-w-[300px] text-[13px] leading-[1.7]"
           />

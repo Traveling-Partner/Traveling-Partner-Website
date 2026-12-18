@@ -87,7 +87,7 @@ export default function BenefitsSection() {
               className="mb-3 text-[32px] font-extrabold leading-[1.15] tracking-tight text-white sm:text-4xl md:text-5xl lg:text-[46px] xl:text-[50px]"
             >
               Benefits of{" "}
-              <em className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">
+              <em className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">
                 Traveling Partner
               </em>{" "}
               App
@@ -117,7 +117,7 @@ export default function BenefitsSection() {
                   whileHover={{ x: 4 }}
                   className="flex w-full items-center gap-2.5 rounded-full bg-white px-3.5 py-2.5 shadow-[0_4px_16px_rgba(0,0,0,0.12)] sm:px-4 sm:py-3"
                 >
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813]">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-tp-gradient">
                     <CheckIcon />
                   </span>
                   <span className="text-[13px] leading-snug text-[#0b0b0b] sm:text-[14px]">
@@ -137,7 +137,7 @@ export default function BenefitsSection() {
                 href={PLAY_STORE_URL} onClick={handleStoreClick}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-3 rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] px-6 py-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#fdb813] hover:shadow-[0_12px_30px_rgba(252,224,1,0.35)] sm:px-7 sm:py-4"
+                className="group inline-flex items-center gap-3 rounded-full bg-tp-gradient px-6 py-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(252,224,1,0.35)] sm:px-7 sm:py-4"
               >
                 <span className="text-[15px] font-bold text-black sm:text-base">
                   Download the App
@@ -180,7 +180,7 @@ export default function BenefitsSection() {
                 transition={{ duration: 0.4, delay: 0.35 }}
                 className="absolute -bottom-3 right-4 z-20 rounded-2xl bg-white px-5 py-3 shadow-[0_12px_32px_rgba(0,0,0,0.22)] sm:-bottom-4 sm:right-6 sm:px-6 sm:py-3.5"
               >
-                <p className="text-[28px] font-black leading-none text-[#FCE001] sm:text-[32px]">
+                <p className="text-[28px] font-black leading-none tp-gradient-text sm:text-[32px]">
                   0%
                 </p>
                 <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.14em] text-black sm:text-[11px]">
