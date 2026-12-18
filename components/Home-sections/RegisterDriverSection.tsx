@@ -66,7 +66,7 @@ function RegisterHeadline(): React.ReactElement {
   const headlineBase =
     "font-poppins text-center [font-size:var(--register-headline-size)] [line-height:var(--register-headline-lh)]";
   const accentClass =
-    `${headlineBase} font-normal italic text-transparent bg-clip-text bg-gradient-to-b from-[#fce001] to-[#fdb813] ` +
+    `${headlineBase} font-normal italic text-transparent bg-clip-text bg-tp-gradient ` +
     `[box-decoration-break:clone] [-webkit-box-decoration-break:clone]`;
 
   return (
@@ -177,10 +177,10 @@ function StatusDot(): React.ReactElement {
 function RegisterArrowCircle(): React.ReactElement {
   return (
     <span
-      className="relative z-[1] flex shrink-0 items-center justify-center rounded-full bg-[#0b0b0b] font-bold leading-none text-[#fdb813] shadow-[0_4px_12px_rgba(11,11,11,0.22)]"
+      className="relative z-[1] flex shrink-0 items-center justify-center rounded-full bg-[#0b0b0b] font-bold leading-none shadow-[0_4px_12px_rgba(11,11,11,0.22)]"
       style={{ width: BTN_TILE, height: BTN_TILE, fontSize: BTN_TITLE }}
     >
-      <span className="inline-block leading-none transition-transform duration-300 group-hover:-rotate-45">
+      <span className="tp-gradient-text inline-block leading-none transition-transform duration-300 group-hover:-rotate-45">
         →
       </span>
     </span>
@@ -222,7 +222,7 @@ function RegisterCard({
           height: BTN_TILE,
           borderRadius: BTN_TILE_RADIUS,
           background: isDriver
-            ? "linear-gradient(180deg, #fce001 0%, #fdb813 100%)"
+            ? "var(--tp-gradient)"
             : "#0b0b0b",
         }}
       >

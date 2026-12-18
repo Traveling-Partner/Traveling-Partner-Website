@@ -19,7 +19,7 @@ const reasons: Reason[] = [
     title: (
       <>
         One{" "}
-        <span className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">App.</span>
+        <span className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">App.</span>
       </>
     ),
     description:
@@ -44,7 +44,7 @@ const reasons: Reason[] = [
     title: (
       <>
         Verified{" "}
-        <span className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">Network.</span>
+        <span className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">Network.</span>
       </>
     ),
     description:
@@ -76,7 +76,7 @@ function ReasonCard({ reason, delay }: { reason: Reason; delay: number }) {
       <div
         className={`flex flex-1 flex-col px-5 pb-5 pt-4 sm:px-6 sm:pb-5 sm:pt-4 lg:px-6 lg:pb-6 ${
           featured
-            ? "bg-gradient-to-b from-[#FCE001] to-[#FDB813]"
+            ? "bg-tp-gradient"
             : "bg-white"
         }`}
       >
@@ -128,7 +128,7 @@ export default function ReasonsWhyChooseUs() {
 
           <h2 className="mb-4 font-poppins text-[clamp(32px,5.2vw,52px)] font-extrabold leading-[1.1] tracking-tight text-[#0b0b0b] sm:mb-5">
             Reasons Why{" "}
-            <span className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">Choose Us.</span>
+            <span className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">Choose Us.</span>
           </h2>
 
           <p className="mx-auto max-w-xl text-[14px] leading-relaxed text-[#5c5b55] sm:text-[15px] sm:leading-[1.65] md:text-[16px]">

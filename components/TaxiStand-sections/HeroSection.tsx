@@ -48,8 +48,8 @@ export default function HeroSection() {
             className="taxi-hero-fade mb-5 inline-flex items-center gap-2 rounded-full bg-[#0b0b0b] px-3.5 py-1.5"
             style={{ animationDelay: "0ms" }}
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813]" />
-            <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#fce001] sm:text-[11px]">
+            <span className="h-1.5 w-1.5 rounded-full bg-tp-gradient" />
+            <span className="text-[10px] font-bold uppercase tracking-[0.14em] tp-gradient-text sm:text-[11px]">
               Available in all cities
             </span>
           </div>
@@ -60,7 +60,7 @@ export default function HeroSection() {
           >
             Taxi{" "}
             <span
-              className="relative inline-block origin-center rounded-[10.8px] border-b-[5px] border-r-[5px] border-black bg-gradient-to-b from-[#FCE001] to-[#FDB813] px-3 py-1 font-medium text-black shadow-[0_8px_24px_rgba(253,184,19,0.35)] sm:px-4 sm:py-1.5"
+              className="relative inline-block origin-center rounded-[10.8px] border-b-[5px] border-r-[5px] border-black bg-tp-gradient px-3 py-1 font-medium text-black shadow-[0_8px_24px_rgba(253,184,19,0.35)] sm:px-4 sm:py-1.5"
               style={{ transform: "rotate(-1.5deg)" }}
             >
               Ride.
@@ -68,7 +68,7 @@ export default function HeroSection() {
           </h1>
 
           <p
-            className="taxi-hero-fade mb-5 text-[13px] font-bold uppercase tracking-[0.18em] text-[#fdb813] sm:text-sm sm:tracking-[0.22em]"
+            className="taxi-hero-fade mb-5 text-[13px] font-bold uppercase tracking-[0.18em] tp-gradient-text sm:text-sm sm:tracking-[0.22em]"
             style={{ animationDelay: "140ms" }}
           >
             Connect and commute—your way.
@@ -138,17 +138,17 @@ export default function HeroSection() {
 
             {/* Floating: Available in All Cities */}
             <div className="taxi-float absolute left-1 top-[8%] z-10 rounded-2xl bg-white px-3 py-2.5 shadow-[0_12px_32px_rgba(0,0,0,0.10)] sm:left-[2%] sm:top-[10%] sm:px-5 sm:py-3.5">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#fdb813] sm:text-[11px]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] tp-gradient-text sm:text-[11px]">
                 Available in
               </p>
               <p className="text-lg font-extrabold leading-tight text-[#0b0b0b] sm:text-xl">
-                <em className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">All</em> Cities
+                <em className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">All</em> Cities
               </p>
             </div>
 
             {/* Floating: Commission 0% */}
             <div
-              className="taxi-float absolute bottom-[14%] right-1 z-10 rounded-2xl bg-gradient-to-b from-[#FCE001] to-[#FDB813] px-3 py-2.5 shadow-[0_12px_32px_rgba(253,184,19,0.45)] sm:bottom-[16%] sm:right-[4%] sm:px-5 sm:py-3.5"
+              className="taxi-float absolute bottom-[14%] right-1 z-10 rounded-2xl bg-tp-gradient px-3 py-2.5 shadow-[0_12px_32px_rgba(253,184,19,0.45)] sm:bottom-[16%] sm:right-[4%] sm:px-5 sm:py-3.5"
               style={{ animationDelay: "1.2s" }}
             >
               <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/95 sm:text-[11px]">

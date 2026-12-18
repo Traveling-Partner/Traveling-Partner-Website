@@ -37,7 +37,7 @@ function StoreButton({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group inline-flex h-[56px] w-full items-center gap-3 rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] px-5 shadow-[0_10px_28px_rgba(253,184,19,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(253,184,19,0.45)] sm:h-[60px] sm:w-auto sm:min-w-[190px]"
+      className="group inline-flex h-[56px] w-full items-center gap-3 rounded-full bg-tp-gradient px-5 shadow-[0_10px_28px_rgba(253,184,19,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(253,184,19,0.45)] sm:h-[60px] sm:w-auto sm:min-w-[190px]"
     >
       <span className="flex h-8 w-8 shrink-0 items-center justify-center transition-transform duration-300 group-hover:scale-105">
         {icon}
@@ -93,8 +93,8 @@ export default function LogisticsHero() {
             className="logistics-hero-fade mb-5 inline-flex items-center gap-2 rounded-full bg-[#0b0b0b] px-3.5 py-1.5"
             style={{ animationDelay: "0ms" }}
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813]" />
-            <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#fce001] sm:text-[11px]">
+            <span className="h-1.5 w-1.5 rounded-full bg-tp-gradient" />
+            <span className="text-[10px] font-bold uppercase tracking-[0.14em] tp-gradient-text sm:text-[11px]">
               Enterprise Logistics
             </span>
           </div>
@@ -106,7 +106,7 @@ export default function LogisticsHero() {
             <span>Logistics</span>
             {/* Full-stop mark — same yellow sticker system as Taxi / Delivery heroes */}
             <span
-              className="relative mb-[0.08em] ml-1 inline-flex h-[0.82em] w-[0.48em] shrink-0 origin-center items-end justify-center rounded-[10.8px] border-b-[5px] border-r-[5px] border-black bg-gradient-to-b from-[#FCE001] to-[#FDB813] pb-[0.2em] shadow-[0_8px_24px_rgba(253,184,19,0.35)] sm:ml-1.5"
+              className="relative mb-[0.08em] ml-1 inline-flex h-[0.82em] w-[0.48em] shrink-0 origin-center items-end justify-center rounded-[10.8px] border-b-[5px] border-r-[5px] border-black bg-tp-gradient pb-[0.2em] shadow-[0_8px_24px_rgba(253,184,19,0.35)] sm:ml-1.5"
               style={{ transform: "rotate(-1.5deg)" }}
               aria-hidden="true"
             >
@@ -115,7 +115,7 @@ export default function LogisticsHero() {
           </h1>
 
           <p
-            className="logistics-hero-fade mb-5 text-[13px] font-bold uppercase tracking-[0.18em] text-[#fdb813] sm:text-sm sm:tracking-[0.22em]"
+            className="logistics-hero-fade mb-5 text-[13px] font-bold uppercase tracking-[0.18em] tp-gradient-text sm:text-sm sm:tracking-[0.22em]"
             style={{ animationDelay: "140ms" }}
           >
             Delivering business, without slowing it down.
@@ -214,11 +214,11 @@ export default function LogisticsHero() {
 
             {/* Floating: Benefits */}
             <div className="logistics-float absolute left-1 top-[4%] z-10 rounded-2xl bg-white px-3 py-2.5 shadow-[0_12px_32px_rgba(0,0,0,0.10)] sm:left-[2%] sm:top-[6%] sm:px-5 sm:py-3.5">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#fdb813] sm:text-[11px]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] tp-gradient-text sm:text-[11px]">
                 Benefits
               </p>
               <p className="text-2xl font-extrabold leading-none text-[#0b0b0b] sm:text-3xl">
-                6<span className="text-[#fce001]">+</span>
+                6<span className="tp-gradient-text">+</span>
               </p>
             </div>
 
@@ -227,13 +227,13 @@ export default function LogisticsHero() {
               className="logistics-float absolute bottom-[2%] right-1 z-10 rounded-2xl bg-white px-3 py-2.5 shadow-[0_12px_32px_rgba(0,0,0,0.10)] sm:bottom-[3%] sm:right-[2%] sm:px-5 sm:py-3.5"
               style={{ animationDelay: "1.2s" }}
             >
-              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#fdb813] sm:text-[11px]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] tp-gradient-text sm:text-[11px]">
                 Service Uptime
               </p>
               <p className="text-2xl font-extrabold leading-none text-[#0b0b0b] sm:text-3xl">
                 24
-                <span className="text-[#fce001]">/</span>
-                <span className="text-[#fce001]">7</span>
+                <span className="tp-gradient-text">/</span>
+                <span className="tp-gradient-text">7</span>
               </p>
             </div>
           </div>

@@ -66,7 +66,7 @@ function PinIcon() {
   return (
     <svg viewBox="0 0 40 40" className="h-8 w-8" aria-hidden="true">
       <defs>
-        <linearGradient id="pinY" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id="pinY" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0%" stopColor="#FCE001" />
           <stop offset="100%" stopColor="#FDB813" />
         </linearGradient>
@@ -83,7 +83,7 @@ function EnvelopeIcon3D() {
   return (
     <svg viewBox="0 0 40 40" className="h-8 w-8" aria-hidden="true">
       <defs>
-        <linearGradient id="envY" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id="envY" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0%" stopColor="#FCE001" />
           <stop offset="100%" stopColor="#FDB813" />
         </linearGradient>
@@ -104,7 +104,7 @@ function PhoneIcon3D() {
   return (
     <svg viewBox="0 0 40 40" className="h-8 w-8" aria-hidden="true">
       <defs>
-        <linearGradient id="phY" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id="phY" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0%" stopColor="#FCE001" />
           <stop offset="100%" stopColor="#FDB813" />
         </linearGradient>
@@ -179,7 +179,7 @@ function SubjectDropdown({
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
         className={`${fieldClass} flex w-full items-center justify-between gap-2 text-left ${
-          open ? "border-[#FCE001] bg-[#faf8f2]" : ""
+          open ? "tp-gradient-border [--tp-border-fill:#faf8f2]" : ""
         }`}
       >
         <span className="truncate text-[#0b0b0b]">{value}</span>
@@ -215,7 +215,7 @@ function SubjectDropdown({
                   type="button"
                   className={`flex w-full px-3.5 py-2.5 text-left text-[13px] transition-colors ${
                     selected
-                      ? "bg-gradient-to-b from-[#FCE001] to-[#FDB813] font-semibold text-[#0b0b0b]"
+                      ? "bg-tp-gradient font-semibold text-[#0b0b0b]"
                       : "text-[#0b0b0b] hover:bg-[#FCE001]/35"
                   }`}
                   onClick={() => {
@@ -263,14 +263,14 @@ function ContactInfoCard({
         {icon}
       </span>
       <span className="min-w-0 flex-1 text-left">
-        <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#FCE001]">
+        <span className="block text-[10px] font-bold uppercase tracking-[0.16em] tp-gradient-text">
           {label}
         </span>
         <span className={"mt-0.5 block text-[13px] font-semibold text-white sm:text-[14px] " + (isHttp ? "break-words" : "truncate")}>
           {value}
         </span>
       </span>
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] text-[#0b0b0b] transition-transform duration-300 group-hover:scale-105">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-tp-gradient text-[#0b0b0b] transition-transform duration-300 group-hover:scale-105">
         <ArrowOutIcon />
       </span>
     </a>
@@ -415,7 +415,7 @@ export default function ContactFormSection() {
   );
 
   const fieldClass =
-    "w-full rounded-[12px] border border-[#ebe6da] bg-[#F7F4EC] px-3 py-2 font-poppins text-[12.5px] text-[#0b0b0b] outline-none transition-colors placeholder:text-[#9a968c] focus:border-[#FCE001]/70 focus:bg-[#faf8f2] aria-invalid:border-[#FDB813] aria-invalid:bg-[#fff9e6] sm:px-3.5 sm:py-2.5 sm:text-[13px]";
+    "w-full rounded-[12px] border border-[#ebe6da] bg-[#F7F4EC] px-3 py-2 font-poppins text-[12.5px] text-[#0b0b0b] outline-none transition-colors placeholder:text-[#9a968c] focus:border-[#FCE001]/70 focus:bg-[#faf8f2] aria-invalid:tp-gradient-border aria-invalid:[--tp-border-fill:#fff9e6] sm:px-3.5 sm:py-2.5 sm:text-[13px]";
 
   const labelClass =
     "mb-1 block text-[10px] font-bold uppercase tracking-[0.14em] text-[#0b0b0b]";
@@ -455,7 +455,7 @@ export default function ContactFormSection() {
             transition={{ duration: 0.55 }}
             className="lg:pt-1"
           >
-            <div className="mb-4 inline-flex items-center rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] px-3.5 py-1.5">
+            <div className="mb-4 inline-flex items-center rounded-full bg-tp-gradient px-3.5 py-1.5">
               <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#0b0b0b] sm:text-[11px]">
                 Contact Us
               </span>
@@ -463,7 +463,7 @@ export default function ContactFormSection() {
 
             <h2 className="mb-3 font-poppins text-[clamp(30px,4.2vw,44px)] font-extrabold leading-[1.05] tracking-tight text-white">
               Send Us a{" "}
-              <span className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">
+              <span className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">
                 Message.
               </span>
             </h2>
@@ -501,7 +501,7 @@ export default function ContactFormSection() {
             </div>
 
             <div className="mt-6 max-w-md border-t border-white/10 pt-5 sm:mt-7">
-              <p className="mb-2.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#FCE001]">
+              <p className="mb-2.5 text-[10px] font-bold uppercase tracking-[0.16em] tp-gradient-text">
                 Follow Us
               </p>
               <div className="flex flex-wrap gap-2">
@@ -518,7 +518,7 @@ export default function ContactFormSection() {
                     style={{ ["--social-color" as string]: glyphColor }}
                   >
                     <span
-                      className="absolute inset-0 bg-gradient-to-b from-[#FCE001] to-[#FDB813] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                      className="absolute inset-0 bg-tp-gradient opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                       aria-hidden
                     />
                     <s.icon className="relative z-[1] h-5 w-5 text-[var(--social-color)] transition-colors duration-300 group-hover:text-[#0b0b0b]" />
@@ -773,10 +773,10 @@ export default function ContactFormSection() {
                   disabled={loading}
                   className="group flex w-full items-center justify-center gap-2.5 rounded-full bg-[#0b0b0b] px-5 py-2.5 transition-transform duration-300 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60 sm:py-3"
                 >
-                  <span className="font-poppins text-[14px] font-bold text-[#FCE001] sm:text-[15px]">
+                  <span className="font-poppins text-[14px] font-bold tp-gradient-text sm:text-[15px]">
                     {loading ? "Sending..." : "Send Message"}
                   </span>
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] text-[#0b0b0b] transition-transform duration-300 group-hover:translate-x-0.5">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-tp-gradient text-[#0b0b0b] transition-transform duration-300 group-hover:translate-x-0.5">
                     <svg
                       viewBox="0 0 16 16"
                       className="h-3.5 w-3.5"
@@ -798,14 +798,14 @@ export default function ContactFormSection() {
                   By sending this message you agree to our{" "}
                   <Link
                     href="/privacy-policy"
-                    className="font-semibold text-[#5c4a00] underline hover:text-[#0b0b0b]"
+                    className="font-semibold text-[#0b0b0b] tp-gradient-underline hover:text-[#5c5b55]"
                   >
                     Privacy Policy
                   </Link>{" "}
                   and{" "}
                   <Link
                     href="/terms-conditions"
-                    className="font-semibold text-[#5c4a00] underline hover:text-[#0b0b0b]"
+                    className="font-semibold text-[#0b0b0b] tp-gradient-underline hover:text-[#5c5b55]"
                   >
                     Terms &amp; Conditions
                   </Link>

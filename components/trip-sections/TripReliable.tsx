@@ -76,7 +76,7 @@ function StorePill({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex h-[56px] items-center gap-3 rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] px-5 shadow-[0_10px_28px_rgba(252,224,1,0.22)] transition-transform duration-300 hover:-translate-y-0.5 sm:h-[60px] sm:min-w-[190px] sm:px-6"
+      className="inline-flex h-[56px] items-center gap-3 rounded-full bg-tp-gradient px-5 shadow-[0_10px_28px_rgba(252,224,1,0.22)] transition-transform duration-300 hover:-translate-y-0.5 sm:h-[60px] sm:min-w-[190px] sm:px-6"
     >
       <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-black sm:h-9 sm:w-9">
         {icon}
@@ -161,15 +161,15 @@ export default function TripReliable() {
           transition={{ duration: 0.5 }}
           className="mx-auto mb-8 max-w-3xl text-center sm:mb-10 lg:mb-12"
         >
-          <div className="mb-5 inline-flex items-center rounded-full bg-[#454117] px-4 py-1.5 sm:mb-6">
-            <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#FCE001] sm:text-[11px]">
+          <div className="mb-5 inline-flex items-center rounded-full bg-[#0b0b0b] px-4 py-1.5 sm:mb-6">
+            <span className="text-[10px] font-bold uppercase tracking-[0.16em] tp-gradient-text sm:text-[11px]">
               Comfortable Travel
             </span>
           </div>
 
           <h2 className="mb-3 font-poppins text-[clamp(32px,5.2vw,52px)] font-extrabold leading-[1.12] tracking-tight text-white sm:mb-4">
             Sit Back.{" "}
-            <span className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">
+            <span className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">
               Enjoy the Journey.
             </span>
           </h2>
@@ -215,7 +215,7 @@ export default function TripReliable() {
                 transition={{ duration: 0.45, delay: 0.1 + index * 0.07 }}
                 className={`relative flex flex-col items-center overflow-hidden rounded-[28px] px-6 py-8 text-center sm:rounded-[32px] sm:px-7 sm:py-9 lg:px-8 lg:py-10 ${
                   isFeatured
-                    ? "bg-gradient-to-b from-[#FCE001] to-[#FDB813] shadow-[0_20px_60px_rgba(252,224,1,0.28)]"
+                    ? "bg-tp-gradient shadow-[0_20px_60px_rgba(252,224,1,0.28)]"
                     : "border border-white/[0.06] bg-[#141414] shadow-[0_16px_40px_rgba(0,0,0,0.35)]"
                 }`}
               >

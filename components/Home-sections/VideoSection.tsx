@@ -20,7 +20,7 @@ export default function VideoSection({ title, videoSrc, posterSrc, id }: VideoSe
       <div className="text-center py-10 relative z-10 px-4">
         <div className="inline-flex items-center gap-2 bg-[#fce001]/10 border border-[#fce001]/20 px-4 py-2 rounded-full mb-4">
           <svg 
-            className="w-4 h-4 text-[#fdb813]" 
+            className="w-4 h-4 tp-gradient-text" 
             fill="none" 
             stroke="currentColor" 
             viewBox="0 0 24 24"
@@ -47,7 +47,7 @@ export default function VideoSection({ title, videoSrc, posterSrc, id }: VideoSe
           {title}
         </h2>
         
-        <div className="w-24 h-1.5 bg-gradient-to-r from-[#fce001] to-[#fdb813] rounded-full mx-auto mt-4"></div>
+        <div className="w-24 h-1.5 bg-tp-gradient rounded-full mx-auto mt-4"></div>
         
         <p className="text-gray-600 text-base mt-4 max-w-xl mx-auto max-md:text-sm">
           Watch our step-by-step guide to get started quickly and easily

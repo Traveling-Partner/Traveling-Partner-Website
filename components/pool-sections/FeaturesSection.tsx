@@ -25,7 +25,7 @@ const features: Feature[] = [
     title: (
       <>
         In & out of{" "}
-        <em className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">city</em>
+        <em className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">city</em>
       </>
     ),
     description:
@@ -53,7 +53,7 @@ const features: Feature[] = [
     title: (
       <>
         Live{" "}
-        <em className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">tracking</em>
+        <em className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">tracking</em>
       </>
     ),
     description:
@@ -97,7 +97,7 @@ function FeatureCard({
             tagLight ? "bg-white/95" : "bg-black/75"
           }`}
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813]" />
+          <span className="h-1.5 w-1.5 rounded-full bg-tp-gradient" />
           <span
             className={`text-[9px] font-bold uppercase tracking-[0.14em] sm:text-[10px] ${
               tagLight ? "text-black" : "text-white"
@@ -115,7 +115,7 @@ function FeatureCard({
           featured
             ? {
                 backgroundImage:
-                  "linear-gradient(180deg, #FCE001 0%, #FDB813 100%)",
+                  "var(--tp-gradient)",
               }
             : { backgroundColor: "#ffffff" }
         }
@@ -161,7 +161,7 @@ export default function FeaturesSection() {
           transition={{ duration: 0.45 }}
           className="mx-auto mb-10 max-w-3xl text-center sm:mb-12"
         >
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] px-3.5 py-1.5">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-tp-gradient px-3.5 py-1.5">
             <span className="h-1.5 w-1.5 rounded-full bg-black" />
             <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-black sm:text-[11px]">
               Features
@@ -170,7 +170,7 @@ export default function FeaturesSection() {
 
           <h2 className="mb-3 text-[clamp(28px,5.5vw,48px)] font-extrabold leading-[1.15] tracking-tight text-white">
             Best Things About{" "}
-            <em className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">Pool Ride</em>
+            <em className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">Pool Ride</em>
           </h2>
 
           <div className="mx-auto max-w-xl space-y-1 text-[14px] leading-snug text-white/85 sm:text-[15px]">

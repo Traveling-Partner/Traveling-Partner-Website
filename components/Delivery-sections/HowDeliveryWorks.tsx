@@ -47,7 +47,7 @@ const STEPS = [
 
 const cardBase =
   "group relative flex flex-col rounded-[18px] transition-all duration-300 " +
-  "hover:border-[#FDB813] hover:bg-gradient-to-b hover:from-[#FCE001] hover:to-[#FDB813] hover:shadow-[0_0_22px_rgba(253,184,19,0.35)]";
+  "hover:border-transparent hover:bg-tp-gradient hover:shadow-[0_0_22px_rgba(253,184,19,0.35)]";
 
 function StepCard({
   item,
@@ -64,12 +64,12 @@ function StepCard({
         cardBase,
         featured ? "min-h-[295px]" : "min-h-[230px]",
         featured
-          ? "border border-transparent [background:linear-gradient(#141414,#141414)_padding-box,linear-gradient(180deg,#FCE001,#FDB813)_border-box] hover:[background:linear-gradient(#FCE001,#FDB813)_padding-box,linear-gradient(#FCE001,#FDB813)_border-box]"
+          ? "border border-transparent [background:linear-gradient(#141414,#141414)_padding-box,var(--tp-gradient)_border-box] hover:[background:var(--tp-gradient)_padding-box,var(--tp-gradient)_border-box]"
           : "border border-white/[0.06] bg-[#141414]",
         className,
       ].join(" ")}
     >
-      <div className="mb-3 inline-flex w-fit items-center rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] px-2 py-0.5 transition-all duration-300 group-hover:bg-white group-hover:from-white group-hover:to-white">
+      <div className="mb-3 inline-flex w-fit items-center rounded-full bg-tp-gradient px-2 py-0.5 transition-all duration-300 group-hover:bg-none group-hover:bg-white">
         <span className="text-[8px] font-extrabold uppercase tracking-[0.14em] text-[#0b0b0b]">
           {item.step} Step
         </span>
@@ -116,7 +116,7 @@ export default function HowDeliveryWorks() {
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8 text-center sm:mb-9 lg:mb-10">
-          <div className="mb-4 inline-flex items-center rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] px-3.5 py-1">
+          <div className="mb-4 inline-flex items-center rounded-full bg-tp-gradient px-3.5 py-1">
             <span className="text-[9px] font-extrabold uppercase tracking-[0.18em] text-[#0b0b0b] sm:text-[10px]">
               Simple Process
             </span>
@@ -124,7 +124,7 @@ export default function HowDeliveryWorks() {
 
           <h2 className="mb-2.5 text-[28px] font-extrabold leading-[1.08] tracking-tight text-white sm:text-4xl lg:text-[42px]">
             How Delivery{" "}
-            <em className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">Works.</em>
+            <em className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">Works.</em>
           </h2>
 
           <p className="mx-auto max-w-[480px] text-[13px] leading-[1.6] text-[#A8A8A8] sm:text-[14px]">
@@ -140,7 +140,7 @@ export default function HowDeliveryWorks() {
             gap-x-2.5 → 4 gaps = 2.5rem; xl:gap-x-3 → 3rem (handled approx by %).
           */}
           <div
-            className="pointer-events-none absolute z-[5] h-[2px] bg-[#FCE001] max-xl:left-[calc((100%-2.5rem)/5-1px)] xl:left-[calc((100%-3rem)/5-1px)] max-xl:right-[calc(10%-0.25rem-2px)] xl:right-[calc(10%-0.3rem-2px)]"
+            className="pointer-events-none absolute z-[5] h-[2px] bg-tp-gradient max-xl:left-[calc((100%-2.5rem)/5-1px)] xl:left-[calc((100%-3rem)/5-1px)] max-xl:right-[calc(10%-0.25rem-2px)] xl:right-[calc(10%-0.3rem-2px)]"
             style={{
               bottom: "calc(230px + 17px)",
             }}
@@ -154,8 +154,8 @@ export default function HowDeliveryWorks() {
                   className="pointer-events-none absolute left-1/2 top-0 z-[6] flex -translate-x-1/2 -translate-y-full flex-col items-center"
                   aria-hidden="true"
                 >
-                  <span className="h-[10px] w-[10px] shrink-0 rounded-full border-[2px] border-[#FCE001] bg-[#0A0A0A]" />
-                  <span className="h-3 w-[2px] shrink-0 bg-[#FCE001]" />
+                  <span className="h-[10px] w-[10px] shrink-0 rounded-full border-[2px] tp-gradient-border [--tp-border-fill:#0A0A0A]" />
+                  <span className="h-3 w-[2px] shrink-0 bg-tp-gradient" />
                 </div>
               )}
               <StepCard

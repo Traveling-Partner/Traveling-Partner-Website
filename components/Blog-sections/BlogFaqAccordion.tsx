@@ -47,7 +47,7 @@ export default function BlogFaqAccordion({ faqs }: { faqs: BlogFaq[] }) {
         className="mb-5 font-poppins text-[22px] font-extrabold leading-tight text-[#0b0b0b] sm:mb-6 sm:text-[26px]"
       >
         Frequently Asked{" "}
-        <span className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">
+        <span className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">
           Questions.
         </span>
       </h2>
@@ -74,7 +74,7 @@ export default function BlogFaqAccordion({ faqs }: { faqs: BlogFaq[] }) {
                 <span
                   className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[13px] font-bold sm:h-10 sm:w-10 sm:text-[14px] ${
                     isOpen
-                      ? "bg-gradient-to-b from-[#FCE001] to-[#FDB813] text-[#0b0b0b] shadow-[0_4px_12px_rgba(252,224,1,0.35)]"
+                      ? "bg-tp-gradient text-[#0b0b0b] shadow-[0_4px_12px_rgba(252,224,1,0.35)]"
                       : "bg-[#fff8e1] text-[#0b0b0b]"
                   }`}
                 >
@@ -90,7 +90,7 @@ export default function BlogFaqAccordion({ faqs }: { faqs: BlogFaq[] }) {
                 <span
                   className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full sm:h-9 sm:w-9 ${
                     isOpen
-                      ? "bg-[#0b0b0b] text-[#FCE001]"
+                      ? "bg-[#0b0b0b] tp-gradient-icon"
                       : "bg-[#f3f2ee] text-[#6b6960]"
                   }`}
                 >

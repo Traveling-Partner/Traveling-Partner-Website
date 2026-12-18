@@ -70,7 +70,7 @@ function renderCategoryTitle(category: HelpCategory) {
     return (
       <>
         Payment{" "}
-        <span className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">Processing.</span>
+        <span className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">Processing.</span>
       </>
     );
   }
@@ -78,7 +78,7 @@ function renderCategoryTitle(category: HelpCategory) {
     return (
       <>
         Safety &{" "}
-        <span className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">Security.</span>
+        <span className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">Security.</span>
       </>
     );
   }
@@ -237,7 +237,7 @@ export default function HelpFaqSection({
         </p>
         <Link
           href="/contact"
-          className="mt-4 inline-flex w-full items-center justify-center rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] px-4 py-2.5 text-[13px] font-bold text-[#0b0b0b] transition-opacity hover:opacity-90"
+          className="mt-4 inline-flex w-full items-center justify-center rounded-full bg-tp-gradient px-4 py-2.5 text-[13px] font-bold text-[#0b0b0b] transition-opacity hover:opacity-90"
         >
           Contact now
         </Link>
@@ -346,7 +346,7 @@ export default function HelpFaqSection({
                           <span
                             className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[13px] font-bold sm:h-10 sm:w-10 sm:text-[14px] ${
                               isOpen
-                                ? "bg-gradient-to-b from-[#FCE001] to-[#FDB813] text-[#0b0b0b] shadow-[0_4px_12px_rgba(252,224,1,0.35)]"
+                                ? "bg-tp-gradient text-[#0b0b0b] shadow-[0_4px_12px_rgba(252,224,1,0.35)]"
                                 : "bg-[#fff8e1] text-[#0b0b0b]"
                             }`}
                           >
@@ -364,7 +364,7 @@ export default function HelpFaqSection({
                           <span
                             className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full sm:h-9 sm:w-9 ${
                               isOpen
-                                ? "bg-[#0b0b0b] text-[#FCE001]"
+                                ? "bg-[#0b0b0b] tp-gradient-icon"
                                 : "bg-[#f3f2ee] text-[#6b6960]"
                             }`}
                           >

@@ -7,7 +7,7 @@ function AccentTitle({
   lead,
   accent,
   leadClassName = "text-[#0b0b0b]",
-  accentClassName = "bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent",
+  accentClassName = "bg-tp-gradient bg-clip-text font-medium italic text-transparent",
 }: {
   lead: string;
   accent: string;
@@ -89,7 +89,7 @@ export default function DeliveryTreasureSection() {
           transition={{ duration: 0.4 }}
           className="mb-8 text-center sm:mb-10 lg:mb-12"
         >
-          <div className="mb-5 inline-flex items-center rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] px-4 py-1.5">
+          <div className="mb-5 inline-flex items-center rounded-full bg-tp-gradient px-4 py-1.5">
             <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#0b0b0b] sm:text-[11px]">
               Delivery Service
             </span>
@@ -97,7 +97,7 @@ export default function DeliveryTreasureSection() {
 
           <h2 className="mb-3 text-[34px] font-extrabold leading-[1.08] tracking-tight text-[#0b0b0b] sm:text-5xl lg:text-[52px]">
             Send it{" "}
-            <em className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-semibold italic text-transparent">safely</em>
+            <em className="bg-tp-gradient bg-clip-text font-semibold italic text-transparent">safely</em>
           </h2>
 
           <p className="mx-auto max-w-[560px] text-[13px] leading-[1.45] text-[#6F6E68] sm:text-[14px] sm:leading-[1.5]">
@@ -133,8 +133,8 @@ export default function DeliveryTreasureSection() {
 
               {/* TP · DELIVERY badge */}
               <div className="absolute left-4 top-4 z-10 inline-flex items-center gap-2 rounded-full border border-[#FCE001]/70 bg-[#0b0b0b] px-3 py-1.5 sm:left-5 sm:top-5">
-                <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813]" />
-                <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-[#FCE001] sm:text-[10px]">
+                <span className="h-1.5 w-1.5 rounded-full bg-tp-gradient" />
+                <span className="text-[9px] font-bold uppercase tracking-[0.14em] tp-gradient-text sm:text-[10px]">
                   TP · Delivery
                 </span>
               </div>
@@ -191,7 +191,7 @@ export default function DeliveryTreasureSection() {
             className="relative overflow-hidden rounded-[28px] p-5 shadow-[0_10px_30px_rgba(253,184,19,0.28)] sm:p-6 lg:col-start-3 lg:row-start-1"
             style={{
               backgroundImage:
-                "linear-gradient(145deg, #FCE001 0%, #FDB813 100%)",
+                "var(--tp-gradient)",
             }}
           >
             <DashedOrbit className="-bottom-14 -right-14 h-48 w-48" />
@@ -240,7 +240,7 @@ export default function DeliveryTreasureSection() {
                 className="h-[76px] w-[76px] shrink-0 object-contain drop-shadow-[0_0_26px_rgba(252,224,1,0.5)] sm:h-[84px] sm:w-[84px]"
               />
               <div className="min-w-0">
-                <div className="mb-2.5 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] px-2.5 py-1">
+                <div className="mb-2.5 inline-flex items-center gap-1.5 rounded-full bg-tp-gradient px-2.5 py-1">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#0b0b0b]" />
                   <span className="text-[9px] font-extrabold uppercase tracking-[0.14em] text-[#0b0b0b] sm:text-[10px]">
                     Clear Pricing
@@ -324,7 +324,7 @@ export default function DeliveryTreasureSection() {
                   <span className="font-extrabold text-[#0b0b0b]">
                     Community-
                   </span>
-                  <em className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">
+                  <em className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">
                     Centric.
                   </em>
                 </h3>

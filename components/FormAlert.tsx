@@ -103,7 +103,7 @@ const FormAlert: React.FC<FormAlertProps> = ({ status, message, title: titleProp
           <div
             className="pointer-events-none absolute inset-y-0 left-0 w-[3px]"
             style={{
-              background: "linear-gradient(180deg, #FCE001 0%, #FDB813 100%)",
+              background: "var(--tp-gradient)",
             }}
             aria-hidden
           />
@@ -112,8 +112,8 @@ const FormAlert: React.FC<FormAlertProps> = ({ status, message, title: titleProp
             <span
               className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
                 isSuccess
-                  ? "bg-gradient-to-b from-[#FCE001] to-[#FDB813] text-[#0b0b0b]"
-                  : "bg-[#0b0b0b] text-[#FCE001]"
+                  ? "bg-tp-gradient text-[#0b0b0b]"
+                  : "bg-[#0b0b0b] tp-gradient-icon"
               }`}
             >
               {isSuccess ? <CheckIcon /> : <ErrorIcon />}
@@ -149,11 +149,7 @@ const FormAlert: React.FC<FormAlertProps> = ({ status, message, title: titleProp
 
           <div className="mt-2 h-[2px] overflow-hidden rounded-full bg-[#ebe6da]">
             <div
-              className={`tp-alert-progress h-full rounded-full ${
-                isSuccess
-                  ? "bg-gradient-to-r from-[#FCE001] to-[#FDB813]"
-                  : "bg-[#FDB813]"
-              }`}
+              className={`tp-alert-progress h-full rounded-full bg-tp-gradient`}
             />
           </div>
         </div>

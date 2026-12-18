@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import Navigation from "@/components/Navigation";
 import AppSplashLoader from "@/components/AppSplashLoader";
 import AdSenseLoader from "@/components/ads/AdSenseLoader";
+import TpGradientDefs from "@/components/common/TpGradientDefs";
 import { getSiteUrl } from "@/lib/blogShare";
 import { ogImage, ogImageUrl } from "@/lib/pageMetadata";
 import "./globals.css";
@@ -83,10 +84,11 @@ export default function RootLayout({
           />
         </noscript>
         <AdSenseLoader />
+        <TpGradientDefs />
         <AppSplashLoader />
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-[#0b0b0b] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#FCE001] focus:outline-none focus:ring-2 focus:ring-[#FCE001]"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-[#0b0b0b] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:tp-gradient-text focus:outline-none tp-gradient-ring [--tp-ring-w:2px] focus:tp-ring-visible"
         >
           Skip to content
         </a>

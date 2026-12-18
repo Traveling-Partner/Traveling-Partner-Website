@@ -101,7 +101,7 @@ function StoryPagination({
       className="mt-10 flex justify-center sm:mt-12"
       aria-label="Blog pages"
     >
-      <div className="rounded-full bg-gradient-to-r from-[#FCE001] to-[#FDB813] p-[1.5px] shadow-[0_14px_36px_rgba(253,184,19,0.28)]">
+      <div className="rounded-full bg-tp-gradient p-[1.5px] shadow-[0_14px_36px_rgba(253,184,19,0.28)]">
         <div className="flex items-center gap-1 rounded-full bg-white px-1.5 py-1.5 sm:gap-1.5 sm:px-2">
           <button
             type="button"
@@ -133,7 +133,7 @@ function StoryPagination({
                 aria-current={item === page ? "page" : undefined}
                 className={`flex h-10 w-10 items-center justify-center rounded-full text-[14px] font-bold transition ${
                   item === page
-                    ? "bg-gradient-to-b from-[#FCE001] to-[#FDB813] text-[#0b0b0b] shadow-[0_6px_16px_rgba(253,184,19,0.5)]"
+                    ? "bg-tp-gradient text-[#0b0b0b] shadow-[0_6px_16px_rgba(253,184,19,0.5)]"
                     : "text-[#0b0b0b] hover:bg-[#FFF6CC]"
                 }`}
               >
@@ -209,7 +209,7 @@ export default function LatestStoriesSection({
           <div className="max-w-[560px]">
             <h2 className="font-poppins text-[clamp(28px,3.5vw,40px)] font-extrabold leading-[1.1] tracking-tight text-[#0b0b0b]">
               Latest{" "}
-              <span className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">Stories.</span>
+              <span className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">Stories.</span>
             </h2>
             <p className="mt-2 text-[14px] leading-relaxed text-[#6b6960] sm:text-[15px]">
               Guides, comparisons, travel advice, and updates from Traveling
@@ -223,7 +223,7 @@ export default function LatestStoriesSection({
             className="inline-flex items-center gap-2 rounded-full border border-[#e8e4da] bg-white px-4 py-2 text-[13px] font-medium text-[#0b0b0b] shadow-[0_2px_8px_rgba(0,0,0,0.04)] transition-opacity hover:opacity-85 sm:px-5 sm:py-2.5 sm:text-[14px]"
             aria-label={`Sort blogs: ${sortLabel}`}
           >
-            <SortIcon className="h-4 w-4 text-[#FDB813]" />
+            <SortIcon className="h-4 w-4 tp-gradient-icon" />
             <span>
               Sort:{" "}
               <span className="font-bold">{sortLabel}</span>

@@ -190,7 +190,7 @@ function useMotionPrefs() {
 function MenuGradient({ id }: { id: string }) {
   return (
     <defs>
-      <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" y1="3" x2="0" y2="21">
+      <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="3" y1="0" x2="21" y2="0">
         <stop offset="0%" stopColor="var(--brand-yellow-start)" />
         <stop offset="100%" stopColor="var(--brand-yellow-end)" />
       </linearGradient>
@@ -276,7 +276,7 @@ function StatIcon({ name }: { name: ServiceStat["icon"] }) {
 function CheckIcon() {
   return (
     <span
-      className="mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813]"
+      className="mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-tp-gradient"
       aria-hidden
     >
       <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
@@ -639,7 +639,7 @@ export function ServicesMegaMenuDesktop({
       <button
         ref={triggerRef}
         type="button"
-        className={`group relative inline-flex h-[32px] shrink-0 items-center gap-1 whitespace-nowrap rounded-[100px] border border-transparent px-3.5 font-poppins text-[13px] font-medium leading-none outline-none transition-all duration-200 hover:border-[#FDB813] focus-visible:ring-2 focus-visible:ring-[#FCE001] focus-visible:ring-offset-2 ${
+        className={`group relative inline-flex h-[32px] shrink-0 items-center gap-1 whitespace-nowrap rounded-[100px] border border-transparent px-3.5 font-poppins text-[13px] font-medium leading-none outline-none transition-all duration-200 tp-gradient-ring hover:tp-ring-visible focus-visible:tp-ring-visible focus-visible:ring-offset-2 ${
           open || anyServiceActive
             ? "bg-[rgba(11,11,11,0.07)] text-black"
             : "text-black hover:bg-[rgba(11,11,11,0.07)]"
@@ -739,7 +739,7 @@ export function ServicesMegaMenuDesktop({
                           {isActive && (
                             <motion.span
                               layoutId="services-mega-accent"
-                              className="absolute bottom-1.5 left-0 top-1.5 w-[2.5px] rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813]"
+                              className="absolute bottom-1.5 left-0 top-1.5 w-[2.5px] rounded-full bg-tp-gradient"
                               transition={
                                 reduceMotion
                                   ? { duration: 0 }
@@ -870,7 +870,7 @@ export function ServicesMegaMenuDesktop({
                               closeMenu();
                               onNavigate(e, active.href);
                             }}
-                            className="group inline-flex items-center gap-1.5 rounded-full bg-[#0b0b0b] px-3.5 py-1.5 font-poppins text-[11.5px] font-bold outline-none transition-colors hover:bg-[#171717] focus-visible:ring-2 focus-visible:ring-[#FCE001]"
+                            className="group inline-flex items-center gap-1.5 rounded-full bg-[#0b0b0b] px-3.5 py-1.5 font-poppins text-[11.5px] font-bold outline-none transition-colors hover:bg-[#171717] relative tp-gradient-ring [--tp-ring-w:2px] focus-visible:tp-ring-visible"
                           >
                             <span className="brand-gradient-text">Explore {active.label}</span>
                             <span
@@ -1086,14 +1086,14 @@ export function ServicesMobileAccordion({
                     >
                       {selected && (
                         <span
-                          className="absolute inset-x-3 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-[#FCE001] to-[#FDB813]"
+                          className="absolute inset-x-3 -bottom-0.5 h-[2px] rounded-full bg-tp-gradient"
                           aria-hidden
                         />
                       )}
                       <span
                         className={`flex h-8 w-8 items-center justify-center overflow-hidden rounded-full ${
                           selected
-                            ? "bg-gradient-to-b from-[#FCE001] to-[#FDB813]"
+                            ? "bg-tp-gradient"
                             : "bg-white"
                         }`}
                       >
@@ -1158,7 +1158,7 @@ export function ServicesMobileAccordion({
                     <div className="absolute inset-x-0 bottom-0 h-[3px] bg-black/10">
                       <motion.div
                         key={`${active.id}-${progressKey}-${autoPaused}`}
-                        className="h-full origin-left bg-gradient-to-r from-[#FCE001] to-[#FDB813]"
+                        className="h-full origin-left bg-tp-gradient"
                         initial={{ scaleX: 0 }}
                         animate={{ scaleX: autoPaused ? 0 : 1 }}
                         transition={

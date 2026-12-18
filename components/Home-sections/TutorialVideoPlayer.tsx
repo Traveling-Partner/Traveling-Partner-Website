@@ -223,7 +223,7 @@ export default function TutorialVideoPlayer({
             <div className="relative h-1 min-w-0 flex-1">
               <div className="absolute inset-0 rounded-full bg-white/20" />
               <div
-                className="absolute inset-y-0 left-0 rounded-full bg-[#fdb813]"
+                className="absolute inset-y-0 left-0 rounded-full bg-tp-gradient"
                 style={{ width: `${progress}%` }}
               />
               <input
@@ -337,7 +337,7 @@ export default function TutorialVideoPlayer({
           <h3 className="font-poppins text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-[1.1] tracking-[-0.02em] text-white">
             {tutorial.headlineLead}{" "}
             <span
-              className={`${accentSerif.className} bg-gradient-to-b from-[#fce001] to-[#fdb813] bg-clip-text font-normal text-transparent`}
+              className={`${accentSerif.className} bg-tp-gradient bg-clip-text font-normal text-transparent`}
             >
               {tutorial.headlineAccent}
             </span>
@@ -360,7 +360,7 @@ export default function TutorialVideoPlayer({
             className="group inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-[#0b0b0b] py-0 pl-4 pr-1 font-poppins text-[12px] font-semibold leading-none text-white shadow-[0_8px_22px_rgba(0,0,0,0.35)] transition-colors hover:bg-[#1a1a1a] sm:text-[13px]"
           >
             Share
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#fdb813] text-[11px] font-bold leading-none text-[#0b0b0b] transition-transform group-hover:-rotate-45">
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-tp-gradient text-[11px] font-bold leading-none text-[#0b0b0b] transition-transform group-hover:-rotate-45">
               →
             </span>
           </button>
@@ -434,7 +434,7 @@ export function TutorialPreviewCard({
       {/* White content — compact; height driven by content only */}
       <div className="flex shrink-0 flex-col p-4 sm:p-5">
         <div className="flex items-center gap-2">
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-[#fce001] to-[#fdb813] font-poppins text-[10px] font-bold text-[#0b0b0b]">
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-tp-gradient font-poppins text-[10px] font-bold text-[#0b0b0b]">
             {tutorial.num}
           </span>
           <span className="font-poppins text-[11px] font-semibold uppercase tracking-[0.1em] text-[#5c5a54] sm:text-[11px]">
@@ -445,7 +445,7 @@ export function TutorialPreviewCard({
         <h3 className="mt-2.5 font-poppins text-[clamp(1.35rem,2.25vw,1.875rem)] font-bold leading-[1.15] tracking-[-0.02em] text-[#0b0b0b]">
           {tutorial.headlineLead}{" "}
           <span
-            className={`${accentSerif.className} bg-gradient-to-b from-[#fce001] to-[#fdb813] bg-clip-text font-normal text-transparent`}
+            className={`${accentSerif.className} bg-tp-gradient bg-clip-text font-normal text-transparent`}
           >
             {tutorial.headlineAccent}
           </span>
@@ -462,11 +462,11 @@ export function TutorialPreviewCard({
           <button
             type="button"
             onClick={onPlay}
-            className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-[#0b0b0b] py-0 pl-3.5 pr-1 font-poppins text-[11px] font-semibold leading-none text-white shadow-[0_8px_22px_rgba(0,0,0,0.18)] transition-all duration-300 group-hover/card:bg-gradient-to-r group-hover/card:from-[#fce001] group-hover/card:to-[#fdb813] group-hover/card:text-[#0b0b0b] group-hover/card:shadow-[0_8px_22px_rgba(252,224,1,0.35)] sm:text-[12px]"
+            className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-[#0b0b0b] py-0 pl-3.5 pr-1 font-poppins text-[11px] font-semibold leading-none text-white shadow-[0_8px_22px_rgba(0,0,0,0.18)] transition-all duration-300 group-hover/card:bg-tp-gradient group-hover/card:text-[#0b0b0b] group-hover/card:shadow-[0_8px_22px_rgba(252,224,1,0.35)] sm:text-[12px]"
           >
             {tutorial.ctaLabel}
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#fdb813] text-[11px] font-bold leading-none text-[#0b0b0b] transition-all duration-300 group-hover/card:-rotate-45 group-hover/card:bg-[#0b0b0b] group-hover/card:text-[#fdb813]">
-              →
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-tp-gradient text-[11px] font-bold leading-none text-[#0b0b0b] transition-all duration-300 group-hover/card:-rotate-45 group-hover/card:bg-none group-hover/card:bg-[#0b0b0b]">
+              <span className="group-hover/card:tp-gradient-text">→</span>
             </span>
           </button>
         </div>

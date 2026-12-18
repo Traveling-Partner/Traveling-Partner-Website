@@ -92,7 +92,7 @@ function SocialIconButton({
     <>
       {!copied && (
         <span
-          className="absolute inset-0 rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          className="absolute inset-0 rounded-full bg-tp-gradient opacity-0 transition-opacity duration-300 group-hover:opacity-100"
           aria-hidden
         />
       )}
@@ -337,7 +337,7 @@ export default function BlogDetailBody({
                 color="#0b0b0b"
                 size="sm"
               >
-                <FaLink className="h-4 w-4" aria-hidden />
+                <FaLink className="h-4 w-4 tp-gradient-icon group-hover:[fill:currentColor]" aria-hidden />
               </SocialIconButton>
               <SocialIconButton
                 label="Share this post"
@@ -402,7 +402,7 @@ export default function BlogDetailBody({
                   copied={linkCopied}
                   color="#0b0b0b"
                 >
-                  <FaLink className="h-4 w-4" aria-hidden />
+                  <FaLink className="h-4 w-4 tp-gradient-icon group-hover:[fill:currentColor]" aria-hidden />
                 </SocialIconButton>
                 <SocialIconButton
                   label="Share this post"

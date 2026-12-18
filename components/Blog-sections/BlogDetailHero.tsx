@@ -51,7 +51,7 @@ function renderHeroTitle(title: string): ReactNode {
     parts.push(
       <em
         key={`accent-${match.index}`}
-        className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent"
+        className="bg-tp-gradient bg-clip-text font-medium italic text-transparent"
       >
         {match[0]}
       </em>
@@ -99,7 +99,7 @@ export default function BlogDetailHero({ blog }: { blog: BlogDetailHeroData }) {
             href="/blog"
             className="inline-flex w-fit items-center gap-2.5 rounded-full border border-[#eceae4] bg-white px-4 py-2 shadow-[0_4px_14px_rgba(0,0,0,0.06)] transition-opacity hover:opacity-85"
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] text-[#0b0b0b]">
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-tp-gradient text-[#0b0b0b]">
               <BackArrowIcon className="h-3.5 w-3.5" />
             </span>
             <span className="text-[13px] font-bold text-[#0b0b0b] sm:text-[14px]">

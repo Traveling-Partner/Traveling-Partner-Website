@@ -22,7 +22,7 @@ const driverSteps: DriverStep[] = [
     watermark: "01",
     title: (
       <>
-        Download <em className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">the app</em>
+        Download <em className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">the app</em>
       </>
     ),
     description:
@@ -48,7 +48,7 @@ const driverSteps: DriverStep[] = [
     title: (
       <>
         Go online and{" "}
-        <em className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">find your partner</em>
+        <em className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">find your partner</em>
       </>
     ),
     description:
@@ -82,14 +82,14 @@ function DriverCard({ step, index }: { step: DriverStep; index: number }) {
       whileHover={{ y: -8, transition: { duration: 0.3 } }}
       className={`relative flex h-full min-h-0 w-full flex-col overflow-hidden rounded-[28px] p-5 sm:p-6 ${
         featured
-          ? "border border-black bg-gradient-to-b from-[#FCE001] to-[#FDB813] shadow-[0_18px_50px_rgba(253,184,19,0.35)]"
+          ? "border border-black bg-tp-gradient shadow-[0_18px_50px_rgba(253,184,19,0.35)]"
           : "border border-transparent bg-white shadow-[0_14px_40px_rgba(0,0,0,0.06)]"
       }`}
     >
       {/* Watermark number */}
       <span
         className={`pointer-events-none absolute right-4 top-2 select-none text-[48px] font-black leading-none sm:right-5 sm:text-[56px] ${
-          featured ? "text-black/10" : "text-[#FCE001]"
+          featured ? "text-black/10" : "tp-gradient-text"
         }`}
         aria-hidden="true"
       >
@@ -116,7 +116,7 @@ function DriverCard({ step, index }: { step: DriverStep; index: number }) {
 
       {/* Step badge */}
       <div className="relative z-10 mb-4 inline-flex w-fit items-center gap-2 rounded-full bg-[#0b0b0b] py-1.5 pl-1.5 pr-3.5">
-        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#FDB813] text-[12px] font-bold text-black">
+        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-tp-gradient text-[12px] font-bold text-black">
           {step.step}
         </span>
         <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-white sm:text-[11px]">
@@ -164,7 +164,7 @@ function DriverCard({ step, index }: { step: DriverStep; index: number }) {
       <div className="relative z-10 mt-auto flex items-center gap-2.5">
         <span
           className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
-            featured ? "bg-black text-[#FDB813]" : "bg-[#FDB813] text-black"
+            featured ? "bg-black tp-gradient-icon" : "bg-tp-gradient text-black"
           }`}
         >
           <CheckIcon className="h-3 w-3" />
@@ -203,7 +203,7 @@ export default function ForDriversSection() {
           transition={{ duration: 0.45 }}
           className="mx-auto mb-12 max-w-2xl text-center sm:mb-14"
         >
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] px-3.5 py-1.5">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-tp-gradient px-3.5 py-1.5">
             <span className="h-1.5 w-1.5 rounded-full bg-black" />
             <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-black sm:text-[11px]">
               For Drivers
@@ -212,7 +212,7 @@ export default function ForDriversSection() {
 
           <h2 className="mb-4 text-[32px] font-extrabold leading-[1.15] tracking-tight text-[#0b0b0b] sm:text-4xl md:text-5xl lg:text-[52px]">
             Ready to Earn{" "}
-            <em className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">with Us?</em>
+            <em className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">with Us?</em>
           </h2>
 
           <p className="mx-auto max-w-lg text-[15px] leading-relaxed text-[#5c5b55] sm:text-base">

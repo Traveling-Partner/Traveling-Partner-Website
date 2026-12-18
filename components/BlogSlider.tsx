@@ -56,7 +56,7 @@ function ViewMoreButton(): React.ReactElement {
     <>
       <Link
         href="/blog"
-        className="group relative hidden w-fit shrink-0 items-center justify-start overflow-hidden rounded-[100px] bg-gradient-to-b from-[#fce001] to-[#fdb813] font-poppins shadow-[0_5px_16px_rgba(252,224,1,0.2)] transition-all duration-300 hover:shadow-[0_6px_20px_rgba(252,224,1,0.28)] lg:inline-flex"
+        className="group relative hidden w-fit shrink-0 items-center justify-start overflow-hidden rounded-[100px] bg-tp-gradient font-poppins shadow-[0_5px_16px_rgba(252,224,1,0.2)] transition-all duration-300 hover:shadow-[0_6px_20px_rgba(252,224,1,0.28)] lg:inline-flex"
         style={{
           paddingLeft: scaleStoryCta(s.padLeft),
           paddingRight: scaleStoryCta(s.padRight),
@@ -85,7 +85,7 @@ function ViewMoreButton(): React.ReactElement {
 
       <Link
         href="/blog"
-        className="group inline-flex w-fit shrink-0 items-center justify-start overflow-hidden rounded-[100px] bg-gradient-to-b from-[#fce001] to-[#fdb813] font-poppins shadow-[0_5px_16px_rgba(252,224,1,0.2)] transition-all duration-300 lg:hidden"
+        className="group inline-flex w-fit shrink-0 items-center justify-start overflow-hidden rounded-[100px] bg-tp-gradient font-poppins shadow-[0_5px_16px_rgba(252,224,1,0.2)] transition-all duration-300 lg:hidden"
         style={{
           paddingLeft: scaleStoryCta(s.padLeft, mobileScale),
           paddingRight: scaleStoryCta(s.padRight, mobileScale),
@@ -255,13 +255,13 @@ function BlogCard({
           >
             {categoryLabel ? (
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-2 py-0.5 font-bold uppercase tracking-[0.08em] text-[#0b0b0b]">
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813]" />
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-tp-gradient" />
                 {categoryLabel}
               </span>
             ) : null}
             {blog.isFeatured ? (
-              <span className="inline-flex items-center rounded-full bg-[#0b0b0b] px-2 py-0.5 font-bold uppercase tracking-[0.08em] text-[#FCE001] ring-1 ring-white/25">
-                Featured
+              <span className="inline-flex items-center rounded-full bg-[#0b0b0b] px-2 py-0.5 font-bold uppercase tracking-[0.08em] ring-1 ring-white/25">
+                <span className="tp-gradient-text">Featured</span>
               </span>
             ) : null}
             {(categoryLabel || blog.isFeatured) && (dateLabel || readTimeLabel) ? (
@@ -464,7 +464,7 @@ export default function BlogSlider({ onResolved }: BlogSliderProps = {}) {
                     <span
                       className={`rounded-full transition-all duration-300 ${
                         i === activeIndex
-                          ? "h-2.5 w-8 bg-gradient-to-b from-[#FCE001] to-[#FDB813]"
+                          ? "h-2.5 w-8 bg-tp-gradient"
                           : "h-2.5 w-2.5 bg-white/30"
                       }`}
                     />
