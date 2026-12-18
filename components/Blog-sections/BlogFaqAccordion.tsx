@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import type { BlogFaq } from "@/lib/blogTypes";
 
 function PlusIcon({ className = "" }: { className?: string }) {
@@ -20,17 +20,23 @@ function PlusIcon({ className = "" }: { className?: string }) {
 }
 
 function CloseIcon({ className = "" }: { className?: string }) {
+  const gradientId = useId();
   return (
     <svg
       className={className}
       viewBox="0 0 24 24"
       fill="none"
-      stroke="currentColor"
       strokeWidth="2.6"
       strokeLinecap="round"
       aria-hidden="true"
     >
-      <path d="M7 7 17 17M17 7 7 17" />
+      <defs>
+        <linearGradient id={gradientId} x2="100%" y2="0%">
+          <stop offset="0%" stopColor="#FCE001" />
+          <stop offset="100%" stopColor="#FDB813" />
+        </linearGradient>
+      </defs>
+      <path d="M7 7 17 17M17 7 7 17" stroke={`url(#${gradientId})`} />
     </svg>
   );
 }
@@ -90,7 +96,7 @@ export default function BlogFaqAccordion({ faqs }: { faqs: BlogFaq[] }) {
                 <span
                   className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full sm:h-9 sm:w-9 ${
                     isOpen
-                      ? "bg-[#0b0b0b] tp-gradient-icon"
+                      ? "bg-[#0b0b0b]"
                       : "bg-[#f3f2ee] text-[#6b6960]"
                   }`}
                 >

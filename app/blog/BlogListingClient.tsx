@@ -61,7 +61,7 @@ function rememberCategories(
       .map((category) => [category.key, { ...category }])
   );
 
-  if (activeCategory !== "All") {
+  if (activeCategory !== "All" && map.get(activeCategory)?.count == null) {
     map.set(activeCategory, {
       key: activeCategory,
       label: formatBlogType(activeCategory) || activeCategory,
@@ -170,7 +170,7 @@ function BlogListingInner() {
           rememberCategories(
             prev,
             cards,
-            selectedCategory,
+            committedSearch.trim() ? "All" : selectedCategory,
             result.totalElements
           )
         );
@@ -187,6 +187,44 @@ function BlogListingInner() {
         setLoading(false);
       });
   }, [committedSearch, currentPage, selectedCategory, refreshKey]);
+
+  useEffect(() => {
+    let active = true;
+    const size = 50;
+
+    async function loadCategoryCounts() {
+      const first = await fetchBlogListPageClient({ page: 1, size });
+      const pages = [first];
+      for (let page = 2; active && page <= first.totalPages; page += 1) {
+        pages.push(await fetchBlogListPageClient({ page, size }));
+      }
+      if (!active) return;
+
+      const postsByCategory = new Map<string, Set<string>>();
+      for (const { items } of pages) {
+        for (const card of toCards({ data: { content: items } })) {
+          for (const name of categoryNames(card)) {
+            const posts = postsByCategory.get(name) ?? new Set<string>();
+            posts.add(String(card.id));
+            postsByCategory.set(name, posts);
+          }
+        }
+      }
+      setAllCount(first.totalElements);
+      setCategoryCatalog((prev) => {
+        const categories = new Map(prev.map((category) => [category.key, category]));
+        for (const [key, posts] of postsByCategory) {
+          categories.set(key, { key, label: formatBlogType(key) || key, count: posts.size });
+        }
+        return [...categories.values()];
+      });
+    }
+
+    void loadCategoryCounts().catch((error: unknown) => {
+      if (active) console.error("Unable to load blog category counts:", error);
+    });
+    return () => { active = false; };
+  }, []);
 
   const categories = useMemo(() => {
     const chips = [...categoryCatalog];

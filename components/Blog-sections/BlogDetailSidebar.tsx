@@ -1,6 +1,6 @@
 "use client";
 
-import { forwardRef, useEffect, useState, type FormEvent } from "react";
+import { forwardRef, useEffect, useId, useState, type FormEvent } from "react";
 import { Mail } from "lucide-react";
 import FormAlert from "@/components/FormAlert";
 import FieldError from "@/components/FieldError";
@@ -20,6 +20,7 @@ type BlogDetailSidebarProps = {
 
 const BlogDetailSidebar = forwardRef<HTMLElement, BlogDetailSidebarProps>(
   function BlogDetailSidebar({ tocItems }, ref) {
+    const mailGradientId = useId();
     const [email, setEmail] = useState("");
     const [loading, setLoading] = useState(false);
     const [alertVisible, setAlertVisible] = useState(false);
@@ -79,8 +80,15 @@ const BlogDetailSidebar = forwardRef<HTMLElement, BlogDetailSidebarProps>(
       <aside ref={ref} className="space-y-5">
         <div className="overflow-hidden rounded-[28px] border border-[#eceae4] bg-white shadow-[0_8px_28px_rgba(0,0,0,0.06)] sm:rounded-[32px]">
           <div className="bg-tp-gradient px-5 py-5 sm:px-6 sm:py-6">
-            <span className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#0b0b0b] tp-gradient-icon">
-              <Mail size={20} strokeWidth={2.2} aria-hidden="true" />
+            <span className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#0b0b0b]">
+              <Mail size={20} strokeWidth={2.2} stroke={`url(#${mailGradientId})`} aria-hidden="true">
+                <defs>
+                  <linearGradient id={mailGradientId} x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#FCE001" />
+                    <stop offset="100%" stopColor="#FDB813" />
+                  </linearGradient>
+                </defs>
+              </Mail>
             </span>
             <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#0b0b0b]/60 sm:text-[11px]">
               Newsletter

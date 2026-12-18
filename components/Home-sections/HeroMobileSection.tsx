@@ -51,7 +51,7 @@ function ExploreServicesButtonMobile(): React.ReactElement {
         Explore Services
       </span>
       <span
-        className="flex shrink-0 items-center justify-center rounded-full bg-tp-gradient font-bold leading-none text-[#0b0b0b] transition-all duration-300 group-hover:bg-none group-hover:bg-[#0b0b0b] group-hover:tp-gradient-text"
+        className="flex shrink-0 items-center justify-center rounded-full bg-tp-gradient font-bold leading-none text-[#0b0b0b] transition-all duration-300 group-hover:bg-none group-hover:bg-[#0b0b0b] group-hover:text-[#ffd500] group-hover:translate-x-0.5"
         style={{
           height: cqw(36),
           width: cqw(36),

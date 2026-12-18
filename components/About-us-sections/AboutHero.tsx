@@ -207,8 +207,8 @@ export default function AboutHero() {
               <p className="w-fit text-[10px] font-semibold uppercase tracking-[0.12em] tp-gradient-text sm:text-[11px]">
                 Services
               </p>
-              <p className="text-2xl font-extrabold leading-none text-[#0b0b0b] sm:text-3xl">
-                5<span className="tp-gradient-text">+</span>
+              <p className="w-fit text-2xl font-extrabold leading-none tp-gradient-text sm:text-3xl">
+                5+
               </p>
             </div>
 
@@ -220,8 +220,8 @@ export default function AboutHero() {
               <p className="w-fit text-[10px] font-semibold uppercase tracking-[0.12em] tp-gradient-text sm:text-[11px]">
                 Zero Commission
               </p>
-              <p className="text-2xl font-extrabold leading-none text-[#0b0b0b] sm:text-3xl">
-                0<span className="tp-gradient-text">%</span>
+              <p className="w-fit text-2xl font-extrabold leading-none tp-gradient-text sm:text-3xl">
+                0%
               </p>
             </div>
           </div>
