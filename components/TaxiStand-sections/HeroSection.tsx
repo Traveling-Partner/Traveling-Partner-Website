@@ -115,7 +115,7 @@ export default function HeroSection() {
 
             <div className="relative aspect-[602/415] w-full">
               <Image
-                src="/images/taxi-stand/taxi-hero-car-v3.png"
+                src="/images/taxi-stand/taxi-hero-car-v4.png"
                 alt="Traveling Partner taxi"
                 fill
                 priority
