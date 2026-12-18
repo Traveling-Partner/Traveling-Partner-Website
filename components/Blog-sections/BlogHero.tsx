@@ -82,7 +82,7 @@ export default function BlogHero({
         <div className="flex flex-col items-center text-center">
           {/* Badge */}
           <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-[#0b0b0b] px-3.5 py-1.5 sm:mb-6">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813]" />
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-tp-gradient" />
             <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-white sm:text-[11px]">
               The Blog
             </span>
@@ -91,7 +91,7 @@ export default function BlogHero({
           {/* Heading — "The" + tilted yellow "Blog." */}
           <h1 className="mb-5 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-2 font-poppins text-[42px] font-extrabold leading-[1.05] tracking-tight text-[#0b0b0b] sm:mb-6 sm:gap-x-3 sm:text-5xl md:text-6xl lg:text-[64px] xl:text-[72px]">
             <span>The</span>
-            <span className="relative inline-block origin-center -rotate-[3deg] rounded-[10px] border-b-[5px] border-r-[5px] border-black bg-gradient-to-b from-[#FCE001] to-[#FDB813] px-3 py-0.5 shadow-[0_8px_24px_rgba(253,184,19,0.35)] sm:rounded-[12px] sm:px-4 sm:py-1">
+            <span className="relative inline-block origin-center -rotate-[3deg] rounded-[10px] border-b-[5px] border-r-[5px] border-black bg-tp-gradient px-3 py-0.5 shadow-[0_8px_24px_rgba(253,184,19,0.35)] sm:rounded-[12px] sm:px-4 sm:py-1">
               <em className="font-medium italic text-black">Blog.</em>
             </span>
           </h1>
@@ -126,9 +126,9 @@ export default function BlogHero({
               />
               <button
                 type="submit"
-                className="shrink-0 rounded-full bg-[#0b0b0b] px-5 py-2.5 text-[13px] font-bold text-[#FCE001] transition-opacity hover:opacity-90 sm:px-6 sm:py-3 sm:text-[14px]"
+                className="shrink-0 rounded-full bg-[#0b0b0b] px-5 py-2.5 text-[13px] font-bold transition-opacity hover:opacity-90 sm:px-6 sm:py-3 sm:text-[14px]"
               >
-                Search
+                <span className="tp-gradient-text">Search</span>
               </button>
             </div>
           </form>
@@ -148,21 +148,21 @@ export default function BlogHero({
                     onClick={() => onCategoryChange(cat.key)}
                     className={`inline-flex shrink-0 items-center gap-2 rounded-full px-3.5 py-2 text-[13px] font-semibold transition-all duration-200 sm:px-4 sm:py-2.5 sm:text-[14px] ${
                       active
-                        ? "bg-[#0b0b0b] text-[#FCE001] shadow-[0_4px_14px_rgba(0,0,0,0.18)]"
+                        ? "bg-[#0b0b0b] text-white shadow-[0_4px_14px_rgba(0,0,0,0.18)]"
                         : "border border-[#e8e4da] bg-white text-[#0b0b0b] shadow-[0_2px_8px_rgba(0,0,0,0.04)] hover:border-[#d4d0c6]"
                     }`}
                   >
                     <span
                       className={`h-1.5 w-1.5 shrink-0 rounded-full ${
-                        active ? "bg-gradient-to-b from-[#FCE001] to-[#FDB813]" : "bg-gradient-to-b from-[#FCE001] to-[#FDB813]"
+                        "bg-tp-gradient"
                       }`}
                     />
-                    <span>{cat.label}</span>
+                    <span className={active ? "tp-gradient-text" : undefined}>{cat.label}</span>
                     {typeof cat.count === "number" ? (
                       <span
                         className={`inline-flex min-w-[22px] items-center justify-center rounded-full px-1.5 py-0.5 text-[11px] font-bold leading-none sm:min-w-[24px] sm:text-[12px] ${
                           active
-                            ? "bg-gradient-to-b from-[#FCE001] to-[#FDB813] text-[#0b0b0b]"
+                            ? "bg-tp-gradient text-[#0b0b0b]"
                             : "bg-[#eceae4] text-[#6b6960]"
                         }`}
                       >

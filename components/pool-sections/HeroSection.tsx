@@ -41,7 +41,7 @@ function StoreButton({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group inline-flex h-[56px] w-full items-center gap-3 rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] px-5 shadow-[0_10px_28px_rgba(253,184,19,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(253,184,19,0.45)] sm:h-[60px] sm:w-auto sm:min-w-[190px]"
+      className="group inline-flex h-[56px] w-full items-center gap-3 rounded-full bg-tp-gradient px-5 shadow-[0_10px_28px_rgba(253,184,19,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(253,184,19,0.45)] sm:h-[60px] sm:w-auto sm:min-w-[190px]"
     >
       <span className="flex h-8 w-8 shrink-0 items-center justify-center transition-transform duration-300 group-hover:scale-105">
         {icon}
@@ -93,8 +93,8 @@ export default function HeroSection() {
             className="pool-hero-fade mb-5 inline-flex items-center gap-2 rounded-full bg-[#0b0b0b] px-3.5 py-1.5"
             style={{ animationDelay: "0ms" }}
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813]" />
-            <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#fce001] sm:text-[11px]">
+            <span className="h-1.5 w-1.5 rounded-full bg-tp-gradient" />
+            <span className="text-[10px] font-bold uppercase tracking-[0.14em] tp-gradient-text sm:text-[11px]">
               Eco-Friendly Travel
             </span>
           </div>
@@ -105,7 +105,7 @@ export default function HeroSection() {
           >
             Pool{" "}
             <span
-              className="relative inline-block origin-center rounded-[10.8px] border-b-[5px] border-r-[5px] border-black bg-gradient-to-b from-[#FCE001] to-[#FDB813] px-3 py-1 shadow-[0_8px_24px_rgba(253,184,19,0.35)] sm:px-4 sm:py-1.5"
+              className="relative inline-block origin-center rounded-[10.8px] border-b-[5px] border-r-[5px] border-black bg-tp-gradient px-3 py-1 shadow-[0_8px_24px_rgba(253,184,19,0.35)] sm:px-4 sm:py-1.5"
               style={{ transform: "rotate(-1.5deg)" }}
             >
               <em className="font-medium italic text-black">Ride.</em>
@@ -113,7 +113,7 @@ export default function HeroSection() {
           </h1>
 
           <p
-            className="pool-hero-fade mb-5 text-[13px] font-bold uppercase tracking-[0.18em] text-[#fdb813] sm:text-sm sm:tracking-[0.22em]"
+            className="pool-hero-fade mb-5 text-[13px] font-bold uppercase tracking-[0.18em] tp-gradient-text sm:text-sm sm:tracking-[0.22em]"
             style={{ animationDelay: "140ms" }}
           >
             Ride together. Spend less.
@@ -194,11 +194,11 @@ export default function HeroSection() {
 
             {/* Floating: SHARE / Your / Ride — matches Figma stacked card */}
             <div className="pool-float absolute left-1 top-[4%] z-10 min-w-0 rounded-2xl bg-white px-3 py-2.5 shadow-[0_12px_32px_rgba(0,0,0,0.10)] sm:left-[2%] sm:top-[6%] sm:min-w-[132px] sm:px-5 sm:py-3.5">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FDB813] sm:text-[11px]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] tp-gradient-text sm:text-[11px]">
                 Share
               </p>
               <p className="text-lg font-extrabold leading-[1.05] text-[#0b0b0b] sm:text-xl">
-                <em className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">Your</em>
+                <em className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">Your</em>
               </p>
               <p className="text-lg font-extrabold leading-[1.05] text-[#0b0b0b] sm:text-xl">
                 Ride
@@ -207,7 +207,7 @@ export default function HeroSection() {
 
             {/* Floating: SPLIT FARE 50% */}
             <div
-              className="pool-float absolute bottom-[12%] right-1 z-10 rounded-2xl bg-gradient-to-b from-[#FCE001] to-[#FDB813] px-3 py-2.5 shadow-[0_12px_32px_rgba(253,184,19,0.45)] sm:bottom-[14%] sm:right-[2%] sm:px-5 sm:py-3.5"
+              className="pool-float absolute bottom-[12%] right-1 z-10 rounded-2xl bg-tp-gradient px-3 py-2.5 shadow-[0_12px_32px_rgba(253,184,19,0.45)] sm:bottom-[14%] sm:right-[2%] sm:px-5 sm:py-3.5"
               style={{ animationDelay: "1.2s" }}
             >
               <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/95 sm:text-[11px]">

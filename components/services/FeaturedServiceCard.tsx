@@ -17,7 +17,7 @@ type FeaturedServiceCardProps = {
 function SparkleIcon() {
   return (
     <svg
-      className="h-2.5 w-2.5 shrink-0 text-[#FCE001]"
+      className="h-2.5 w-2.5 shrink-0 tp-gradient-text"
       viewBox="0 0 16 16"
       fill="currentColor"
       aria-hidden="true"
@@ -67,7 +67,7 @@ function DesktopContent({
         </span>
         <div className="inline-flex h-7 items-center gap-1.5 rounded-full bg-black px-2.5 sm:h-8 sm:px-3">
           <SparkleIcon />
-          <span className="text-[8px] font-semibold uppercase tracking-[0.16em] text-[#FCE001] sm:text-[10px]">
+          <span className="text-[8px] font-semibold uppercase tracking-[0.16em] tp-gradient-text sm:text-[10px]">
             You Are Here
           </span>
         </div>
@@ -87,7 +87,7 @@ function DesktopContent({
             key={feature}
             className="flex h-[36px] w-full items-center gap-2 rounded-full bg-black pl-1.5 pr-3 sm:h-[38px] sm:gap-2.5 sm:pl-2 sm:pr-4"
           >
-            <span className="flex h-[24px] w-[24px] shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] sm:h-[26px] sm:w-[26px]">
+            <span className="flex h-[24px] w-[24px] shrink-0 items-center justify-center rounded-full bg-tp-gradient sm:h-[26px] sm:w-[26px]">
               <CheckIcon />
             </span>
             <span className="text-[12px] font-semibold leading-none text-white sm:text-[13px]">
@@ -123,7 +123,7 @@ function MobileContent({
         </span>
         <div className="inline-flex h-7 items-center gap-1.5 rounded-full bg-black px-2.5">
           <SparkleIcon />
-          <span className="text-[8px] font-bold uppercase tracking-[0.14em] text-[#FCE001]">
+          <span className="text-[8px] font-bold uppercase tracking-[0.14em] tp-gradient-text">
             You Are Here
           </span>
         </div>
@@ -143,7 +143,7 @@ function MobileContent({
             key={feature}
             className="inline-flex h-9 items-center gap-2 rounded-full bg-black pl-1.5 pr-3"
           >
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813]">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-tp-gradient">
               <CheckIcon />
             </span>
             <span className="text-[12px] font-semibold leading-none text-white">
@@ -186,7 +186,7 @@ export default function FeaturedServiceCard({
             aria-hidden="true"
           >
             <defs>
-              <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+              <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="0">
                 <stop offset="0%" stopColor="#FCE001" />
                 <stop offset="100%" stopColor="#FDB813" />
               </linearGradient>

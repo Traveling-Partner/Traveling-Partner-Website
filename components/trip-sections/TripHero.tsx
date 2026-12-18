@@ -57,7 +57,7 @@ function StoreButton({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group inline-flex h-[56px] w-full items-center gap-3 rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] px-5 shadow-[0_10px_28px_rgba(253,184,19,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(253,184,19,0.45)] sm:h-[60px] sm:w-auto sm:min-w-[190px]"
+      className="group inline-flex h-[56px] w-full items-center gap-3 rounded-full bg-tp-gradient px-5 shadow-[0_10px_28px_rgba(253,184,19,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(253,184,19,0.45)] sm:h-[60px] sm:w-auto sm:min-w-[190px]"
     >
       <span className="flex h-8 w-8 shrink-0 items-center justify-center transition-transform duration-300 group-hover:scale-105">
         {icon}
@@ -111,8 +111,8 @@ export default function TripHero() {
             className="trip-hero-fade mb-5 inline-flex items-center gap-2 rounded-full bg-[#0b0b0b] px-3.5 py-1.5"
             style={{ animationDelay: "0ms" }}
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813]" />
-            <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#fce001] sm:text-[11px]">
+            <span className="h-1.5 w-1.5 rounded-full bg-tp-gradient" />
+            <span className="text-[10px] font-bold uppercase tracking-[0.14em] tp-gradient-text sm:text-[11px]">
               Travel Farther
             </span>
           </div>
@@ -123,7 +123,7 @@ export default function TripHero() {
           >
             <span>Tourism</span>
             <span
-              className="relative mb-[0.08em] ml-1 inline-flex h-[0.82em] w-[0.48em] shrink-0 origin-center items-end justify-center rounded-[10.8px] border-b-[5px] border-r-[5px] border-black bg-gradient-to-b from-[#FCE001] to-[#FDB813] pb-[0.2em] shadow-[0_8px_24px_rgba(253,184,19,0.35)] sm:ml-1.5"
+              className="relative mb-[0.08em] ml-1 inline-flex h-[0.82em] w-[0.48em] shrink-0 origin-center items-end justify-center rounded-[10.8px] border-b-[5px] border-r-[5px] border-black bg-tp-gradient pb-[0.2em] shadow-[0_8px_24px_rgba(253,184,19,0.35)] sm:ml-1.5"
               style={{ transform: "rotate(-1.5deg)" }}
               aria-hidden="true"
             >
@@ -132,7 +132,7 @@ export default function TripHero() {
           </h1>
 
           <p
-            className="trip-hero-fade mb-5 text-[13px] font-bold uppercase tracking-[0.14em] text-[#fdb813] sm:text-sm sm:tracking-[0.18em]"
+            className="trip-hero-fade mb-5 text-[13px] font-bold uppercase tracking-[0.14em] tp-gradient-text sm:text-sm sm:tracking-[0.18em]"
             style={{ animationDelay: "140ms" }}
           >
             Travel farther. Travel easier.
@@ -178,7 +178,7 @@ export default function TripHero() {
             className="trip-hero-fade inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-dashed border-[#d4d0c6] bg-white px-3.5 py-2 shadow-[0_4px_14px_rgba(0,0,0,0.04)]"
             style={{ animationDelay: "360ms" }}
           >
-            <PeopleIcon className="h-4 w-4 shrink-0 text-[#fdb813]" />
+            <PeopleIcon className="h-4 w-4 shrink-0 tp-gradient-icon" />
             <span className="text-[12px] text-[#4a4a45] sm:text-[13px]">
               <span className="font-normal text-[#6f6e68]">
                 Verified travel drivers · Transparent fares ·
@@ -214,11 +214,11 @@ export default function TripHero() {
 
             {/* Floating: Trusted Travelers */}
             <div className="trip-float absolute left-0 top-[8%] z-10 rounded-2xl bg-white px-4 py-3 shadow-[0_12px_32px_rgba(0,0,0,0.10)] sm:left-[2%] sm:top-[10%] sm:px-5 sm:py-3.5">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#fdb813] sm:text-[11px]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] tp-gradient-text sm:text-[11px]">
                 Trusted Travelers
               </p>
               <p className="text-2xl font-extrabold leading-none text-[#0b0b0b] sm:text-3xl">
-                10K<span className="text-[#fce001]">+</span>
+                10K<span className="tp-gradient-text">+</span>
               </p>
             </div>
 
@@ -227,13 +227,13 @@ export default function TripHero() {
               className="trip-float absolute bottom-[8%] right-0 z-10 rounded-2xl bg-white px-4 py-3 shadow-[0_12px_32px_rgba(0,0,0,0.10)] sm:bottom-[10%] sm:right-[2%] sm:px-5 sm:py-3.5"
               style={{ animationDelay: "1.2s" }}
             >
-              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#fdb813] sm:text-[11px]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] tp-gradient-text sm:text-[11px]">
                 Service Uptime
               </p>
               <p className="text-2xl font-extrabold leading-none text-[#0b0b0b] sm:text-3xl">
                 24
-                <span className="text-[#fce001]">/</span>
-                <span className="text-[#fce001]">7</span>
+                <span className="tp-gradient-text">/</span>
+                <span className="tp-gradient-text">7</span>
               </p>
             </div>
           </div>

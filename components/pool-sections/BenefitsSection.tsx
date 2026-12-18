@@ -102,12 +102,12 @@ function BenefitCard({
             featured ? "bg-[#0b0b0b]" : "bg-white"
           }`}
         >
-          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] text-[11px] font-bold text-black">
+          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-tp-gradient text-[11px] font-bold text-black">
             {step}
           </span>
           <span
             className={`text-[9px] font-bold uppercase tracking-[0.14em] sm:text-[10px] ${
-              featured ? "text-[#FCE001]" : "text-[#0b0b0b]"
+              featured ? "tp-gradient-text" : "text-[#0b0b0b]"
             }`}
           >
             {stepLabel}
@@ -122,7 +122,7 @@ function BenefitCard({
           featured
             ? {
                 backgroundImage:
-                  "linear-gradient(180deg, #FCE001 0%, #FDB813 100%)",
+                  "var(--tp-gradient)",
               }
             : undefined
         }
@@ -149,8 +149,8 @@ function BenefitCard({
               <span
                 className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
                   featured
-                    ? "bg-black text-[#FCE001]"
-                    : "bg-gradient-to-b from-[#FCE001] to-[#FDB813] text-black"
+                    ? "bg-black tp-gradient-icon"
+                    : "bg-tp-gradient text-black"
                 }`}
               >
                 <CheckIcon className="h-3 w-3" />
@@ -178,7 +178,7 @@ export default function BenefitsSection() {
           transition={{ duration: 0.45 }}
           className="mx-auto mb-10 max-w-2xl text-center sm:mb-12"
         >
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] px-3.5 py-1.5">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-tp-gradient px-3.5 py-1.5">
             <span className="h-1.5 w-1.5 rounded-full bg-black" />
             <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-black sm:text-[11px]">
               For Users
@@ -187,7 +187,7 @@ export default function BenefitsSection() {
 
           <h2 className="mb-3 text-[clamp(28px,6vw,48px)] font-extrabold leading-[1.15] tracking-tight text-[#0b0b0b] sm:text-4xl md:text-5xl">
             Benefits Of{" "}
-            <em className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">Pool Ride</em>
+            <em className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">Pool Ride</em>
           </h2>
 
           <div className="mx-auto max-w-lg space-y-1 text-[14px] leading-snug text-[#5c5b55] sm:text-[15px]">
@@ -209,7 +209,7 @@ export default function BenefitsSection() {
             title={
               <>
                 Save{" "}
-                <em className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">
+                <em className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">
                   & Connect
                 </em>
               </>

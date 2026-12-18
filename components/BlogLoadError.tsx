@@ -29,7 +29,7 @@ function StoryStack() {
   return (
     <div className="relative h-[108px] w-[108px] sm:h-[124px] sm:w-[124px]">
       <motion.span
-        className="absolute inset-[-10%] rounded-full bg-gradient-to-b from-[#FCE001]/50 to-[#FDB813]/10 blur-xl"
+        className="absolute inset-[-10%] rounded-full bg-gradient-to-r from-[#FCE001]/50 to-[#FDB813]/10 blur-xl"
         animate={{ opacity: [0.45, 0.9, 0.45], scale: [0.92, 1.06, 0.92] }}
         transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
         aria-hidden="true"
@@ -54,10 +54,10 @@ function StoryStack() {
       >
         <div className="absolute inset-x-3 top-3 h-1.5 rounded-full bg-white/15" />
         <div className="absolute inset-x-3 top-6 h-1 rounded-full bg-white/10" />
-        <div className="h-8 bg-gradient-to-b from-[#FCE001] to-[#FDB813]" />
+        <div className="h-8 bg-tp-gradient" />
       </motion.div>
       <motion.span
-        className="absolute -right-0.5 top-1 h-3 w-3 rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] shadow-[0_0_16px_rgba(253,184,19,0.8)]"
+        className="absolute -right-0.5 top-1 h-3 w-3 rounded-full bg-tp-gradient shadow-[0_0_16px_rgba(253,184,19,0.8)]"
         animate={{ scale: [1, 1.35, 1], opacity: [0.7, 1, 0.7] }}
         transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
         aria-hidden="true"
@@ -99,7 +99,7 @@ export default function BlogLoadError({
         }}
       />
       <motion.div
-        className="pointer-events-none absolute -left-16 top-8 h-48 w-48 rounded-full bg-gradient-to-b from-[#FCE001]/50 to-[#FDB813]/10 blur-3xl"
+        className="pointer-events-none absolute -left-16 top-8 h-48 w-48 rounded-full bg-gradient-to-r from-[#FCE001]/50 to-[#FDB813]/10 blur-3xl"
         animate={{ x: [0, 12, 0], opacity: [0.55, 0.9, 0.55] }}
         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
         aria-hidden="true"
@@ -120,8 +120,8 @@ export default function BlogLoadError({
           }
         >
           <span className="relative flex h-1.5 w-1.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FCE001] opacity-75" />
-            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813]" />
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-tp-gradient opacity-75" />
+            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-tp-gradient" />
           </span>
           <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-white sm:text-[11px]">
             Temporarily paused
@@ -138,7 +138,7 @@ export default function BlogLoadError({
           }
         >
           Couldn&apos;t load{" "}
-          <span className="relative inline-block origin-center -rotate-[3deg] rounded-[10px] border-b-[4px] border-r-[4px] border-black bg-gradient-to-b from-[#FCE001] to-[#FDB813] px-3 py-0.5 shadow-[0_8px_24px_rgba(253,184,19,0.35)] sm:rounded-[12px] sm:px-3.5 sm:py-1">
+          <span className="relative inline-block origin-center -rotate-[3deg] rounded-[10px] border-b-[4px] border-r-[4px] border-black bg-tp-gradient px-3 py-0.5 shadow-[0_8px_24px_rgba(253,184,19,0.35)] sm:rounded-[12px] sm:px-3.5 sm:py-1">
             <em className="font-medium italic text-black">stories.</em>
           </span>
         </h2>
@@ -158,7 +158,7 @@ export default function BlogLoadError({
           <button
             type="button"
             onClick={onRetry}
-            className="mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] px-6 py-3 text-[14px] font-bold text-[#0b0b0b] shadow-[0_10px_24px_rgba(253,184,19,0.35)] transition-transform duration-300 hover:scale-[1.03] sm:px-7 sm:py-3.5 sm:text-[15px]"
+            className="mt-8 inline-flex items-center gap-2 rounded-full bg-tp-gradient px-6 py-3 text-[14px] font-bold text-[#0b0b0b] shadow-[0_10px_24px_rgba(253,184,19,0.35)] transition-transform duration-300 hover:scale-[1.03] sm:px-7 sm:py-3.5 sm:text-[15px]"
           >
             Try again
             <RefreshIcon className="h-4 w-4" />

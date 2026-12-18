@@ -33,7 +33,7 @@ const PHONE_DISPLAY = "+92 325 2111261";
 const PHONE_HREF = "tel:+923252111261";
 
 const accentItalicClass =
-  "font-poppins font-normal italic bg-gradient-to-b from-[#fce001] to-[#fdb813] bg-clip-text text-transparent";
+  "font-poppins font-normal italic bg-tp-gradient bg-clip-text text-transparent";
 
 /** Matches Blog section View More CTA — Figma Component 1 / 124:3695 */
 const STORY_CTA_FIGMA = {
@@ -51,7 +51,7 @@ function scaleStoryCta(value: number, extraScale = 1): number {
 }
 
 const storyCtaClass =
-  "group relative inline-flex w-fit max-w-full shrink-0 items-center justify-start overflow-hidden rounded-[100px] bg-gradient-to-b from-[#fce001] to-[#fdb813] font-poppins shadow-[0_5px_16px_rgba(252,224,1,0.2)] transition-all duration-300 hover:shadow-[0_6px_20px_rgba(252,224,1,0.28)]";
+  "group relative inline-flex w-fit max-w-full shrink-0 items-center justify-start overflow-hidden rounded-[100px] bg-tp-gradient font-poppins shadow-[0_5px_16px_rgba(252,224,1,0.2)] transition-all duration-300 hover:shadow-[0_6px_20px_rgba(252,224,1,0.28)]";
 
 function PhoneIcon({ size = 16 }: { size?: number }): React.ReactElement {
   return (
@@ -132,12 +132,6 @@ function PhoneCtaButton(): React.ReactElement {
 const TABS = ["General", "Drivers", "Business", "Partnership"] as const;
 type ContactTab = (typeof TABS)[number];
 
-const SOCIAL_AVATARS = [
-  { initials: "AM", className: "bg-gradient-to-b from-[#FCE001] to-[#FDB813] text-[#0b0b0b]" },
-  { initials: "UA", className: "bg-[#4f8cff] text-white" },
-  { initials: "FS", className: "bg-[#22c55e] text-white" },
-];
-
 interface SubmissionStatus {
   type: "success" | "error" | null;
   message: string;
@@ -166,7 +160,7 @@ const initialFormData: ContactFormFields = {
 };
 
 const fieldClass =
-  "w-full rounded-[12px] border border-transparent bg-[#f5f0e6] px-3.5 py-2.5 font-poppins text-[13px] text-[#0b0b0b] placeholder:text-[#8a877f] outline-none transition-colors focus:border-[#fdb813]/40 focus:bg-[#faf6ee] disabled:opacity-50 aria-invalid:border-[#FDB813] aria-invalid:bg-[#fff9e6] sm:px-4 sm:py-3 sm:text-[14px]";
+  "w-full rounded-[12px] border border-transparent bg-[#f5f0e6] px-3.5 py-2.5 font-poppins text-[13px] text-[#0b0b0b] placeholder:text-[#8a877f] outline-none transition-colors focus:border-[#fdb813]/40 focus:bg-[#faf6ee] disabled:opacity-50 aria-invalid:tp-gradient-border aria-invalid:[--tp-border-fill:#fff9e6] sm:px-4 sm:py-3 sm:text-[14px]";
 
 function PencilIcon(): React.ReactElement {
   return (
@@ -414,23 +408,6 @@ export default function ContactUsForm(): React.ReactElement {
                 </div>
               </div>
 
-              {/* Social proof */}
-              <div className="mt-3 flex items-center gap-2.5 rounded-[12px] bg-[#f5f0e6] px-3 py-2.5 sm:mt-3.5 sm:gap-3 sm:px-3.5 sm:py-3">
-                <div className="flex shrink-0 items-center">
-                  {SOCIAL_AVATARS.map((avatar, index) => (
-                    <span
-                      key={avatar.initials}
-                      className={`flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#f5f0e6] font-poppins text-[9px] font-bold sm:h-8 sm:w-8 sm:text-[10px] ${avatar.className} ${index > 0 ? "-ml-2" : ""}`}
-                    >
-                      {avatar.initials}
-                    </span>
-                  ))}
-                </div>
-                <p className="font-poppins text-[11px] leading-snug text-[#0b0b0b] sm:text-[12px]">
-                  <span className="font-bold">+10K people</span> have already reached out to us
-                </p>
-              </div>
-
               <form
                 method="post"
                 noValidate
@@ -642,10 +619,10 @@ export default function ContactUsForm(): React.ReactElement {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="group flex w-full items-center justify-between rounded-full bg-[#0b0b0b] px-4 py-2.5 font-poppins text-[13px] font-semibold text-[#fce001] transition-colors hover:bg-[#1a1a1a] disabled:cursor-not-allowed disabled:opacity-60 sm:px-5 sm:py-3 sm:text-[14px]"
+                  className="group flex w-full items-center justify-between rounded-full bg-[#0b0b0b] px-4 py-2.5 font-poppins text-[13px] font-semibold transition-colors hover:bg-[#1a1a1a] disabled:cursor-not-allowed disabled:opacity-60 sm:px-5 sm:py-3 sm:text-[14px]"
                 >
-                  <span>{loading ? "Sending..." : "Send Message"}</span>
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-b from-[#fce001] to-[#fdb813] text-[#0b0b0b] transition-transform group-hover:scale-105 sm:h-9 sm:w-9">
+                  <span className="tp-gradient-text">{loading ? "Sending..." : "Send Message"}</span>
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-tp-gradient text-[#0b0b0b] transition-transform group-hover:scale-105 sm:h-9 sm:w-9">
                     <PencilIcon />
                   </span>
                 </button>

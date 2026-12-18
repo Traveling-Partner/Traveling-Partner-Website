@@ -55,7 +55,8 @@ const BTN_PAD_X = btnCqh(23.77);
 const BTN_PAD_BOTTOM = btnCqh(23.77);
 const BTN_GAP = btnCqh(23.77);
 const BTN_TILE = btnCqh(64.53);
-const BTN_ICON = btnCqh(32);
+/** Card illustrations are detailed, so they fill most of the tile. */
+const BTN_CARD_ICON = btnCqh(58);
 const BTN_DOT = btnCqh(24);
 const BTN_EYEBROW = btnCqh(17);
 const BTN_TITLE = btnCqh(20);
@@ -66,7 +67,7 @@ function RegisterHeadline(): React.ReactElement {
   const headlineBase =
     "font-poppins text-center [font-size:var(--register-headline-size)] [line-height:var(--register-headline-lh)]";
   const accentClass =
-    `${headlineBase} font-normal italic text-transparent bg-clip-text bg-gradient-to-b from-[#fce001] to-[#fdb813] ` +
+    `${headlineBase} font-normal italic text-transparent bg-clip-text bg-tp-gradient ` +
     `[box-decoration-break:clone] [-webkit-box-decoration-break:clone]`;
 
   return (
@@ -149,12 +150,12 @@ function RegisterCardIcon({ variant }: { variant: "driver" | "partner" }): React
   const isDriver = variant === "driver";
   return (
     <Image
-      src={isDriver ? "/images/register-icon-car.png" : "/images/register-icon-building.png"}
+      src={isDriver ? "/images/register-icon-driver.webp" : "/images/register-icon-partner.webp"}
       alt=""
-      width={40}
-      height={40}
+      width={192}
+      height={isDriver ? 170 : 178}
       className="object-contain"
-      style={{ width: BTN_ICON, height: BTN_ICON }}
+      style={{ width: BTN_CARD_ICON, height: BTN_CARD_ICON }}
       aria-hidden
     />
   );
@@ -177,10 +178,10 @@ function StatusDot(): React.ReactElement {
 function RegisterArrowCircle(): React.ReactElement {
   return (
     <span
-      className="relative z-[1] flex shrink-0 items-center justify-center rounded-full bg-[#0b0b0b] font-bold leading-none text-[#fdb813] shadow-[0_4px_12px_rgba(11,11,11,0.22)]"
+      className="relative z-[1] flex shrink-0 items-center justify-center rounded-full bg-[#0b0b0b] font-bold leading-none shadow-[0_4px_12px_rgba(11,11,11,0.22)]"
       style={{ width: BTN_TILE, height: BTN_TILE, fontSize: BTN_TITLE }}
     >
-      <span className="inline-block leading-none transition-transform duration-300 group-hover:-rotate-45">
+      <span className="tp-gradient-text inline-block leading-none transition-transform duration-300 group-hover:-rotate-45">
         →
       </span>
     </span>
@@ -198,8 +199,6 @@ function RegisterCard({
   title: string;
   variant: "driver" | "partner";
 }): React.ReactElement {
-  const isDriver = variant === "driver";
-
   return (
     <Link
       href={href}
@@ -221,9 +220,7 @@ function RegisterCard({
           width: BTN_TILE,
           height: BTN_TILE,
           borderRadius: BTN_TILE_RADIUS,
-          background: isDriver
-            ? "linear-gradient(180deg, #fce001 0%, #fdb813 100%)"
-            : "#0b0b0b",
+          background: "var(--tp-gradient)",
         }}
       >
         <RegisterCardIcon variant={variant} />

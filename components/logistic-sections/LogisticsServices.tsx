@@ -80,7 +80,7 @@ function ServiceCard({
       transition={{ duration: 0.45, delay }}
       className={`relative flex h-full flex-col overflow-hidden rounded-[24px] p-5 sm:rounded-[28px] sm:p-6 ${
         featured
-          ? "bg-gradient-to-br from-[#FCE001] to-[#FDB813] shadow-[0_14px_32px_rgba(253,184,19,0.25)]"
+          ? "bg-tp-gradient shadow-[0_14px_32px_rgba(253,184,19,0.25)]"
           : "bg-white shadow-[0_10px_28px_rgba(11,11,11,0.06)]"
       }`}
     >
@@ -141,7 +141,7 @@ export default function LogisticsServices() {
           transition={{ duration: 0.45 }}
           className="mx-auto mb-10 max-w-3xl text-center sm:mb-12 lg:mb-14"
         >
-          <div className="mb-5 inline-flex items-center rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] px-4 py-1.5 sm:mb-6">
+          <div className="mb-5 inline-flex items-center rounded-full bg-tp-gradient px-4 py-1.5 sm:mb-6">
             <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#0b0b0b] sm:text-[11px]">
               What We Offer
             </span>
@@ -149,7 +149,7 @@ export default function LogisticsServices() {
 
           <h2 className="mb-4 font-poppins text-[clamp(32px,5.5vw,52px)] font-extrabold leading-[1.1] tracking-tight text-[#0b0b0b] sm:mb-5">
             Our{" "}
-            <span className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">
+            <span className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">
               Services.
             </span>
           </h2>

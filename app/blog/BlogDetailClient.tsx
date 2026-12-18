@@ -53,9 +53,9 @@ function StatusCard({
       <p className="mb-6 text-sm text-[#5c5b55]">{message}</p>
       <Link
         href={href}
-        className="inline-flex items-center gap-2 rounded-full bg-[#0b0b0b] px-6 py-2.5 text-sm font-bold text-[#FCE001] transition-opacity hover:opacity-90"
+        className="inline-flex items-center gap-2 rounded-full bg-[#0b0b0b] px-6 py-2.5 text-sm font-bold transition-opacity hover:opacity-90"
       >
-        {linkLabel}
+        <span className="tp-gradient-text">{linkLabel}</span>
       </Link>
     </div>
   );

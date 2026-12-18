@@ -8,7 +8,7 @@ export default function PlayStoreIcon({ className = "" }: { className?: string }
   return (
     <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
       <defs>
-        <linearGradient id={gradientId} x2="0%" y2="100%">
+        <linearGradient id={gradientId} x2="100%" y2="0%">
           <stop offset="0%" stopColor="#FCE001" />
           <stop offset="100%" stopColor="#FDB813" />
         </linearGradient>

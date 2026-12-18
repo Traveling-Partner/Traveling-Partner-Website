@@ -94,8 +94,8 @@ export default function ContactFileAttach({
             className="h-9 w-9 shrink-0 rounded-[8px] object-cover"
           />
         ) : file ? (
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] bg-[#0b0b0b] font-poppins text-[9px] font-bold text-[#FCE001]">
-            PDF
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] bg-[#0b0b0b] font-poppins text-[9px] font-bold">
+            <span className="tp-gradient-text">PDF</span>
           </span>
         ) : (
           <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[8px] bg-[#0b0b0b]">

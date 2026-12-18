@@ -46,7 +46,7 @@ function accentTitle(title: string, suffix = ""): ReactNode {
   return (
     <>
       {rest}{" "}
-      <span className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">
+      <span className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">
         {last}
         {suffix}
       </span>
@@ -348,7 +348,7 @@ export default function TermsConditionsPage() {
                           >
                             Contact{" "}
                             <em
-                              className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent"
+                              className="bg-tp-gradient bg-clip-text font-medium italic text-transparent"
                               style={{ fontStyle: "italic" }}
                             >
                               Us
@@ -363,7 +363,7 @@ export default function TermsConditionsPage() {
                             <Link
                               key={action.label}
                               href={action.href}
-                              className="terms-print-contact-link inline-flex items-center gap-2.5 rounded-full border border-[#FCE001]/50 bg-transparent px-4 py-2.5 text-[13px] font-semibold text-white transition-colors hover:border-[#FCE001] hover:bg-[#FCE001]/10"
+                              className="terms-print-contact-link inline-flex items-center gap-2.5 rounded-full border border-[#FCE001]/50 bg-transparent px-4 py-2.5 text-[13px] font-semibold text-white transition-colors hover:tp-gradient-border hover:[--tp-border-fill:#23200a]"
                             >
                               <Image
                                 src={action.icon}

@@ -194,12 +194,12 @@ export default function Navigation() {
     isActive(href) ? ("page" as const) : undefined;
 
   const navLinkClass = (href: string) =>
-    `border border-transparent text-black transition-all duration-200 hover:border-[#FDB813] hover:bg-[rgba(11,11,11,0.07)] ${
+    `relative border border-transparent text-black transition-all duration-200 tp-gradient-ring hover:tp-ring-visible focus-visible:outline-none focus-visible:tp-ring-visible hover:bg-[rgba(11,11,11,0.07)] ${
       isActive(href) ? "bg-[rgba(11,11,11,0.07)]" : ""
     }`;
 
   const mobileLinkClass = (href: string) =>
-    `flex min-h-[48px] items-center rounded-2xl px-3.5 font-poppins text-[15px] font-semibold leading-none transition-colors ${
+    `relative flex min-h-[48px] items-center rounded-2xl tp-gradient-ring [--tp-ring-w:2px] focus-visible:outline-none focus-visible:tp-ring-visible px-3.5 font-poppins text-[15px] font-semibold leading-none transition-colors ${
       isActive(href)
         ? "bg-[#0b0b0b]"
         : "text-[#0b0b0b] active:bg-[#f5f2ea]"
@@ -315,8 +315,8 @@ export default function Navigation() {
             aria-current={navAriaCurrent("/contact")}
             className={`hidden min-[1200px]:inline-flex h-[34px] shrink-0 items-center gap-1 rounded-[100px] border px-3.5 py-1.5 font-poppins text-[12px] font-bold leading-none transition-all duration-200 ${
               contactActive
-                ? "border-transparent bg-gradient-to-b from-[#FCE001] to-[#FDB813] text-[#0b0b0b] shadow-sm"
-                : "border-transparent bg-black hover:border-[#FDB813] hover:bg-black/90"
+                ? "border-transparent bg-tp-gradient text-[#0b0b0b] shadow-sm"
+                : "border-transparent bg-black tp-gradient-ring hover:tp-ring-visible hover:bg-black/90"
             }`}
           >
             <span className={!contactActive ? "brand-gradient-text" : undefined}>Contact Us</span>
@@ -332,7 +332,7 @@ export default function Navigation() {
               onClick={(e) => handleNavClick(e, "/contact")}
               className={`inline-flex h-10 items-center rounded-full px-2.5 font-poppins text-[11px] font-bold leading-none transition-colors sm:px-3 ${
                 contactActive
-                  ? "bg-gradient-to-b from-[#FCE001] to-[#FDB813] text-[#0b0b0b]"
+                  ? "bg-tp-gradient text-[#0b0b0b]"
                   : "bg-[#0b0b0b]"
               }`}
             >
@@ -345,7 +345,7 @@ export default function Navigation() {
               onKeyDown={onMenuBtnKeyDown}
               className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
                 isOpen
-                  ? "bg-gradient-to-b from-[#FCE001] to-[#FDB813] text-[#0b0b0b] shadow-[0_4px_12px_rgba(253,184,19,0.4)]"
+                  ? "bg-tp-gradient text-[#0b0b0b] shadow-[0_4px_12px_rgba(253,184,19,0.4)]"
                   : "bg-[#0b0b0b] text-white"
               }`}
               aria-label={isOpen ? "Close menu" : "Open menu"}
@@ -485,7 +485,7 @@ export default function Navigation() {
                     <Link
                       href="/contact"
                       onClick={(e) => handleNavClick(e, "/contact")}
-                      className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-b from-[#FCE001] to-[#FDB813] px-4 font-poppins text-[14px] font-bold text-[#0b0b0b] shadow-[0_6px_16px_rgba(253,184,19,0.35)]"
+                      className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-tp-gradient px-4 font-poppins text-[14px] font-bold text-[#0b0b0b] shadow-[0_6px_16px_rgba(253,184,19,0.35)]"
                     >
                       Contact Us
                       <span aria-hidden>→</span>

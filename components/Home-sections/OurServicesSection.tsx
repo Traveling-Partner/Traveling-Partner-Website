@@ -13,7 +13,7 @@ const TOTAL_H = 859.641953125;
 const pct = (px: number, base: number) => `${(px / base) * 100}%`;
 
 const accentYellowClass =
-  "bg-gradient-to-b from-[#fce001] to-[#fdb813] bg-clip-text font-normal italic text-transparent";
+  "bg-tp-gradient bg-clip-text font-normal italic text-transparent";
 
 /** Scale orbit service icons + labels slightly above Figma base */
 const SERVICE_ICON_SCALE = 1.14;
@@ -104,7 +104,7 @@ const LOGISTICS_IMG_STYLE: React.CSSProperties = {
 const SERVICE_NODES: ServiceNode[] = [
   {
     label: "Daily Rides",
-    image: "/images/our-services/daily-rides.png",
+    image: "/images/our-services/daily-rides-v2.png",
     href: "/taxi-ride",
     x: 204.19580078125,
     y: -151.97842407226562,
@@ -113,7 +113,7 @@ const SERVICE_NODES: ServiceNode[] = [
   },
   {
     label: "Pool Ride",
-    image: "/images/our-services/pool-ride.png",
+    image: "/images/our-services/pool-ride-v2.png",
     href: "/pool-ride",
     imgStyle: POOL_RIDE_IMG_STYLE,
     x: 541.50537109375,
@@ -123,7 +123,7 @@ const SERVICE_NODES: ServiceNode[] = [
   },
   {
     label: "Delivery",
-    image: "/images/our-services/delivery.png",
+    image: "/images/our-services/delivery-v2.png",
     href: "/delivery",
     imgStyle: DELIVERY_IMG_STYLE,
     x: 576.8797607421875,
@@ -133,7 +133,7 @@ const SERVICE_NODES: ServiceNode[] = [
   },
   {
     label: "Logistics",
-    image: "/images/our-services/logistics.png",
+    image: "/images/our-services/logistics-v2.png",
     href: "/logistic",
     imgStyle: LOGISTICS_IMG_STYLE,
     x: 213.24339294433594,
@@ -143,7 +143,7 @@ const SERVICE_NODES: ServiceNode[] = [
   },
   {
     label: "Tourism",
-    image: "/images/our-services/trip.png",
+    image: "/images/our-services/trip-v2.png",
     href: "/tourism",
     imgStyle: TRIP_IMG_STYLE,
     x: -137.86953735351562,
@@ -190,8 +190,8 @@ const ORBIT_DOTS: OrbitDot[] = [
     y: 304.9091796875,
     w: 8.727272987365723,
     h: 8.727272987365723,
-    fill: "#ffedd5",
-    core: "#ff9a3c",
+    fill: "#fff6bf",
+    core: "#fce001",
   },
   {
     x: 108.54523468017578,
@@ -255,6 +255,8 @@ function OrbitDotMarker({ dot, index }: { dot: OrbitDot; index: number }): React
           width: "52%",
           height: "52%",
           backgroundColor: dot.core,
+          // Brand dots use the shared gradient; other services keep their own colour.
+          backgroundImage: dot.core === "#fce001" ? "var(--tp-gradient)" : undefined,
           boxShadow: `0 0 6px 2px ${dot.core}a6`,
           animation: `our-services-orbit-dot-core-blink ${ORBIT_DOT_BLINK_DURATION_S}s ease-in-out ${delay + 0.1}s infinite`,
         }}
@@ -364,7 +366,7 @@ function OrbitImage({
     return (
       <Link
         href={href}
-        className="pointer-events-auto transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fdb813]"
+        className="pointer-events-auto transition-opacity hover:opacity-90 tp-gradient-ring [--tp-ring-w:2px] focus-visible:outline-none focus-visible:tp-ring-visible"
         style={style}
         aria-label={alt}
       >
@@ -414,7 +416,7 @@ function ServicesOrbit(): React.ReactElement {
               <div
                 className="tp-loader-disc"
                 style={{
-                  backgroundImage: "linear-gradient(145deg, #FCE001 0%, #FDB813 100%)",
+                  backgroundImage: "var(--tp-gradient)",
                 }}
               >
                 <span className="tp-loader-gloss" aria-hidden />
@@ -481,7 +483,7 @@ function LearnMoreButton(): React.ReactElement {
       <span className="text-[14px] font-semibold leading-none text-white sm:text-[16px]">
         Learn More
       </span>
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-[#fce001] to-[#fdb813] text-[14px] font-bold leading-none text-[#0b0b0b] transition-transform group-hover:scale-105 sm:h-10 sm:w-10 sm:text-[15px]">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-tp-gradient text-[14px] font-bold leading-none text-[#0b0b0b] transition-transform group-hover:scale-105 sm:h-10 sm:w-10 sm:text-[15px]">
         →
       </span>
     </Link>

@@ -919,7 +919,7 @@ export default function RideLocationMap({
           type="button"
           onClick={handleRecenter}
           aria-label="Recenter map"
-          className="absolute bottom-4 right-4 z-[500] flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-[#0b0b0b] shadow-[0_8px_20px_rgba(11,11,11,0.18)] backdrop-blur-sm transition-transform hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fdb813]"
+          className="absolute bottom-4 right-4 z-[500] flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-[#0b0b0b] shadow-[0_8px_20px_rgba(11,11,11,0.18)] backdrop-blur-sm transition-transform hover:scale-105 active:scale-95 focus-visible:outline-none tp-gradient-ring [--tp-ring-w:2px] focus-visible:tp-ring-visible"
         >
           <LocateFixed className="h-5 w-5" />
         </button>

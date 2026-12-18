@@ -16,12 +16,6 @@ const SCENE = "/images/footer/stay-in-the-loop/bg-desktop-lg.webp";
 const GRADIENT_ID = "site-footer-newsletter-icon-gradient";
 const GRADIENT_STROKE = `url(#${GRADIENT_ID})`;
 
-const AVATARS = [
-  "/images/footer/stay-in-the-loop/avatar-1.png",
-  "/images/footer/stay-in-the-loop/avatar-2.png",
-  "/images/footer/stay-in-the-loop/avatar-3.png",
-] as const;
-
 const FEATURES = [
   {
     title: "Exclusive Offers",
@@ -117,7 +111,7 @@ export default function NewsletterSection() {
                 strokeWidth={2.4}
               >
                 <defs>
-                  <linearGradient id={GRADIENT_ID} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="24">
+                  <linearGradient id={GRADIENT_ID} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="0">
                     <stop offset="0%" stopColor="var(--brand-yellow-start)" />
                     <stop offset="100%" stopColor="var(--brand-yellow-end)" />
                   </linearGradient>
@@ -193,28 +187,6 @@ export default function NewsletterSection() {
               </p>
             ) : null}
 
-            <div className="sil__social">
-              <div className="sil__avatars" aria-hidden="true">
-                {AVATARS.map((src, index) => (
-                  <span
-                    key={src}
-                    className="sil__avatar"
-                    style={{ zIndex: AVATARS.length - index }}
-                  >
-                    <Image
-                      src={src}
-                      alt=""
-                      width={44}
-                      height={44}
-                      className="sil__avatar-img"
-                    />
-                  </span>
-                ))}
-              </div>
-              <p className="sil__social-text">
-                Join <strong>10,000+</strong> travelers already subscribed
-              </p>
-            </div>
           </div>
         </div>
       </div>

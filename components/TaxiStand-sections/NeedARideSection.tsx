@@ -41,7 +41,7 @@ function StoreButton({
       rel="noopener noreferrer"
       className="group inline-flex h-[46px] w-full min-w-0 items-center gap-2 rounded-full pl-1.5 pr-3 shadow-[0_10px_28px_rgba(252,224,1,0.28)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(252,224,1,0.4)] sm:gap-2.5 sm:pl-1.5 sm:pr-4 lg:h-[48px] lg:w-auto lg:pr-5"
       style={{
-        background: "linear-gradient(90deg, #FCE001 0%, #FDB813 100%)",
+        background: "var(--tp-gradient)",
       }}
     >
       <span className="flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-full bg-white transition-transform duration-300 group-hover:scale-105 lg:h-[34px] lg:w-[34px]">
@@ -111,7 +111,7 @@ function FloatChip({
       className={`nar-float flex w-[140px] items-center gap-2 rounded-full bg-white py-1.5 pl-1.5 pr-3 shadow-[0_16px_40px_rgba(0,0,0,0.35)] sm:w-[156px] lg:w-[180px] lg:gap-2.5 lg:py-1.5 lg:pl-1.5 lg:pr-3.5 ${className}`}
       style={{ animationDelay: delay }}
     >
-      <span className="flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] lg:h-[40px] lg:w-[40px]">
+      <span className="flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-full bg-tp-gradient lg:h-[40px] lg:w-[40px]">
         {icon}
       </span>
       <span className="min-w-0 flex-1 leading-tight">
@@ -181,10 +181,10 @@ export default function NeedARideSection() {
             {/* Badge */}
             <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-[#fce001]/80 px-3.5 py-1.5 lg:mb-3">
               <span className="relative flex h-[6px] w-[6px] items-center justify-center">
-                <span className="absolute h-[12px] w-[12px] rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813]/35 blur-[3px]" />
-                <span className="relative h-[6px] w-[6px] rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813]" />
+                <span className="absolute h-[12px] w-[12px] rounded-full bg-gradient-to-r from-[#FCE001] to-[#FDB813]/35 blur-[3px]" />
+                <span className="relative h-[6px] w-[6px] rounded-full bg-tp-gradient" />
               </span>
-              <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#fce001] lg:text-[10px]">
+              <span className="text-[9px] font-bold uppercase tracking-[0.2em] tp-gradient-text lg:text-[10px]">
                 Need a ride?
               </span>
             </div>
@@ -195,7 +195,7 @@ export default function NeedARideSection() {
                 Tap it,
               </span>
               <em
-                className="my-[2px] inline-block rounded-[7px] border border-[#fce001]/50 px-2 pb-0.5 text-[clamp(28px,7vw,34px)] bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent lg:my-[3px] lg:px-2.5 lg:text-[40px]"
+                className="my-[2px] inline-block rounded-[7px] border border-[#fce001]/50 px-2 pb-0.5 text-[clamp(28px,7vw,34px)] bg-tp-gradient bg-clip-text font-medium italic text-transparent lg:my-[3px] lg:px-2.5 lg:text-[40px]"
                 style={{ fontStyle: "italic" }}
               >
                 ride it,

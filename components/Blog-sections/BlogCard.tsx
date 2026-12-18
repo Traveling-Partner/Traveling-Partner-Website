@@ -67,7 +67,7 @@ function renderCardTitle(title: string): ReactNode {
     parts.push(
       <em
         key={`brand-${match.index}`}
-        className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent"
+        className="bg-tp-gradient bg-clip-text font-medium italic text-transparent"
       >
         {match[0]}
       </em>
@@ -162,7 +162,7 @@ export default function BlogCard({ blog, getImageSrc, priority = false }: BlogCa
             <div className="flex min-w-0 flex-wrap items-center gap-1.5">
               {categoryLabel ? (
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-[#eceae4] bg-white px-2.5 py-1">
-                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813]" />
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-tp-gradient" />
                   <span className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#0b0b0b] sm:text-[11px]">
                     {categoryLabel}
                   </span>
@@ -170,7 +170,7 @@ export default function BlogCard({ blog, getImageSrc, priority = false }: BlogCa
               ) : null}
               {blog.isFeatured ? (
                 <span className="inline-flex items-center rounded-full bg-[#0b0b0b] px-2.5 py-1">
-                  <span className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#FCE001] sm:text-[11px]">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.1em] tp-gradient-text sm:text-[11px]">
                     Featured
                   </span>
                 </span>

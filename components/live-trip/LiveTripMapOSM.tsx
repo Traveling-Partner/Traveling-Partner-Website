@@ -41,9 +41,9 @@ function carIconHtml(bearingDeg: number): string {
     `<div style="width:38px;height:38px;display:flex;align-items:center;justify-content:center;">` +
     `<div data-car-rotator="1" style="transform:rotate(${bearingDeg}deg);width:20px;height:34px;line-height:0;">` +
     `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="34" viewBox="0 0 20 34" style="display:block;filter:drop-shadow(0 2px 4px rgba(11,11,11,0.4));">` +
-    `<rect x="1.5" y="2" width="17" height="30" rx="6.5" fill="#0b0b0b" stroke="#fce001" stroke-width="2"/>` +
-    `<rect x="4.5" y="7" width="11" height="6" rx="2" fill="#fce001"/>` +
-    `<rect x="4.5" y="21" width="11" height="5" rx="2" fill="#fdb813" opacity="0.85"/>` +
+    `<rect x="1.5" y="2" width="17" height="30" rx="6.5" fill="#0b0b0b" stroke="url(#tp-gradient)" stroke-width="2"/>` +
+    `<rect x="4.5" y="7" width="11" height="6" rx="2" fill="url(#tp-gradient)"/>` +
+    `<rect x="4.5" y="21" width="11" height="5" rx="2" fill="url(#tp-gradient)" opacity="0.85"/>` +
     `</svg>` +
     `</div></div>`
   );
@@ -394,7 +394,7 @@ export default function LiveTripMapOSM({
           type="button"
           onClick={handleRecenter}
           aria-label="Recenter map on route"
-          className="absolute bottom-4 right-4 z-[500] flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-[#0b0b0b] shadow-[0_8px_20px_rgba(11,11,11,0.18)] backdrop-blur-sm transition-transform hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fdb813]"
+          className="absolute bottom-4 right-4 z-[500] flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-[#0b0b0b] shadow-[0_8px_20px_rgba(11,11,11,0.18)] backdrop-blur-sm transition-transform hover:scale-105 active:scale-95 focus-visible:outline-none tp-gradient-ring [--tp-ring-w:2px] focus-visible:tp-ring-visible"
         >
           <LocateFixed className="h-5 w-5" />
         </button>

@@ -288,7 +288,7 @@ function ServiceCard({
                 {service.title}
               </h3>
 
-              <p className="mt-1.5 bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-poppins text-[12px] font-medium italic leading-none text-transparent">
+              <p className="mt-1.5 bg-tp-gradient bg-clip-text font-poppins text-[12px] font-medium italic leading-none text-transparent">
                 {service.label}
               </p>
 
@@ -304,7 +304,7 @@ function ServiceCard({
 
               <span
                 data-card-el="cta"
-                className="mt-3.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#1c1c1c] text-white ring-1 ring-white/20 transition-all duration-300 group-hover:translate-x-1 group-hover:bg-gradient-to-b group-hover:from-[#FCE001] group-hover:to-[#FDB813] group-hover:text-black"
+                className="mt-3.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#1c1c1c] text-white ring-1 ring-white/20 transition-all duration-300 group-hover:translate-x-1 group-hover:bg-tp-gradient group-hover:text-black"
               >
                 <ArrowIcon />
               </span>
@@ -426,7 +426,7 @@ export default function ExploreOurServices({
 
           <h2 className="mb-4 font-poppins text-[clamp(34px,5vw,52px)] font-extrabold leading-[1.05] tracking-tight text-[#0b0b0b]">
             Explore Our{" "}
-            <span className="bg-gradient-to-b from-[#FCE001] to-[#FDB813] bg-clip-text font-medium italic text-transparent">Services.</span>
+            <span className="bg-tp-gradient bg-clip-text font-medium italic text-transparent">Services.</span>
           </h2>
 
           <p className="mx-auto max-w-[540px] text-[14px] leading-relaxed text-[#6b6a64] sm:text-[15px] sm:leading-[1.65] md:text-[16px]">

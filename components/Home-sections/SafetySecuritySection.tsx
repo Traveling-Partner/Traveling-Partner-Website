@@ -10,7 +10,7 @@ const ICON_SIZE = 40;
 const ICON_CLASS = "h-10 w-10 object-contain sm:h-11 sm:w-11";
 
 const accentItalicClass =
-  "font-poppins font-normal italic bg-gradient-to-b from-[#fce001] to-[#fdb813] bg-clip-text text-transparent";
+  "font-poppins font-normal italic bg-tp-gradient bg-clip-text text-transparent";
 
 function SafetyFeatureIcon({ src }: { src: string }): React.ReactElement {
   return (
@@ -161,7 +161,7 @@ function SafetyImageCard({
           aria-hidden="true"
         >
           <defs>
-            <linearGradient id={badgeId} x2="0%" y2="100%">
+            <linearGradient id={badgeId} x2="100%" y2="0%">
               <stop offset="0%" stopColor="var(--brand-yellow-start)" />
               <stop offset="100%" stopColor="var(--brand-yellow-end)" />
             </linearGradient>
@@ -207,7 +207,7 @@ function SafetyTextCard({
           aria-hidden
         >
           {isMobile ? (
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-b from-[#fce001] to-[#fdb813] shadow-[0_4px_14px_rgba(252,224,1,0.28)] ring-2 ring-white">
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-tp-gradient shadow-[0_4px_14px_rgba(252,224,1,0.28)] ring-2 ring-white">
               {item.icon}
             </span>
           ) : (
@@ -243,7 +243,7 @@ function SafetyTextCard({
         href={item.href}
         className={
           isMobile
-            ? "group mt-5 inline-flex w-full items-center justify-center gap-2 rounded-[100px] bg-gradient-to-b from-[#fce001] to-[#fdb813] px-5 py-3.5 font-poppins text-[14px] font-semibold text-[#0b0b0b] shadow-[0_6px_20px_rgba(252,224,1,0.28)] transition-all hover:shadow-[0_8px_26px_rgba(252,224,1,0.38)]"
+            ? "group mt-5 inline-flex w-full items-center justify-center gap-2 rounded-[100px] bg-tp-gradient px-5 py-3.5 font-poppins text-[14px] font-semibold text-[#0b0b0b] shadow-[0_6px_20px_rgba(252,224,1,0.28)] transition-all hover:shadow-[0_8px_26px_rgba(252,224,1,0.38)]"
             : "group mt-4 inline-flex w-fit shrink-0 items-center gap-1.5 font-poppins text-[12px] font-semibold text-[#0b0b0b] underline decoration-[#0b0b0b]/25 underline-offset-[5px] transition-colors hover:decoration-[#0b0b0b] lg:text-[13px]"
         }
       >

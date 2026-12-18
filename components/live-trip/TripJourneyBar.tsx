@@ -47,7 +47,7 @@ export default function TripJourneyBar({ trip, liveState }: TripJourneyBarProps)
 
           <div className="relative h-1.5 min-w-[120px] flex-1 rounded-full bg-[#f0efe9]">
             <div
-              className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-[#fce001] to-[#fdb813] transition-[width] duration-700 ease-linear"
+              className="absolute inset-y-0 left-0 rounded-full bg-tp-gradient transition-[width] duration-700 ease-linear"
               style={{ width: `${progressPct}%` }}
             />
             <div
@@ -55,7 +55,7 @@ export default function TripJourneyBar({ trip, liveState }: TripJourneyBarProps)
               style={{ left: `calc(${progressPct}% - 16px)` }}
               aria-hidden="true"
             >
-              <Car className="h-4 w-4 text-[#fce001]" />
+              <Car className="h-4 w-4 tp-gradient-icon" />
             </div>
           </div>
 

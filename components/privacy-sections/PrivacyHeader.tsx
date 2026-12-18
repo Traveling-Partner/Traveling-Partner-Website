@@ -28,7 +28,7 @@ export default function PrivacyHeader(): React.ReactElement {
           {/* Back Link */}
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-white/70 hover:text-[#FCE001] font-medium mb-12 transition-colors group"
+            className="inline-flex items-center gap-2 text-white/70 hover:tp-gradient-text font-medium mb-12 transition-colors group"
           >
             <ArrowLeft className="w-4 h-4 transform group-hover:-translate-x-1 transition-transform" />
             Back to Home
@@ -38,7 +38,7 @@ export default function PrivacyHeader(): React.ReactElement {
             {/* Left Content */}
             <div>
               {/* Badge */}
-              <div className="inline-flex items-center gap-2 bg-gradient-to-b from-[#FCE001] to-[#FDB813] px-4 py-2 rounded-full mb-6">
+              <div className="inline-flex items-center gap-2 bg-tp-gradient px-4 py-2 rounded-full mb-6">
                 <Shield className="w-4 h-4 text-[#1a1a1a]" />
                 <span className="text-[#1a1a1a] text-sm font-bold uppercase tracking-wider">
                   Legal
@@ -52,7 +52,7 @@ export default function PrivacyHeader(): React.ReactElement {
 
               {/* Gradient Subtitle */}
               <p className="text-[32px] lg:text-[48px] font-black leading-tight mb-6">
-                <span className="bg-gradient-to-b from-[#fce001] to-[#fdb813] bg-clip-text text-transparent">
+                <span className="bg-tp-gradient bg-clip-text text-transparent">
                   Traveling Partner
                 </span>
               </p>
@@ -72,15 +72,15 @@ export default function PrivacyHeader(): React.ReactElement {
               {/* Feature Pills */}
               <div className="flex flex-wrap gap-3">
                 <div className="flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full border border-white/20">
-                  <Lock className="w-4 h-4 text-[#FCE001]" />
+                  <Lock className="w-4 h-4 tp-gradient-icon" />
                   <span className="text-white text-sm font-medium">Data Protection</span>
                 </div>
                 <div className="flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full border border-white/20">
-                  <FileText className="w-4 h-4 text-[#FCE001]" />
+                  <FileText className="w-4 h-4 tp-gradient-icon" />
                   <span className="text-white text-sm font-medium">Transparent</span>
                 </div>
                 <div className="flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full border border-white/20">
-                  <CheckCircle className="w-4 h-4 text-[#FCE001]" />
+                  <CheckCircle className="w-4 h-4 tp-gradient-icon" />
                   <span className="text-white text-sm font-medium">GDPR Compliant</span>
                 </div>
               </div>
@@ -105,13 +105,13 @@ export default function PrivacyHeader(): React.ReactElement {
                     ].map((item, index) => (
                       <div key={index} className="flex items-center justify-between py-3 border-b border-white/10 last:border-0">
                         <span className="text-white/70">{item.label}</span>
-                        <span className="text-[#FCE001] font-semibold">{item.value}</span>
+                        <span className="tp-gradient-text font-semibold">{item.value}</span>
                       </div>
                     ))}
                   </div>
 
                   <div className="mt-6 p-4 bg-[#FCE001]/20 rounded-xl">
-                    <p className="text-[#FCE001] text-sm font-medium text-center">
+                    <p className="tp-gradient-text text-sm font-medium text-center">
                       Last Updated: January 2024
                     </p>
                   </div>
@@ -123,7 +123,7 @@ export default function PrivacyHeader(): React.ReactElement {
       </div>
 
       {/* Yellow Info Bar */}
-      <div className="w-full bg-gradient-to-r from-[#FCE001] to-[#FDB813] py-8">
+      <div className="w-full bg-tp-gradient py-8">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap justify-center lg:justify-between items-center gap-6">
             <div className="flex items-center gap-4">

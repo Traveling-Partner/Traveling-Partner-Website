@@ -33,7 +33,7 @@ export default function SearchEmptyState({
         }}
       />
       <div
-        className="pointer-events-none absolute -left-16 top-8 h-48 w-48 rounded-full bg-gradient-to-b from-[#FCE001]/50 to-[#FDB813]/10 blur-3xl"
+        className="pointer-events-none absolute -left-16 top-8 h-48 w-48 rounded-full bg-gradient-to-r from-[#FCE001]/50 to-[#FDB813]/10 blur-3xl"
         aria-hidden="true"
       />
       <div
@@ -43,7 +43,7 @@ export default function SearchEmptyState({
 
       <div className="relative z-10 mx-auto flex max-w-[560px] flex-col items-center px-6 py-14 text-center sm:px-12 sm:py-16 lg:py-[72px]">
         <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-[#0b0b0b] px-3.5 py-1.5">
-          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813]" />
+          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-tp-gradient" />
           <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-white sm:text-[11px]">
             No matches
           </span>
@@ -61,14 +61,14 @@ export default function SearchEmptyState({
 
         <h2 className="font-poppins text-[28px] font-extrabold leading-[1.12] tracking-tight text-[#0b0b0b] sm:text-[36px] lg:text-[40px]">
           No results{" "}
-          <span className="relative inline-block origin-center -rotate-[3deg] rounded-[10px] border-b-[4px] border-r-[4px] border-black bg-gradient-to-b from-[#FCE001] to-[#FDB813] px-3 py-0.5 shadow-[0_8px_24px_rgba(253,184,19,0.35)] sm:rounded-[12px] sm:px-3.5 sm:py-1">
+          <span className="relative inline-block origin-center -rotate-[3deg] rounded-[10px] border-b-[4px] border-r-[4px] border-black bg-tp-gradient px-3 py-0.5 shadow-[0_8px_24px_rgba(253,184,19,0.35)] sm:rounded-[12px] sm:px-3.5 sm:py-1">
             <em className="font-medium italic text-black">found.</em>
           </span>
         </h2>
 
         {searched ? (
           <div className="mt-5 inline-flex max-w-full items-center gap-2 rounded-full border border-[#0b0b0b]/10 bg-[#0b0b0b] px-4 py-2 shadow-[0_8px_20px_rgba(0,0,0,0.12)]">
-            <span className="shrink-0 text-[10px] font-bold uppercase tracking-[0.12em] text-[#FCE001]">
+            <span className="shrink-0 text-[10px] font-bold uppercase tracking-[0.12em] tp-gradient-text">
               Searched
             </span>
             <span className="h-3 w-px shrink-0 bg-white/20" aria-hidden="true" />
@@ -84,7 +84,7 @@ export default function SearchEmptyState({
 
         <Link
           href="/contact"
-          className="mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] px-6 py-3 text-[14px] font-bold text-[#0b0b0b] shadow-[0_10px_24px_rgba(253,184,19,0.35)] transition-transform duration-300 hover:scale-[1.03] sm:px-7 sm:py-3.5 sm:text-[15px]"
+          className="mt-8 inline-flex items-center gap-2 rounded-full bg-tp-gradient px-6 py-3 text-[14px] font-bold text-[#0b0b0b] shadow-[0_10px_24px_rgba(253,184,19,0.35)] transition-transform duration-300 hover:scale-[1.03] sm:px-7 sm:py-3.5 sm:text-[15px]"
         >
           Contact now
           <svg

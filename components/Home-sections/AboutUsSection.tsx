@@ -135,7 +135,7 @@ function CommunityInsightsButton({
 }
 
 const accentYellowClass =
-  "bg-gradient-to-b from-[#fce001] to-[#fdb813] bg-clip-text font-normal italic text-transparent";
+  "bg-tp-gradient bg-clip-text font-normal italic text-transparent";
 
 const ABOUT_BODY_P1 =
   "Getting around shouldn't be complicated. Some days it's the commute to work. Other times it's a flight to catch, or a parcel that has to move across town before evening. Traveling Partner was built for all of it.";
@@ -181,7 +181,7 @@ function LearnMoreButton(): React.ReactElement {
     <>
       <Link
         href="/about"
-        className="group relative hidden w-fit items-center justify-start overflow-hidden rounded-[100px] bg-gradient-to-b from-[#fce001] to-[#fdb813] font-poppins shadow-[0_5px_16px_rgba(252,224,1,0.2)] transition-all duration-300 hover:shadow-[0_6px_20px_rgba(252,224,1,0.28)] lg:inline-flex"
+        className="group relative hidden w-fit items-center justify-start overflow-hidden rounded-[100px] bg-tp-gradient font-poppins shadow-[0_5px_16px_rgba(252,224,1,0.2)] transition-all duration-300 hover:shadow-[0_6px_20px_rgba(252,224,1,0.28)] lg:inline-flex"
         style={{
           paddingLeft: scaleStoryCta(s.padLeft),
           paddingRight: scaleStoryCta(s.padRight),
@@ -210,7 +210,7 @@ function LearnMoreButton(): React.ReactElement {
 
       <Link
         href="/about"
-        className="group relative flex w-full items-center justify-between overflow-hidden rounded-[100px] bg-gradient-to-b from-[#fce001] to-[#fdb813] font-poppins shadow-[0_5px_16px_rgba(252,224,1,0.2)] transition-all duration-300 hover:shadow-[0_6px_20px_rgba(252,224,1,0.28)] lg:hidden"
+        className="group relative flex w-full items-center justify-between overflow-hidden rounded-[100px] bg-tp-gradient font-poppins shadow-[0_5px_16px_rgba(252,224,1,0.2)] transition-all duration-300 hover:shadow-[0_6px_20px_rgba(252,224,1,0.28)] lg:hidden"
         style={{
           paddingLeft: mobilePadX("left"),
           paddingRight: mobilePadX("right"),

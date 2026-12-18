@@ -50,12 +50,12 @@ export default function TalkToHumanSection() {
           className="overflow-hidden rounded-[28px] border border-[#0b0b0b]/10 px-5 py-8 sm:rounded-[32px] sm:px-8 sm:py-10 lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:items-center lg:gap-10 lg:px-10 lg:py-12 xl:grid-cols-[minmax(0,1fr)_380px] xl:gap-12"
           style={{
             backgroundImage:
-              "linear-gradient(135deg, #FCE001 0%, #FDB813 100%)",
+              "var(--tp-gradient)",
           }}
         >
           <div>
             <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#0b0b0b] px-3.5 py-1.5">
-              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813]" />
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-tp-gradient" />
               <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-white sm:text-[11px]">
                 Customer Support
               </span>

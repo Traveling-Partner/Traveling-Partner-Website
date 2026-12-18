@@ -44,7 +44,7 @@ function ShareIconButton({
     <>
       {!success && (
         <span
-          className="absolute left-1/2 top-0 h-12 w-12 -translate-x-1/2 rounded-full bg-gradient-to-b from-[#fce001] to-[#fdb813] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          className="absolute left-1/2 top-0 h-12 w-12 -translate-x-1/2 rounded-full bg-tp-gradient opacity-0 transition-opacity duration-300 group-hover:opacity-100"
           aria-hidden
         />
       )}
@@ -112,7 +112,7 @@ export default function ShareOptions({ url, sharedBy = "passenger" }: ShareOptio
         </ShareIconButton>
         {showNativeShare && (
           <ShareIconButton label="More" color="#fdb813" onClick={handleNativeShare}>
-            <MoreHorizontal className="h-5 w-5" />
+            <MoreHorizontal className="h-5 w-5 tp-gradient-icon group-hover:[stroke:currentColor]" />
           </ShareIconButton>
         )}
       </div>

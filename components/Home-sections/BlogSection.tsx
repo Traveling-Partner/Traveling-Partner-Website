@@ -6,13 +6,13 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 
 const accentClass =
-  "font-normal italic bg-gradient-to-b from-[#fce001] to-[#fdb813] bg-clip-text text-transparent";
+  "font-normal italic bg-tp-gradient bg-clip-text text-transparent";
 
 const BlogSlider = dynamic(() => import("../BlogSlider"), {
   ssr: false,
   loading: () => (
     <div className="flex justify-center items-center py-20">
-      <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#fce001]" />
+      <div className="animate-spin h-12 w-12 tp-gradient-spinner" />
     </div>
   ),
 });

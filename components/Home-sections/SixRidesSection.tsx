@@ -17,7 +17,7 @@ const DURATION_FAST = 0.24;
 const DURATION_SLOW = 0.4;
 
 const accentYellowClass =
-  "bg-gradient-to-b from-[#fce001] to-[#fdb813] bg-clip-text font-normal italic text-transparent";
+  "bg-tp-gradient bg-clip-text font-normal italic text-transparent";
 
 type RideItem = {
   id: string;
@@ -45,8 +45,8 @@ const RIDES: RideItem[] = [
       "Work, university, the airport, back home — book a taxi in seconds with verified drivers. Fares are set upfront, pickups are quick, and there's no surge pricing sneaking up on you at the worst time. Built for the daily commute.",
     boldPhrases: ["verified drivers", "no surge pricing"],
     features: ["Verified drivers", "Estimated Fares", "0% commission"],
-    icon: "/images/five-rides/icon-taxi.png",
-    panelIcon: "/images/five-rides/panel-taxi.png",
+    icon: "/images/register-icon-driver.webp",
+    panelIcon: "/images/register-icon-driver.webp",
     href: "/taxi-ride",
   },
   {
@@ -59,8 +59,8 @@ const RIDES: RideItem[] = [
     panelDescription:
       "Traveling the same direction as someone else? Split the cost. Pool Ride cuts down your travel expenses and keeps more cars off the road, a solid option for students, professionals, and anyone doing the same commute day after day.",
     features: ["Split fares", "Verified riders", "Eco-friendly"],
-    icon: "/images/five-rides/icon-pool.webp",
-    panelIcon: "/images/five-rides/panel-pool.png",
+    icon: "/images/five-rides/icon-pool-new.webp",
+    panelIcon: "/images/five-rides/icon-pool-new.webp",
     href: "/pool-ride",
   },
   {
@@ -74,8 +74,8 @@ const RIDES: RideItem[] = [
       "Documents, gifts, business orders, everyday errands, our delivery service handles it. Every parcel is tracked in real time from pickup to doorstep, with couriers you can actually trust.",
     boldPhrases: ["real time"],
     features: ["Same-day", "Live GPS", "Verified couriers"],
-    icon: "/images/five-rides/icon-delivery.webp",
-    panelIcon: "/images/five-rides/panel-delivery.png",
+    icon: "/images/five-rides/icon-delivery-bike.webp",
+    panelIcon: "/images/five-rides/icon-delivery-bike.webp",
     href: "/delivery",
   },
   {
@@ -88,8 +88,8 @@ const RIDES: RideItem[] = [
     panelDescription:
       "Running a retail store or managing enterprise operations, deliveries pile up fast and someone still has to sort them out. Our logistics solutions give you dedicated fleet support and delivery options built to keep pace as your business grows.",
     features: ["Volume pricing", "Account manager", "Live dashboard"],
-    icon: "/images/five-rides/icon-logistics.webp",
-    panelIcon: "/images/five-rides/panel-logistics.png",
+    icon: "/images/five-rides/icon-delivery-new.webp",
+    panelIcon: "/images/five-rides/icon-delivery-new.webp",
     href: "/logistic",
   },
   {
@@ -103,8 +103,8 @@ const RIDES: RideItem[] = [
       "Visiting family out of town, driving in for a business meeting, or heading off for a weekend getaway. Book a verified driver and travel on your own schedule, with flexible intercity ride options across Pakistan.",
     boldPhrases: ["verified driver", "intercity ride"],
     features: ["Pre-planned routes", "Group bookings", "Verified drivers"],
-    icon: "/images/five-rides/icon-trip.png",
-    panelIcon: "/images/five-rides/panel-trip.png",
+    icon: "/images/five-rides/icon-tourism-new.webp",
+    panelIcon: "/images/five-rides/icon-tourism-new.webp",
     href: "/tourism",
   },
 ];
@@ -139,7 +139,7 @@ function PlusIcon({ className = "" }: { className?: string }) {
       aria-hidden="true"
     >
       <defs>
-        <linearGradient id={gradientId} x2="0%" y2="100%">
+        <linearGradient id={gradientId} x2="100%" y2="0%">
           <stop offset="0%" stopColor="var(--brand-yellow-start)" />
           <stop offset="100%" stopColor="var(--brand-yellow-end)" />
         </linearGradient>
@@ -177,8 +177,8 @@ function PanelBackground() {
           id="five-rides-panel-grad"
           x1="0"
           y1="0"
-          x2="0"
-          y2="1"
+          x2="1"
+          y2="0"
         >
           <stop offset="0%" stopColor="#FCE001" />
           <stop offset="100%" stopColor="#FDB813" />
@@ -203,7 +203,7 @@ function PanelBackground() {
 function FeaturePill({ label }: { label: string }) {
   return (
     <span className="inline-flex w-fit max-w-full items-center gap-2 rounded-full bg-[#0b0b0b] px-3.5 py-2 text-[12px] font-semibold leading-none whitespace-nowrap text-white sm:px-4 sm:py-2.5 sm:text-[13px]">
-      <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] text-[#0b0b0b]">
+      <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-tp-gradient text-[#0b0b0b]">
         <CheckIcon className="h-2.5 w-2.5" />
       </span>
       {label}
@@ -234,7 +234,7 @@ function DetailPanel({
         aria-labelledby={`six-rides-tab-${ride.id}`}
         className="relative overflow-hidden lg:hidden"
       >
-        <div className="relative overflow-hidden bg-gradient-to-b from-[#FCE001] to-[#FDB813] px-5 pb-8 pt-5 sm:px-6 sm:pb-9 sm:pt-6">
+        <div className="relative overflow-hidden bg-tp-gradient px-5 pb-8 pt-5 sm:px-6 sm:pb-9 sm:pt-6">
           {/* Soft bottom wave into black — light, not the desktop B-curve */}
           <svg
             className="pointer-events-none absolute inset-x-0 bottom-0 h-10 w-full text-[#0b0b0b]"
@@ -314,7 +314,7 @@ function DetailPanel({
                     alt=""
                     width={56}
                     height={56}
-                    className="h-[72%] w-[72%] object-contain"
+                    className="h-[90%] w-[90%] object-contain"
                     unoptimized
                   />
                 </Link>
@@ -344,7 +344,7 @@ function DetailPanel({
               >
                 <span className="brand-gradient-text">Explore {ride.title}</span>
                 <span
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] text-[14px] font-bold text-[#0b0b0b]"
+                  className="flex h-8 w-8 items-center justify-center rounded-full bg-tp-gradient text-[14px] font-bold text-[#0b0b0b]"
                   aria-hidden
                 >
                   →
@@ -383,7 +383,7 @@ function DetailPanel({
                     alt=""
                     width={112}
                     height={112}
-                    className="h-[70%] w-[70%] object-contain"
+                    className="h-[90%] w-[90%] object-contain"
                     unoptimized
                   />
                 </Link>
@@ -415,7 +415,7 @@ function DetailPanel({
                   >
                     <span className="brand-gradient-text">Explore {panelRide.title}</span>
                     <span
-                      className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] text-[14px] font-bold text-[#0b0b0b] transition-transform group-hover:translate-x-0.5"
+                      className="flex h-8 w-8 items-center justify-center rounded-full bg-tp-gradient text-[14px] font-bold text-[#0b0b0b] transition-transform group-hover:translate-x-0.5"
                       aria-hidden
                     >
                       →
@@ -489,7 +489,7 @@ function MobileRideChips({
               onClick={() => onSelect(index)}
               className={`h-1.5 rounded-full transition-all ${
                 index === activeIndex
-                  ? "w-5 bg-gradient-to-b from-[#FCE001] to-[#FDB813]"
+                  ? "w-5 bg-tp-gradient"
                   : "w-1.5 bg-white/25"
               }`}
             />
@@ -533,7 +533,7 @@ function MobileRideChips({
               <div className="relative mb-3 flex items-center justify-between">
                 <span
                   className={`flex h-11 w-11 items-center justify-center overflow-hidden rounded-[13px] ${
-                    active ? "bg-gradient-to-b from-[#FCE001] to-[#FDB813]" : "bg-[#f4f1ea]"
+                    active ? "bg-tp-gradient" : "bg-[#f4f1ea]"
                   }`}
                 >
                   <Image
@@ -607,7 +607,7 @@ function RideListItem({
 
       {/* Rail glow dot */}
       <motion.span
-        className="absolute -left-[5px] top-1/2 z-[2] h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-gradient-to-b from-[#FCE001] to-[#FDB813] sm:-left-[6px]"
+        className="absolute -left-[5px] top-1/2 z-[2] h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-tp-gradient sm:-left-[6px]"
         initial={false}
         animate={{
           opacity: active ? 1 : 0,
@@ -679,7 +679,7 @@ function RideListItem({
           border: "1px solid transparent",
           background: active
             ? "var(--brand-yellow-gradient) border-box"
-            : "linear-gradient(#0b0b0b, #0b0b0b) padding-box, linear-gradient(to bottom, rgba(252,224,1,0.55), rgba(253,184,19,0.55)) border-box",
+            : "linear-gradient(#0b0b0b, #0b0b0b) padding-box, linear-gradient(90deg, rgba(252,224,1,0.55), rgba(253,184,19,0.55)) border-box",
           color: "#0b0b0b",
         }}
         transition={{ duration: DURATION, ease: EASE_IO }}
