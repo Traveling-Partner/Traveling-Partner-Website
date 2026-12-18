@@ -132,12 +132,6 @@ function PhoneCtaButton(): React.ReactElement {
 const TABS = ["General", "Drivers", "Business", "Partnership"] as const;
 type ContactTab = (typeof TABS)[number];
 
-const SOCIAL_AVATARS = [
-  { initials: "AM", className: "bg-tp-gradient text-[#0b0b0b]" },
-  { initials: "UA", className: "bg-[#4f8cff] text-white" },
-  { initials: "FS", className: "bg-[#22c55e] text-white" },
-];
-
 interface SubmissionStatus {
   type: "success" | "error" | null;
   message: string;
@@ -412,23 +406,6 @@ export default function ContactUsForm(): React.ReactElement {
                     );
                   })}
                 </div>
-              </div>
-
-              {/* Social proof */}
-              <div className="mt-3 flex items-center gap-2.5 rounded-[12px] bg-[#f5f0e6] px-3 py-2.5 sm:mt-3.5 sm:gap-3 sm:px-3.5 sm:py-3">
-                <div className="flex shrink-0 items-center">
-                  {SOCIAL_AVATARS.map((avatar, index) => (
-                    <span
-                      key={avatar.initials}
-                      className={`flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#f5f0e6] font-poppins text-[9px] font-bold sm:h-8 sm:w-8 sm:text-[10px] ${avatar.className} ${index > 0 ? "-ml-2" : ""}`}
-                    >
-                      {avatar.initials}
-                    </span>
-                  ))}
-                </div>
-                <p className="font-poppins text-[11px] leading-snug text-[#0b0b0b] sm:text-[12px]">
-                  <span className="font-bold">+10K people</span> have already reached out to us
-                </p>
               </div>
 
               <form

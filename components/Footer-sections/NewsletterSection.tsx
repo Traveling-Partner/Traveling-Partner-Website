@@ -16,12 +16,6 @@ const SCENE = "/images/footer/stay-in-the-loop/bg-desktop-lg.webp";
 const GRADIENT_ID = "site-footer-newsletter-icon-gradient";
 const GRADIENT_STROKE = `url(#${GRADIENT_ID})`;
 
-const AVATARS = [
-  "/images/footer/stay-in-the-loop/avatar-1.png",
-  "/images/footer/stay-in-the-loop/avatar-2.png",
-  "/images/footer/stay-in-the-loop/avatar-3.png",
-] as const;
-
 const FEATURES = [
   {
     title: "Exclusive Offers",
@@ -193,28 +187,6 @@ export default function NewsletterSection() {
               </p>
             ) : null}
 
-            <div className="sil__social">
-              <div className="sil__avatars" aria-hidden="true">
-                {AVATARS.map((src, index) => (
-                  <span
-                    key={src}
-                    className="sil__avatar"
-                    style={{ zIndex: AVATARS.length - index }}
-                  >
-                    <Image
-                      src={src}
-                      alt=""
-                      width={44}
-                      height={44}
-                      className="sil__avatar-img"
-                    />
-                  </span>
-                ))}
-              </div>
-              <p className="sil__social-text">
-                Join <strong>10,000+</strong> travelers already subscribed
-              </p>
-            </div>
           </div>
         </div>
       </div>

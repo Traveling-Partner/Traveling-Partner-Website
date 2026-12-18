@@ -165,7 +165,7 @@ export default function GetTheAppSection() {
                 Need Help?
               </span>
               <em
-                className="mt-0.5 block text-[34px] bg-tp-gradient bg-clip-text font-medium italic text-transparent sm:text-[36px]"
+                className="mt-0.5 block w-fit text-[34px] bg-tp-gradient bg-clip-text font-medium italic text-transparent sm:text-[36px]"
                 style={{ fontStyle: "italic" }}
               >
                 Get in touch.
@@ -232,7 +232,7 @@ export default function GetTheAppSection() {
                 Need Help?
               </span>
               <em
-                className="mt-0.5 block text-[40px] bg-tp-gradient bg-clip-text font-medium italic text-transparent xl:text-[46px]"
+                className="mt-0.5 block w-fit text-[40px] bg-tp-gradient bg-clip-text font-medium italic text-transparent xl:text-[46px]"
                 style={{ fontStyle: "italic" }}
               >
                 Get in touch.

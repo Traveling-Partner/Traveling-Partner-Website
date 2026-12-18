@@ -204,7 +204,7 @@ export default function AboutHero() {
 
             {/* Floating: Services */}
             <div className="about-float absolute -left-3 -top-2 z-10 rounded-2xl bg-white px-4 py-3 shadow-[0_12px_32px_rgba(0,0,0,0.10)] sm:-left-4 sm:-top-3 sm:px-5 sm:py-3.5 lg:-left-5 lg:-top-4">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] tp-gradient-text sm:text-[11px]">
+              <p className="w-fit text-[10px] font-semibold uppercase tracking-[0.12em] tp-gradient-text sm:text-[11px]">
                 Services
               </p>
               <p className="text-2xl font-extrabold leading-none text-[#0b0b0b] sm:text-3xl">
@@ -217,7 +217,7 @@ export default function AboutHero() {
               className="about-float absolute -right-1 bottom-[6%] z-10 rounded-2xl bg-white px-4 py-3 shadow-[0_12px_32px_rgba(0,0,0,0.10)] sm:bottom-[8%] sm:right-0 sm:px-5 sm:py-3.5"
               style={{ animationDelay: "1.2s" }}
             >
-              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] tp-gradient-text sm:text-[11px]">
+              <p className="w-fit text-[10px] font-semibold uppercase tracking-[0.12em] tp-gradient-text sm:text-[11px]">
                 Zero Commission
               </p>
               <p className="text-2xl font-extrabold leading-none text-[#0b0b0b] sm:text-3xl">

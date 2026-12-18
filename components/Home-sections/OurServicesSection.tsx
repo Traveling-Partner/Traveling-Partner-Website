@@ -104,7 +104,7 @@ const LOGISTICS_IMG_STYLE: React.CSSProperties = {
 const SERVICE_NODES: ServiceNode[] = [
   {
     label: "Daily Rides",
-    image: "/images/our-services/daily-rides.png",
+    image: "/images/our-services/daily-rides-v2.png",
     href: "/taxi-ride",
     x: 204.19580078125,
     y: -151.97842407226562,
@@ -113,7 +113,7 @@ const SERVICE_NODES: ServiceNode[] = [
   },
   {
     label: "Pool Ride",
-    image: "/images/our-services/pool-ride.png",
+    image: "/images/our-services/pool-ride-v2.png",
     href: "/pool-ride",
     imgStyle: POOL_RIDE_IMG_STYLE,
     x: 541.50537109375,
@@ -123,7 +123,7 @@ const SERVICE_NODES: ServiceNode[] = [
   },
   {
     label: "Delivery",
-    image: "/images/our-services/delivery.png",
+    image: "/images/our-services/delivery-v2.png",
     href: "/delivery",
     imgStyle: DELIVERY_IMG_STYLE,
     x: 576.8797607421875,
@@ -133,7 +133,7 @@ const SERVICE_NODES: ServiceNode[] = [
   },
   {
     label: "Logistics",
-    image: "/images/our-services/logistics.png",
+    image: "/images/our-services/logistics-v2.png",
     href: "/logistic",
     imgStyle: LOGISTICS_IMG_STYLE,
     x: 213.24339294433594,
@@ -143,7 +143,7 @@ const SERVICE_NODES: ServiceNode[] = [
   },
   {
     label: "Tourism",
-    image: "/images/our-services/trip.png",
+    image: "/images/our-services/trip-v2.png",
     href: "/tourism",
     imgStyle: TRIP_IMG_STYLE,
     x: -137.86953735351562,

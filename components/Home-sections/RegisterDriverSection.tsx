@@ -55,7 +55,8 @@ const BTN_PAD_X = btnCqh(23.77);
 const BTN_PAD_BOTTOM = btnCqh(23.77);
 const BTN_GAP = btnCqh(23.77);
 const BTN_TILE = btnCqh(64.53);
-const BTN_ICON = btnCqh(32);
+/** Card illustrations are detailed, so they fill most of the tile. */
+const BTN_CARD_ICON = btnCqh(58);
 const BTN_DOT = btnCqh(24);
 const BTN_EYEBROW = btnCqh(17);
 const BTN_TITLE = btnCqh(20);
@@ -85,7 +86,7 @@ function RegisterHeadline(): React.ReactElement {
         <span className={`block overflow-visible whitespace-nowrap ${headlineBase} font-bold not-italic text-white`}>
           Drive with us.
         </span>
-        <span className={`block overflow-visible whitespace-nowrap ${accentClass}`}>
+        <span className={`mx-auto block w-fit overflow-visible whitespace-nowrap ${accentClass}`}>
           Partner with us.
         </span>
       </h2>
@@ -149,12 +150,12 @@ function RegisterCardIcon({ variant }: { variant: "driver" | "partner" }): React
   const isDriver = variant === "driver";
   return (
     <Image
-      src={isDriver ? "/images/register-icon-car.png" : "/images/register-icon-building.png"}
+      src={isDriver ? "/images/register-icon-driver.webp" : "/images/register-icon-partner.webp"}
       alt=""
-      width={40}
-      height={40}
+      width={192}
+      height={isDriver ? 170 : 178}
       className="object-contain"
-      style={{ width: BTN_ICON, height: BTN_ICON }}
+      style={{ width: BTN_CARD_ICON, height: BTN_CARD_ICON }}
       aria-hidden
     />
   );
@@ -198,8 +199,6 @@ function RegisterCard({
   title: string;
   variant: "driver" | "partner";
 }): React.ReactElement {
-  const isDriver = variant === "driver";
-
   return (
     <Link
       href={href}
@@ -221,9 +220,7 @@ function RegisterCard({
           width: BTN_TILE,
           height: BTN_TILE,
           borderRadius: BTN_TILE_RADIUS,
-          background: isDriver
-            ? "var(--tp-gradient)"
-            : "#0b0b0b",
+          background: "var(--tp-gradient)",
         }}
       >
         <RegisterCardIcon variant={variant} />

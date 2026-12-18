@@ -77,7 +77,7 @@ function HeroHeadline({
       style={{ fontSize: size === "tablet" ? tabletSize : mobileSize }}
       aria-hidden="true"
     >
-      <span className="block tp-gradient-text">One App,</span>
+      <span className={`block w-fit tp-gradient-text ${align === "center" ? "mx-auto" : ""}`}>One App,</span>
       <span className="block text-[#0b0b0b]">Every way</span>
       <span className="block text-[#0b0b0b]">to move.</span>
     </p>
@@ -250,7 +250,7 @@ export default function HeroSection(): React.ReactElement {
                 letterSpacing: "-4.68px",
               }}
             >
-              <span className="block whitespace-nowrap tp-gradient-text">One App,</span>
+              <span className="block w-fit whitespace-nowrap tp-gradient-text">One App,</span>
             </p>
 
             <p

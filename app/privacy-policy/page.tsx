@@ -174,7 +174,7 @@ export default function PrivacyPolicyPage() {
       className="rounded-[28px] border border-[#eceae4] bg-white p-5 shadow-[0_6px_22px_rgba(0,0,0,0.05)] sm:rounded-[32px] sm:p-6"
       aria-label="On this page"
     >
-      <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.16em] brand-gradient-text sm:text-[12px]">
+      <p className="mb-4 w-fit text-[11px] font-bold uppercase tracking-[0.16em] brand-gradient-text sm:text-[12px]">
         On this page
       </p>
 

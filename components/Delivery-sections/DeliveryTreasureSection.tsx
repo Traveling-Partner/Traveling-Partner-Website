@@ -143,7 +143,7 @@ export default function DeliveryTreasureSection() {
             {/* Safe Delivery — bottom-right, slightly outside the image */}
             <div className="absolute bottom-3 right-3 z-20 flex items-center gap-2.5 rounded-[18px] bg-white px-3 py-2.5 shadow-[0_10px_28px_rgba(0,0,0,0.14)] sm:-bottom-4 sm:-right-4 sm:px-3.5 sm:py-3">
               <Image
-                src="/images/delivery/treasure/icon-box.png"
+                src="/images/delivery/treasure/icon-box-gradient.png"
                 alt=""
                 width={42}
                 height={42}
@@ -299,7 +299,7 @@ export default function DeliveryTreasureSection() {
                   "/images/delivery/treasure/avatar-1.png",
                   "/images/delivery/treasure/avatar-2.png",
                   "/images/delivery/treasure/avatar-3.png",
-                  "/images/delivery/treasure/avatar-plus.png",
+                  "/images/delivery/treasure/avatar-plus-gradient.png",
                 ].map((src, i) => (
                   <div
                     key={src}

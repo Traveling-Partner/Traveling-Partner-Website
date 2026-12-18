@@ -199,26 +199,15 @@ export default function LogisticsHero() {
                 className="object-contain object-center drop-shadow-[0_28px_40px_rgba(0,0,0,0.18)]"
               />
 
-              {/* Glow intersection dot — center column join */}
-              <div className="pointer-events-none absolute -left-2 top-[54%] z-[5] hidden h-14 w-12 -translate-x-1/2 translate-y-[3px] lg:block xl:-left-1">
-                <Image
-                  src="/images/taxi-stand/glow-dot.png"
-                  alt=""
-                  fill
-                  sizes="80px"
-                  className="object-contain"
-                  aria-hidden="true"
-                />
-              </div>
             </div>
 
             {/* Floating: Benefits */}
             <div className="logistics-float absolute left-1 top-[4%] z-10 rounded-2xl bg-white px-3 py-2.5 shadow-[0_12px_32px_rgba(0,0,0,0.10)] sm:left-[2%] sm:top-[6%] sm:px-5 sm:py-3.5">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] tp-gradient-text sm:text-[11px]">
+              <p className="w-fit text-[10px] font-semibold uppercase tracking-[0.12em] tp-gradient-text sm:text-[11px]">
                 Benefits
               </p>
-              <p className="text-2xl font-extrabold leading-none text-[#0b0b0b] sm:text-3xl">
-                6<span className="tp-gradient-text">+</span>
+              <p className="w-fit text-2xl font-extrabold leading-none tp-gradient-text sm:text-3xl">
+                6+
               </p>
             </div>
 
@@ -227,13 +216,11 @@ export default function LogisticsHero() {
               className="logistics-float absolute bottom-[2%] right-1 z-10 rounded-2xl bg-white px-3 py-2.5 shadow-[0_12px_32px_rgba(0,0,0,0.10)] sm:bottom-[3%] sm:right-[2%] sm:px-5 sm:py-3.5"
               style={{ animationDelay: "1.2s" }}
             >
-              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] tp-gradient-text sm:text-[11px]">
+              <p className="w-fit text-[10px] font-semibold uppercase tracking-[0.12em] tp-gradient-text sm:text-[11px]">
                 Service Uptime
               </p>
-              <p className="text-2xl font-extrabold leading-none text-[#0b0b0b] sm:text-3xl">
-                24
-                <span className="tp-gradient-text">/</span>
-                <span className="tp-gradient-text">7</span>
+              <p className="w-fit text-2xl font-extrabold leading-none tp-gradient-text sm:text-3xl">
+                24/7
               </p>
             </div>
           </div>

@@ -180,7 +180,7 @@ export default function BenefitsSection() {
                 transition={{ duration: 0.4, delay: 0.35 }}
                 className="absolute -bottom-3 right-4 z-20 rounded-2xl bg-white px-5 py-3 shadow-[0_12px_32px_rgba(0,0,0,0.22)] sm:-bottom-4 sm:right-6 sm:px-6 sm:py-3.5"
               >
-                <p className="text-[28px] font-black leading-none tp-gradient-text sm:text-[32px]">
+                <p className="w-fit text-[28px] font-black leading-none tp-gradient-text sm:text-[32px]">
                   0%
                 </p>
                 <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.14em] text-black sm:text-[11px]">

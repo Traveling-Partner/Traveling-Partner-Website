@@ -263,7 +263,7 @@ function ContactInfoCard({
         {icon}
       </span>
       <span className="min-w-0 flex-1 text-left">
-        <span className="block text-[10px] font-bold uppercase tracking-[0.16em] tp-gradient-text">
+        <span className="block w-fit text-[10px] font-bold uppercase tracking-[0.16em] tp-gradient-text">
           {label}
         </span>
         <span className={"mt-0.5 block text-[13px] font-semibold text-white sm:text-[14px] " + (isHttp ? "break-words" : "truncate")}>
@@ -501,7 +501,7 @@ export default function ContactFormSection() {
             </div>
 
             <div className="mt-6 max-w-md border-t border-white/10 pt-5 sm:mt-7">
-              <p className="mb-2.5 text-[10px] font-bold uppercase tracking-[0.16em] tp-gradient-text">
+              <p className="w-fit mb-2.5 text-[10px] font-bold uppercase tracking-[0.16em] tp-gradient-text">
                 Follow Us
               </p>
               <div className="flex flex-wrap gap-2">

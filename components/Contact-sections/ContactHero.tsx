@@ -55,7 +55,7 @@ function PhoneIcon({ className = "" }: { className?: string }) {
 function PlusSep() {
   return (
     <span
-      className="hidden shrink-0 select-none px-1 text-[15px] font-bold leading-none tp-gradient-text sm:inline sm:px-2 md:px-3"
+      className="mx-1 hidden shrink-0 select-none text-[15px] font-bold leading-none tp-gradient-text sm:mx-2 sm:inline md:mx-3"
       aria-hidden="true"
     >
       +

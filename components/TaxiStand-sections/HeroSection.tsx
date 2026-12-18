@@ -115,7 +115,7 @@ export default function HeroSection() {
 
             <div className="relative aspect-[602/415] w-full">
               <Image
-                src="/images/taxi-stand/taxi-hero-car-v3.png"
+                src="/images/taxi-stand/taxi-hero-car-v4.png"
                 alt="Traveling Partner taxi"
                 fill
                 priority
@@ -138,7 +138,7 @@ export default function HeroSection() {
 
             {/* Floating: Available in All Cities */}
             <div className="taxi-float absolute left-1 top-[8%] z-10 rounded-2xl bg-white px-3 py-2.5 shadow-[0_12px_32px_rgba(0,0,0,0.10)] sm:left-[2%] sm:top-[10%] sm:px-5 sm:py-3.5">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] tp-gradient-text sm:text-[11px]">
+              <p className="w-fit text-[10px] font-semibold uppercase tracking-[0.12em] tp-gradient-text sm:text-[11px]">
                 Available in
               </p>
               <p className="text-lg font-extrabold leading-tight text-[#0b0b0b] sm:text-xl">

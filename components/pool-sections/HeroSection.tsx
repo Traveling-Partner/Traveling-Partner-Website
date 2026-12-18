@@ -113,7 +113,7 @@ export default function HeroSection() {
           </h1>
 
           <p
-            className="pool-hero-fade mb-5 text-[13px] font-bold uppercase tracking-[0.18em] tp-gradient-text sm:text-sm sm:tracking-[0.22em]"
+            className="pool-hero-fade mb-5 w-fit text-[13px] font-bold uppercase tracking-[0.18em] tp-gradient-text sm:text-sm sm:tracking-[0.22em]"
             style={{ animationDelay: "140ms" }}
           >
             Ride together. Spend less.
@@ -183,7 +183,7 @@ export default function HeroSection() {
 
             <div className="relative aspect-[612/408] w-full">
               <Image
-                src="/images/pool-ride/pool-hero-car.png"
+                src="/images/pool-ride/pool-hero-minibus.webp"
                 alt="Traveling Partner pool ride car"
                 fill
                 priority
@@ -194,7 +194,7 @@ export default function HeroSection() {
 
             {/* Floating: SHARE / Your / Ride — matches Figma stacked card */}
             <div className="pool-float absolute left-1 top-[4%] z-10 min-w-0 rounded-2xl bg-white px-3 py-2.5 shadow-[0_12px_32px_rgba(0,0,0,0.10)] sm:left-[2%] sm:top-[6%] sm:min-w-[132px] sm:px-5 sm:py-3.5">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] tp-gradient-text sm:text-[11px]">
+              <p className="w-fit text-[10px] font-semibold uppercase tracking-[0.14em] tp-gradient-text sm:text-[11px]">
                 Share
               </p>
               <p className="text-lg font-extrabold leading-[1.05] text-[#0b0b0b] sm:text-xl">

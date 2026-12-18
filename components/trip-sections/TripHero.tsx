@@ -132,7 +132,7 @@ export default function TripHero() {
           </h1>
 
           <p
-            className="trip-hero-fade mb-5 text-[13px] font-bold uppercase tracking-[0.14em] tp-gradient-text sm:text-sm sm:tracking-[0.18em]"
+            className="trip-hero-fade mb-5 w-fit text-[13px] font-bold uppercase tracking-[0.14em] tp-gradient-text sm:text-sm sm:tracking-[0.18em]"
             style={{ animationDelay: "140ms" }}
           >
             Travel farther. Travel easier.
@@ -203,7 +203,7 @@ export default function TripHero() {
 
             <div className="relative aspect-square w-full sm:aspect-[5/4]">
               <Image
-                src="/images/trip/hero-suv.png"
+                src="/images/trip/hero-suv-yellow.webp"
                 alt="Traveling Partner trip SUV"
                 fill
                 priority
@@ -214,11 +214,11 @@ export default function TripHero() {
 
             {/* Floating: Trusted Travelers */}
             <div className="trip-float absolute left-0 top-[8%] z-10 rounded-2xl bg-white px-4 py-3 shadow-[0_12px_32px_rgba(0,0,0,0.10)] sm:left-[2%] sm:top-[10%] sm:px-5 sm:py-3.5">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] tp-gradient-text sm:text-[11px]">
+              <p className="w-fit text-[10px] font-semibold uppercase tracking-[0.12em] tp-gradient-text sm:text-[11px]">
                 Trusted Travelers
               </p>
-              <p className="text-2xl font-extrabold leading-none text-[#0b0b0b] sm:text-3xl">
-                10K<span className="tp-gradient-text">+</span>
+              <p className="w-fit text-2xl font-extrabold leading-none tp-gradient-text sm:text-3xl">
+                10K+
               </p>
             </div>
 
@@ -227,13 +227,11 @@ export default function TripHero() {
               className="trip-float absolute bottom-[8%] right-0 z-10 rounded-2xl bg-white px-4 py-3 shadow-[0_12px_32px_rgba(0,0,0,0.10)] sm:bottom-[10%] sm:right-[2%] sm:px-5 sm:py-3.5"
               style={{ animationDelay: "1.2s" }}
             >
-              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] tp-gradient-text sm:text-[11px]">
+              <p className="w-fit text-[10px] font-semibold uppercase tracking-[0.12em] tp-gradient-text sm:text-[11px]">
                 Service Uptime
               </p>
-              <p className="text-2xl font-extrabold leading-none text-[#0b0b0b] sm:text-3xl">
-                24
-                <span className="tp-gradient-text">/</span>
-                <span className="tp-gradient-text">7</span>
+              <p className="w-fit text-2xl font-extrabold leading-none tp-gradient-text sm:text-3xl">
+                24/7
               </p>
             </div>
           </div>

@@ -409,7 +409,7 @@ export default function NotFoundPage() {
           </span>
         </h1>
 
-        <p ref={tagRef} className="mb-2 text-[13px] font-bold uppercase tracking-[0.14em] tp-gradient-text sm:text-sm sm:tracking-[0.18em]">
+        <p ref={tagRef} className="w-fit mb-2 text-[13px] font-bold uppercase tracking-[0.14em] tp-gradient-text sm:text-sm sm:tracking-[0.18em]">
           Wrong turn. Right company.
         </p>
 

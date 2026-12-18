@@ -45,8 +45,8 @@ const RIDES: RideItem[] = [
       "Work, university, the airport, back home — book a taxi in seconds with verified drivers. Fares are set upfront, pickups are quick, and there's no surge pricing sneaking up on you at the worst time. Built for the daily commute.",
     boldPhrases: ["verified drivers", "no surge pricing"],
     features: ["Verified drivers", "Estimated Fares", "0% commission"],
-    icon: "/images/five-rides/icon-taxi.png",
-    panelIcon: "/images/five-rides/panel-taxi.png",
+    icon: "/images/five-rides/icon-pool-new.webp",
+    panelIcon: "/images/five-rides/icon-pool-new.webp",
     href: "/taxi-ride",
   },
   {
@@ -59,8 +59,8 @@ const RIDES: RideItem[] = [
     panelDescription:
       "Traveling the same direction as someone else? Split the cost. Pool Ride cuts down your travel expenses and keeps more cars off the road, a solid option for students, professionals, and anyone doing the same commute day after day.",
     features: ["Split fares", "Verified riders", "Eco-friendly"],
-    icon: "/images/five-rides/icon-pool.webp",
-    panelIcon: "/images/five-rides/panel-pool.png",
+    icon: "/images/five-rides/icon-pool-container.webp",
+    panelIcon: "/images/five-rides/icon-pool-container.webp",
     href: "/pool-ride",
   },
   {
@@ -74,8 +74,8 @@ const RIDES: RideItem[] = [
       "Documents, gifts, business orders, everyday errands, our delivery service handles it. Every parcel is tracked in real time from pickup to doorstep, with couriers you can actually trust.",
     boldPhrases: ["real time"],
     features: ["Same-day", "Live GPS", "Verified couriers"],
-    icon: "/images/five-rides/icon-delivery.webp",
-    panelIcon: "/images/five-rides/panel-delivery.png",
+    icon: "/images/five-rides/icon-delivery-bike.webp",
+    panelIcon: "/images/five-rides/icon-delivery-bike.webp",
     href: "/delivery",
   },
   {
@@ -88,8 +88,8 @@ const RIDES: RideItem[] = [
     panelDescription:
       "Running a retail store or managing enterprise operations, deliveries pile up fast and someone still has to sort them out. Our logistics solutions give you dedicated fleet support and delivery options built to keep pace as your business grows.",
     features: ["Volume pricing", "Account manager", "Live dashboard"],
-    icon: "/images/five-rides/icon-logistics.webp",
-    panelIcon: "/images/five-rides/panel-logistics.png",
+    icon: "/images/five-rides/icon-delivery-new.webp",
+    panelIcon: "/images/five-rides/icon-delivery-new.webp",
     href: "/logistic",
   },
   {
@@ -103,8 +103,8 @@ const RIDES: RideItem[] = [
       "Visiting family out of town, driving in for a business meeting, or heading off for a weekend getaway. Book a verified driver and travel on your own schedule, with flexible intercity ride options across Pakistan.",
     boldPhrases: ["verified driver", "intercity ride"],
     features: ["Pre-planned routes", "Group bookings", "Verified drivers"],
-    icon: "/images/five-rides/icon-trip.png",
-    panelIcon: "/images/five-rides/panel-trip.png",
+    icon: "/images/five-rides/icon-tourism-new.webp",
+    panelIcon: "/images/five-rides/icon-tourism-new.webp",
     href: "/tourism",
   },
 ];
@@ -314,7 +314,7 @@ function DetailPanel({
                     alt=""
                     width={56}
                     height={56}
-                    className="h-[72%] w-[72%] object-contain"
+                    className="h-[90%] w-[90%] object-contain"
                     unoptimized
                   />
                 </Link>
@@ -383,7 +383,7 @@ function DetailPanel({
                     alt=""
                     width={112}
                     height={112}
-                    className="h-[70%] w-[70%] object-contain"
+                    className="h-[90%] w-[90%] object-contain"
                     unoptimized
                   />
                 </Link>
@@ -555,7 +555,7 @@ function MobileRideChips({
               </div>
 
               <span
-                className={`relative font-poppins text-[14px] font-bold leading-tight ${
+                className={`relative w-fit font-poppins text-[14px] font-bold leading-tight ${
                   active ? "brand-gradient-text" : "text-white"
                 }`}
               >
@@ -651,12 +651,12 @@ function RideListItem({
 
       <span className="relative z-[1] min-w-0 flex-1">
         <motion.span
-          className={`block font-poppins text-[15px] font-bold leading-tight sm:text-[16px] ${active ? "brand-gradient-text" : "text-white"}`}
+          className={`block w-fit font-poppins text-[15px] font-bold leading-tight sm:text-[16px] ${active ? "brand-gradient-text" : "text-white"}`}
         >
           {ride.title}
         </motion.span>
         <motion.span
-          className={`mt-0.5 block line-clamp-2 font-poppins text-[12px] font-medium italic leading-snug brand-gradient-text sm:text-[13px] ${active ? "opacity-80" : ""}`}
+          className={`mt-0.5 block w-fit line-clamp-2 font-poppins text-[12px] font-medium italic leading-snug brand-gradient-text sm:text-[13px] ${active ? "opacity-80" : ""}`}
           title={ride.subtitle}
         >
           {ride.subtitle}
@@ -772,7 +772,7 @@ export default function SixRidesSection(): React.ReactElement {
               Your Move.
             </span>
             <span
-              className={`block text-[clamp(36px,4.167vw,80px)] leading-[clamp(36px,4.167vw,80px)] ${accentYellowClass}`}
+              className={`mx-auto block w-fit text-[clamp(36px,4.167vw,80px)] leading-[clamp(36px,4.167vw,80px)] ${accentYellowClass}`}
             >
               Your Way.
             </span>

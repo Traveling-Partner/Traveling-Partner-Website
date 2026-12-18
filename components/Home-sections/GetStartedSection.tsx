@@ -86,7 +86,7 @@ export default function GetStartedSection(): React.ReactElement {
             <span className="block font-bold text-white">
               Get started in <span className={accentClass}>three</span>
             </span>
-            <span className={`block ${accentClass}`}>minutes.</span>
+            <span className={`mx-auto block w-fit ${accentClass}`}>minutes.</span>
           </h2>
           <p className="mx-auto mt-5 max-w-[640px] font-poppins text-[13px] font-normal leading-[1.6] text-white sm:text-[14px] lg:mt-6 lg:text-[15px] lg:leading-[1.65]">
             Getting on the road with a Traveling Partner doesn&apos;t take much. Sign
