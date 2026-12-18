@@ -194,7 +194,7 @@ export default function Navigation() {
     isActive(href) ? ("page" as const) : undefined;
 
   const navLinkClass = (href: string) =>
-    `relative border border-transparent text-black transition-all duration-200 tp-gradient-ring hover:tp-ring-visible focus-visible:outline-none focus-visible:tp-ring-visible hover:bg-[rgba(11,11,11,0.07)] ${
+    `relative border border-transparent text-black transition-all duration-200 tp-gradient-ring hover:tp-ring-visible focus-visible:outline-none focus-visible:tp-ring-visible focus-visible:[--tp-ring-w:2px] hover:bg-[rgba(11,11,11,0.07)] ${
       isActive(href) ? "bg-[rgba(11,11,11,0.07)]" : ""
     }`;
 
@@ -255,7 +255,7 @@ export default function Navigation() {
         >
           <Link
             href="/"
-            className="relative inline-flex h-[44px] w-[74px] shrink-0 items-center self-center overflow-hidden sm:h-[52px] sm:w-[88px] min-[1200px]:h-[52px] min-[1200px]:w-[88px]"
+            className="relative inline-flex h-[44px] w-[74px] shrink-0 items-center self-center rounded-xl tp-gradient-ring focus-visible:outline-none focus-visible:tp-ring-visible focus-visible:[--tp-ring-w:2px] sm:h-[52px] sm:w-[88px] min-[1200px]:h-[52px] min-[1200px]:w-[88px]"
             onClick={(e) => handleNavClick(e, "/")}
           >
             <Image
@@ -313,10 +313,10 @@ export default function Navigation() {
             href="/contact"
             onClick={(e) => handleNavClick(e, "/contact")}
             aria-current={navAriaCurrent("/contact")}
-            className={`hidden min-[1200px]:inline-flex h-[34px] shrink-0 items-center gap-1 rounded-[100px] border px-3.5 py-1.5 font-poppins text-[12px] font-bold leading-none transition-all duration-200 ${
+            className={`relative hidden min-[1200px]:inline-flex h-[34px] shrink-0 items-center gap-1 rounded-[100px] border px-3.5 py-1.5 font-poppins text-[12px] font-bold leading-none transition-all duration-200 tp-gradient-ring focus-visible:outline-none focus-visible:tp-ring-visible focus-visible:[--tp-ring-w:2px] ${
               contactActive
                 ? "border-transparent bg-tp-gradient text-[#0b0b0b] shadow-sm"
-                : "border-transparent bg-black tp-gradient-ring hover:tp-ring-visible hover:bg-black/90"
+                : "border-transparent bg-black hover:tp-ring-visible hover:bg-black/90"
             }`}
           >
             <span className={!contactActive ? "brand-gradient-text" : undefined}>Contact Us</span>
@@ -330,7 +330,7 @@ export default function Navigation() {
             <Link
               href="/contact"
               onClick={(e) => handleNavClick(e, "/contact")}
-              className={`inline-flex h-10 items-center rounded-full px-2.5 font-poppins text-[11px] font-bold leading-none transition-colors sm:px-3 ${
+              className={`relative tp-gradient-ring focus-visible:outline-none focus-visible:tp-ring-visible focus-visible:[--tp-ring-w:2px] inline-flex h-10 items-center rounded-full px-2.5 font-poppins text-[11px] font-bold leading-none transition-colors sm:px-3 ${
                 contactActive
                   ? "bg-tp-gradient text-[#0b0b0b]"
                   : "bg-[#0b0b0b]"
@@ -343,7 +343,7 @@ export default function Navigation() {
               type="button"
               onClick={() => setIsOpen((v) => !v)}
               onKeyDown={onMenuBtnKeyDown}
-              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
+              className={`relative tp-gradient-ring focus-visible:outline-none focus-visible:tp-ring-visible focus-visible:[--tp-ring-w:2px] flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
                 isOpen
                   ? "bg-tp-gradient text-[#0b0b0b] shadow-[0_4px_12px_rgba(253,184,19,0.4)]"
                   : "bg-[#0b0b0b] text-white"

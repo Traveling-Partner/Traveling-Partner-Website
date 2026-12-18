@@ -639,7 +639,7 @@ export function ServicesMegaMenuDesktop({
       <button
         ref={triggerRef}
         type="button"
-        className={`group relative inline-flex h-[32px] shrink-0 items-center gap-1 whitespace-nowrap rounded-[100px] border border-transparent px-3.5 font-poppins text-[13px] font-medium leading-none outline-none transition-all duration-200 tp-gradient-ring hover:tp-ring-visible focus-visible:tp-ring-visible focus-visible:ring-offset-2 ${
+        className={`group relative inline-flex h-[32px] shrink-0 items-center gap-1 whitespace-nowrap rounded-[100px] border border-transparent px-3.5 font-poppins text-[13px] font-medium leading-none outline-none transition-all duration-200 tp-gradient-ring hover:tp-ring-visible focus-visible:tp-ring-visible focus-visible:[--tp-ring-w:2px] ${
           open || anyServiceActive
             ? "bg-[rgba(11,11,11,0.07)] text-black"
             : "text-black hover:bg-[rgba(11,11,11,0.07)]"
@@ -730,7 +730,7 @@ export function ServicesMegaMenuDesktop({
                               e.currentTarget.click();
                             }
                           }}
-                          className={`group relative flex items-center gap-2.5 rounded-[12px] px-2 py-2 outline-none transition-all duration-200 focus-visible:ring-2 focus-visible:ring-[#FCE001]/80 ${
+                          className={`group relative flex items-center gap-2.5 rounded-[12px] px-2 py-2 outline-none transition-all duration-200 tp-gradient-ring focus-visible:tp-ring-visible focus-visible:[--tp-ring-w:2px] ${
                             isActive
                               ? "bg-[#FFF4C2]"
                               : "hover:bg-white/80"
