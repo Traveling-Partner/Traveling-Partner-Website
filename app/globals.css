@@ -2,6 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
+.help-nav-link:focus-visible {
+  outline: 2px solid transparent;
+  --tp-ring-w: 2px;
+}
+
+.help-nav-link:focus-visible::before {
+  opacity: 1;
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;

@@ -106,7 +106,7 @@ export default function HelpHero({
               type="submit"
               className="shrink-0 rounded-full bg-[#0b0b0b] px-5 py-2.5 text-[13px] font-bold transition-opacity hover:opacity-90 sm:px-6 sm:py-3 sm:text-[14px]"
             >
-              <span className="tp-gradient-text">Search</span>
+              <span className="inline-block tp-gradient-text">Search</span>
             </button>
           </div>
         </form>

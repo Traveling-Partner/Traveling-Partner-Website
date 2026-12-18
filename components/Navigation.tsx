@@ -304,7 +304,7 @@ export default function Navigation() {
             href="/help"
             onClick={(e) => handleNavClick(e, "/help")}
             aria-current={navAriaCurrent("/help")}
-            className={`hidden min-[1200px]:inline-flex h-[32px] shrink-0 items-center whitespace-nowrap rounded-[100px] px-3 font-poppins text-[13px] font-medium leading-none transition-all duration-200 ${navLinkClass("/help")}`}
+            className={`hidden min-[1200px]:inline-flex h-[32px] shrink-0 items-center whitespace-nowrap rounded-[100px] px-3 font-poppins text-[13px] font-medium leading-none transition-all duration-200 ${navLinkClass("/help")} help-nav-link`}
           >
             Help Center
           </Link>
