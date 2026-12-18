@@ -80,7 +80,7 @@ export default function TripWeekend() {
               className="absolute -left-3 -top-2 z-10 rounded-2xl bg-[#0b0b0b] px-4 py-3 shadow-[0_14px_36px_rgba(0,0,0,0.28)] sm:-left-4 sm:-top-3 sm:px-5 sm:py-3.5 lg:-left-5 lg:-top-4"
               style={{ transform: "rotate(-3deg)" }}
             >
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] tp-gradient-text sm:text-[11px]">
+              <p className="w-fit text-[10px] font-bold uppercase tracking-[0.14em] tp-gradient-text sm:text-[11px]">
                 Trusted By
               </p>
               <p className="text-[16px] font-extrabold leading-tight text-white sm:text-[18px]">

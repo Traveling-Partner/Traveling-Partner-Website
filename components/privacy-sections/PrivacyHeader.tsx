@@ -111,7 +111,7 @@ export default function PrivacyHeader(): React.ReactElement {
                   </div>
 
                   <div className="mt-6 p-4 bg-[#FCE001]/20 rounded-xl">
-                    <p className="tp-gradient-text text-sm font-medium text-center">
+                    <p className="mx-auto w-fit tp-gradient-text text-sm font-medium text-center">
                       Last Updated: January 2024
                     </p>
                   </div>
@@ -164,4 +164,4 @@ export default function PrivacyHeader(): React.ReactElement {
       </div>
     </div>
   );
-}
+}

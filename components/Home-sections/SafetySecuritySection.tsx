@@ -354,7 +354,7 @@ export default function SafetySecuritySection(): React.ReactElement {
             className="font-poppins text-[clamp(1.875rem,4.2vw,3.5rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#0b0b0b]"
           >
             <span className="block sm:inline">Your safety is</span>{" "}
-            <span className={`block sm:inline ${accentItalicClass}`}>non-negotiable.</span>
+            <span className={`mx-auto block w-fit sm:mx-0 sm:inline sm:w-auto ${accentItalicClass}`}>non-negotiable.</span>
           </h2>
 
           <p className="mx-auto mt-4 max-w-[692px] font-poppins text-[14px] font-normal leading-[1.65] text-[#5c5c5c] sm:mt-5 sm:text-[14px] lg:mt-6 lg:text-[15px]">

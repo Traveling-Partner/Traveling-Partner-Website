@@ -143,7 +143,7 @@ const BlogDetailSidebar = forwardRef<HTMLElement, BlogDetailSidebarProps>(
 
         {tocItems.length > 0 ? (
           <div className="rounded-[28px] border border-[#eceae4] bg-white p-5 shadow-[0_8px_28px_rgba(0,0,0,0.06)] sm:rounded-[32px] sm:p-6">
-            <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.16em] tp-gradient-text sm:text-[11px]">
+            <p className="w-fit mb-4 text-[10px] font-bold uppercase tracking-[0.16em] tp-gradient-text sm:text-[11px]">
               In This Story
             </p>
             <ul className="space-y-3.5">

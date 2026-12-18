@@ -96,7 +96,7 @@ export default function LogisticsFasterSaferSection() {
                 className="relative aspect-[4/3] w-full overflow-hidden lg:aspect-[6/5] lg:min-h-[460px]"
               >
                 <Image
-                  src="/images/logistic/faster-safer/truck.png"
+                  src="/images/logistic/faster-safer/truck-gradient-badge.png"
                   alt="Traveling Partner logistics truck — 24/7 service"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -156,7 +156,7 @@ export default function LogisticsFasterSaferSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.35, delay: 0.2 }}
-                className="mb-3.5 text-[11px] font-bold uppercase tracking-[0.16em] tp-gradient-text sm:mb-4 sm:text-[12px]"
+                className="mb-3.5 w-fit text-[11px] font-bold uppercase tracking-[0.16em] tp-gradient-text sm:mb-4 sm:text-[12px]"
               >
                 Service Highlights
               </motion.p>

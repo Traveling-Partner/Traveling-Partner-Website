@@ -288,7 +288,7 @@ function ServiceCard({
                 {service.title}
               </h3>
 
-              <p className="mt-1.5 bg-tp-gradient bg-clip-text font-poppins text-[12px] font-medium italic leading-none text-transparent">
+              <p className="mt-1.5 w-fit bg-tp-gradient bg-clip-text font-poppins text-[12px] font-medium italic leading-none text-transparent">
                 {service.label}
               </p>
 

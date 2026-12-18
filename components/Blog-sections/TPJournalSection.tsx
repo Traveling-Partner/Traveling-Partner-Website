@@ -178,7 +178,7 @@ function SectionCopy({
       >
         <span className="block">Real stories.</span>
         <em
-          className="mt-1 block bg-tp-gradient bg-clip-text font-medium italic text-transparent"
+          className="mt-1 block w-fit bg-tp-gradient bg-clip-text font-medium italic text-transparent"
           style={{ fontStyle: "italic" }}
         >
           Real journeys.

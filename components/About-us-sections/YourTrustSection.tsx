@@ -121,7 +121,7 @@ function FloatChip({
         <span className="block text-[13px] font-bold text-[#0b0b0b] lg:text-[14px]">
           {title}
         </span>
-        <span className="block text-[8px] font-bold uppercase tracking-[0.14em] brand-gradient-text lg:text-[9px] lg:tracking-[0.16em]">
+        <span className="block w-fit text-[8px] font-bold uppercase tracking-[0.14em] brand-gradient-text lg:text-[9px] lg:tracking-[0.16em]">
           {subtitle}
         </span>
       </span>

@@ -86,7 +86,7 @@ function RegisterHeadline(): React.ReactElement {
         <span className={`block overflow-visible whitespace-nowrap ${headlineBase} font-bold not-italic text-white`}>
           Drive with us.
         </span>
-        <span className={`block overflow-visible whitespace-nowrap ${accentClass}`}>
+        <span className={`mx-auto block w-fit overflow-visible whitespace-nowrap ${accentClass}`}>
           Partner with us.
         </span>
       </h2>

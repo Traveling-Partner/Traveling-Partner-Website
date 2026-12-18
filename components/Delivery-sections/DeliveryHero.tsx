@@ -189,22 +189,11 @@ export default function DeliveryHero() {
                 className="object-contain object-center drop-shadow-[0_28px_40px_rgba(0,0,0,0.18)]"
               />
 
-              {/* Glow intersection dot — matches screenshot between columns */}
-              <div className="pointer-events-none absolute left-[4%] top-[42%] z-[5] hidden h-14 w-12 -translate-x-1/2 lg:block xl:left-[6%]">
-                <Image
-                  src="/images/taxi-stand/glow-dot.png"
-                  alt=""
-                  fill
-                  sizes="80px"
-                  className="object-contain"
-                  aria-hidden="true"
-                />
-              </div>
             </div>
 
             {/* Floating: Trusted Couriers */}
             <div className="delivery-float absolute left-1 top-[6%] z-10 rounded-2xl bg-white px-3 py-2.5 shadow-[0_12px_32px_rgba(0,0,0,0.10)] sm:left-[2%] sm:top-[8%] sm:px-5 sm:py-3.5">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] tp-gradient-text sm:text-[11px]">
+              <p className="w-fit text-[10px] font-semibold uppercase tracking-[0.12em] tp-gradient-text sm:text-[11px]">
                 Trusted Couriers
               </p>
               <p className="text-lg font-extrabold leading-tight text-[#0b0b0b] sm:text-xl">
@@ -217,7 +206,7 @@ export default function DeliveryHero() {
               className="delivery-float absolute bottom-[10%] right-1 z-10 rounded-2xl bg-white px-3 py-2.5 shadow-[0_12px_32px_rgba(0,0,0,0.10)] sm:bottom-[12%] sm:right-[2%] sm:px-5 sm:py-3.5"
               style={{ animationDelay: "1.2s" }}
             >
-              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] tp-gradient-text sm:text-[11px]">
+              <p className="w-fit text-[10px] font-semibold uppercase tracking-[0.12em] tp-gradient-text sm:text-[11px]">
                 On-Time Delivery
               </p>
               <p className="flex items-center gap-1.5 text-2xl font-extrabold leading-none text-[#0b0b0b] sm:text-3xl">

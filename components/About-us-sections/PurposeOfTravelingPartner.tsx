@@ -73,7 +73,7 @@ export default function PurposeOfTravelingPartner() {
             </span>
           </h2>
 
-          <p className="mb-5 bg-tp-gradient bg-clip-text font-poppins text-[15px] font-medium italic text-transparent sm:mb-6 sm:text-[16px] md:text-[17px]">
+          <p className="mb-5 w-fit bg-tp-gradient bg-clip-text font-poppins text-[15px] font-medium italic text-transparent sm:mb-6 sm:text-[16px] md:text-[17px]">
             Built around everyday movement.
           </p>
 

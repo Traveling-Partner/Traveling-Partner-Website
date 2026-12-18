@@ -45,8 +45,8 @@ const RIDES: RideItem[] = [
       "Work, university, the airport, back home — book a taxi in seconds with verified drivers. Fares are set upfront, pickups are quick, and there's no surge pricing sneaking up on you at the worst time. Built for the daily commute.",
     boldPhrases: ["verified drivers", "no surge pricing"],
     features: ["Verified drivers", "Estimated Fares", "0% commission"],
-    icon: "/images/register-icon-driver.webp",
-    panelIcon: "/images/register-icon-driver.webp",
+    icon: "/images/five-rides/icon-pool-new.webp",
+    panelIcon: "/images/five-rides/icon-pool-new.webp",
     href: "/taxi-ride",
   },
   {
@@ -59,8 +59,8 @@ const RIDES: RideItem[] = [
     panelDescription:
       "Traveling the same direction as someone else? Split the cost. Pool Ride cuts down your travel expenses and keeps more cars off the road, a solid option for students, professionals, and anyone doing the same commute day after day.",
     features: ["Split fares", "Verified riders", "Eco-friendly"],
-    icon: "/images/five-rides/icon-pool-new.webp",
-    panelIcon: "/images/five-rides/icon-pool-new.webp",
+    icon: "/images/five-rides/icon-pool-container.webp",
+    panelIcon: "/images/five-rides/icon-pool-container.webp",
     href: "/pool-ride",
   },
   {
@@ -555,7 +555,7 @@ function MobileRideChips({
               </div>
 
               <span
-                className={`relative font-poppins text-[14px] font-bold leading-tight ${
+                className={`relative w-fit font-poppins text-[14px] font-bold leading-tight ${
                   active ? "brand-gradient-text" : "text-white"
                 }`}
               >
@@ -651,12 +651,12 @@ function RideListItem({
 
       <span className="relative z-[1] min-w-0 flex-1">
         <motion.span
-          className={`block font-poppins text-[15px] font-bold leading-tight sm:text-[16px] ${active ? "brand-gradient-text" : "text-white"}`}
+          className={`block w-fit font-poppins text-[15px] font-bold leading-tight sm:text-[16px] ${active ? "brand-gradient-text" : "text-white"}`}
         >
           {ride.title}
         </motion.span>
         <motion.span
-          className={`mt-0.5 block line-clamp-2 font-poppins text-[12px] font-medium italic leading-snug brand-gradient-text sm:text-[13px] ${active ? "opacity-80" : ""}`}
+          className={`mt-0.5 block w-fit line-clamp-2 font-poppins text-[12px] font-medium italic leading-snug brand-gradient-text sm:text-[13px] ${active ? "opacity-80" : ""}`}
           title={ride.subtitle}
         >
           {ride.subtitle}
@@ -772,7 +772,7 @@ export default function SixRidesSection(): React.ReactElement {
               Your Move.
             </span>
             <span
-              className={`block text-[clamp(36px,4.167vw,80px)] leading-[clamp(36px,4.167vw,80px)] ${accentYellowClass}`}
+              className={`mx-auto block w-fit text-[clamp(36px,4.167vw,80px)] leading-[clamp(36px,4.167vw,80px)] ${accentYellowClass}`}
             >
               Your Way.
             </span>

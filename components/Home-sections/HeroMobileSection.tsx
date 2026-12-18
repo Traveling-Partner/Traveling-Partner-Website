@@ -181,7 +181,7 @@ export default function HeroMobileSection(): React.ReactElement {
               letterSpacing: "-0.03em",
             }}
           >
-            <span className="block tp-gradient-text">One App,</span>
+            <span className="mx-auto block w-fit tp-gradient-text">One App,</span>
             <span className="block">Every way</span>
             <span className="block">to move.</span>
           </p>
