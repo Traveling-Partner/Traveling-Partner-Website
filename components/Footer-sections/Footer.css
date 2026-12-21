@@ -65,18 +65,27 @@
 
 .tp-footer__apps a + a { margin-top: 12px; }
 
-/* Only the central strip of the transparent illustration contains artwork. */
 .tp-footer__skyline {
-  aspect-ratio: 7.3;
+  display: block;
+  width: 100%;
   overflow: hidden;
-  position: relative;
 }
 
-.tp-footer__skyline img {
-  position: absolute;
-  width: 100%;
-  top: 50%;
-  transform: translateY(-50%);
+@media (prefers-reduced-motion: no-preference) {
+  .tp-footer__traffic {
+    animation: tp-footer-drive linear infinite;
+  }
+  .tp-footer__wheel {
+    animation: tp-footer-roll linear infinite;
+  }
+}
+
+@keyframes tp-footer-drive {
+  to { transform: translateX(-100%); }
+}
+
+@keyframes tp-footer-roll {
+  to { transform: rotate(-1turn); }
 }
 
 .tp-footer__base, .tp-footer__socials {

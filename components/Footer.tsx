@@ -6,6 +6,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ArrowUp } from "lucide-react";
 import NewsletterSection from "./Footer-sections/NewsletterSection";
+import FooterSkyline from "./Footer-sections/FooterSkyline";
 import "./Footer-sections/Footer.css";
 import { SOCIAL_LINKS } from "@/lib/socialLinks";
 import { StoreButton } from "@/components/common/ServiceStoreButtons";
@@ -133,9 +134,7 @@ export default function Footer(): React.ReactElement | null {
           </section>
         </nav>
       </div>
-      <div className="tp-footer__skyline" aria-hidden="true">
-        <Image src="/images/footer/pakistan-skyline.webp" alt="" width={2172} height={724} />
-      </div>
+      <FooterSkyline />
       <div className="tp-footer__inner">
         <div className="tp-footer__base">
           <p>© {new Date().getFullYear()} Traveling Partner. All rights reserved.</p>
