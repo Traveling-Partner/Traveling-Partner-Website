@@ -19,7 +19,7 @@
 }
 
 .tp-footer__brand p {
-  max-width: 245px;
+  max-width: 310px;
   margin-top: 12px;
   font-size: 14px;
   line-height: 1.65;
@@ -90,7 +90,7 @@
 
 /* Only the central strip of the transparent illustration contains artwork. */
 .tp-footer__skyline {
-  aspect-ratio: 7.65;
+  aspect-ratio: 7.3;
   overflow: hidden;
   position: relative;
 }
@@ -144,7 +144,11 @@
   cursor: pointer;
 }
 
-.tp-footer__socials a:hover, .tp-footer__base button:hover {
+.tp-footer__socials a:hover svg {
+  fill: url(#tp-gradient);
+}
+
+.tp-footer__base button:hover {
   background: var(--tp-gradient);
   color: black;
 }

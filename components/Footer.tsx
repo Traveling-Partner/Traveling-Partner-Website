@@ -109,7 +109,10 @@ export default function Footer(): React.ReactElement | null {
                 height={260}
               />
             </FooterNavLink>
-            <p>Reliable rides across Pakistan. Zero commission.</p>
+            <p>
+              Revolutionizing urban mobility across Pakistan. Fast, safe, and reliable rides
+              at your fingertips with zero commission.
+            </p>
           </div>
           {Object.entries(FOOTER_LINKS).map(([group, links]) => (
             <div key={group} className={`tp-footer__links tp-footer__links--${group}`}>
@@ -129,7 +132,7 @@ export default function Footer(): React.ReactElement | null {
         </nav>
       </div>
       <div className="tp-footer__skyline" aria-hidden="true">
-        <Image src="/images/footer/islamabad-skyline.webp" alt="" width={2172} height={724} />
+        <Image src="/images/footer/pakistan-skyline.webp" alt="" width={2172} height={724} />
       </div>
       <div className="tp-footer__inner">
         <div className="tp-footer__base">
@@ -149,7 +152,7 @@ export default function Footer(): React.ReactElement | null {
                 rel="noopener noreferrer"
                 aria-label={`Follow us on ${social.label}`}
               >
-                <social.icon aria-hidden="true" />
+                <social.icon color={social.color} aria-hidden="true" />
               </a>
             ))}
           </div>
