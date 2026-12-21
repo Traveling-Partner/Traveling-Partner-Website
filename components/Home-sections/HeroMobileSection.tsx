@@ -1,5 +1,6 @@
 "use client";
 
+import CircleButtonArrow from "@/components/common/CircleButtonArrow";
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -51,14 +52,13 @@ function ExploreServicesButtonMobile(): React.ReactElement {
         Explore Services
       </span>
       <span
-        className="flex shrink-0 items-center justify-center rounded-full bg-tp-gradient font-bold leading-none text-[#0b0b0b] transition-all duration-300 group-hover:bg-none group-hover:bg-[#0b0b0b] group-hover:text-[#ffd500] group-hover:translate-x-0.5"
+        className="flex shrink-0 items-center justify-center rounded-full bg-tp-gradient font-bold leading-none text-[#0b0b0b] transition-all duration-300 group-hover:bg-none group-hover:bg-[#0b0b0b] group-hover:translate-x-0.5"
         style={{
           height: cqw(36),
           width: cqw(36),
-          fontSize: cqw(15),
         }}
       >
-        →
+        <CircleButtonArrow className="group-hover:tp-gradient-icon group-focus-visible:tp-gradient-icon" />
       </span>
     </Link>
   );

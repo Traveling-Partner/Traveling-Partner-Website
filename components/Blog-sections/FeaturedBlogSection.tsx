@@ -1,5 +1,6 @@
 "use client";
 
+import CircleButtonArrow from "@/components/common/CircleButtonArrow";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import Image from "next/image";
@@ -25,23 +26,6 @@ type FeaturedBlogSectionProps = {
   blogs: FeaturedBlog[];
   getImageSrc: (value: string) => string;
 };
-
-function ArrowIcon({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  );
-}
 
 function formatFeaturedDate(value: unknown): string {
   const formatted = formatBlogDate(value);
@@ -170,7 +154,7 @@ function FeaturedStoryCard({
                 Read Article
               </span>
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-tp-gradient text-[#0b0b0b] shadow-[0_4px_12px_rgba(252,224,1,0.35)] transition-transform duration-300 group-hover:scale-105 sm:h-10 sm:w-10">
-                <ArrowIcon className="h-4 w-4" />
+                <CircleButtonArrow />
               </span>
             </Link>
           </div>
@@ -198,9 +182,7 @@ function CarouselNavButton({
       aria-label={label}
       className="flex h-10 w-10 items-center justify-center rounded-full bg-tp-gradient text-[#0b0b0b] shadow-[0_4px_12px_rgba(252,224,1,0.35)] transition-all duration-300 hover:scale-105 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 sm:h-11 sm:w-11"
     >
-      <ArrowIcon
-        className={`h-4 w-4 ${direction === "prev" ? "rotate-180" : ""}`}
-      />
+      <CircleButtonArrow className={direction === "prev" ? "rotate-180" : undefined} />
     </button>
   );
 }

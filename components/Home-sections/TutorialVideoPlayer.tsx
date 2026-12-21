@@ -1,5 +1,6 @@
 "use client";
 
+import CircleButtonArrow from "@/components/common/CircleButtonArrow";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Instrument_Serif } from "next/font/google";
@@ -361,7 +362,7 @@ export default function TutorialVideoPlayer({
           >
             Share
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-tp-gradient text-[11px] font-bold leading-none text-[#0b0b0b] transition-transform group-hover:-rotate-45">
-              →
+              <CircleButtonArrow />
             </span>
           </button>
         </div>
@@ -466,7 +467,7 @@ export function TutorialPreviewCard({
           >
             {tutorial.ctaLabel}
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-tp-gradient text-[11px] font-bold leading-none text-[#0b0b0b] transition-all duration-300 group-hover/card:-rotate-45 group-hover/card:bg-none group-hover/card:bg-[#0b0b0b]">
-              <span className="group-hover/card:tp-gradient-text">→</span>
+              <CircleButtonArrow className="group-hover/card:tp-gradient-icon" />
             </span>
           </button>
         </div>

@@ -1,4 +1,5 @@
 "use client";
+import CircleButtonArrow from "@/components/common/CircleButtonArrow";
 import { PLAY_STORE_URL, handleStoreClick } from "@/lib/storeLinks";
 
 import React from "react";
@@ -178,12 +179,10 @@ function StatusDot(): React.ReactElement {
 function RegisterArrowCircle(): React.ReactElement {
   return (
     <span
-      className="relative z-[1] flex shrink-0 items-center justify-center rounded-full bg-[#0b0b0b] font-bold leading-none shadow-[0_4px_12px_rgba(11,11,11,0.22)]"
-      style={{ width: BTN_TILE, height: BTN_TILE, fontSize: BTN_TITLE }}
+      className="relative z-[1] flex shrink-0 items-center justify-center rounded-full bg-[#0b0b0b] shadow-[0_4px_12px_rgba(11,11,11,0.22)]"
+      style={{ width: BTN_TILE, height: BTN_TILE }}
     >
-      <span className="tp-gradient-text inline-block leading-none transition-transform duration-300 group-hover:-rotate-45">
-        →
-      </span>
+      <CircleButtonArrow className="tp-gradient-icon transition-transform duration-300 group-hover:-rotate-45" />
     </span>
   );
 }

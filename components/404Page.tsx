@@ -1,5 +1,6 @@
 "use client";
 
+import CircleButtonArrow from "@/components/common/CircleButtonArrow";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
@@ -430,7 +431,7 @@ export default function NotFoundPage() {
                 Back to Home
               </span>
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-tp-gradient text-[16px] font-bold leading-none text-[#0b0b0b] transition-transform duration-300 group-hover:translate-x-0.5">
-                →
+                <CircleButtonArrow />
               </span>
             </Link>
           </div>

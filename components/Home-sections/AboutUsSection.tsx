@@ -1,5 +1,6 @@
 "use client";
 
+import CircleButtonArrow from "@/components/common/CircleButtonArrow";
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -22,7 +23,6 @@ const STORY_CTA_FIGMA = {
   gap: 8,
   labelSize: 16,
   arrowSize: 36,
-  arrowFont: 15,
 };
 
 const STORY_CTA_SCALE = 0.85;
@@ -201,10 +201,9 @@ function LearnMoreButton(): React.ReactElement {
           style={{
             width: scaleStoryCta(s.arrowSize),
             height: scaleStoryCta(s.arrowSize),
-            fontSize: scaleStoryCta(s.arrowFont),
           }}
         >
-          <span className="block translate-x-px leading-none">→</span>
+          <CircleButtonArrow />
         </span>
       </Link>
 
@@ -230,10 +229,9 @@ function LearnMoreButton(): React.ReactElement {
           style={{
             width: scaleStoryCta(s.arrowSize + 6, mobileScale),
             height: scaleStoryCta(s.arrowSize + 6, mobileScale),
-            fontSize: scaleStoryCta(s.arrowFont + 2, mobileScale),
           }}
         >
-          <span className="block translate-x-px leading-none">→</span>
+          <CircleButtonArrow />
         </span>
       </Link>
     </>

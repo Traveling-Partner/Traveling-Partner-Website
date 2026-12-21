@@ -1,6 +1,7 @@
 // components/BlogSlider.tsx
 "use client";
 
+import CircleButtonArrow from "@/components/common/CircleButtonArrow";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
@@ -40,7 +41,6 @@ const STORY_CTA_FIGMA = {
   gap: 8,
   labelSize: 16,
   arrowSize: 36,
-  arrowFont: 15,
 };
 const STORY_CTA_SCALE = 0.85;
 
@@ -76,10 +76,9 @@ function ViewMoreButton(): React.ReactElement {
           style={{
             width: scaleStoryCta(s.arrowSize),
             height: scaleStoryCta(s.arrowSize),
-            fontSize: scaleStoryCta(s.arrowFont),
           }}
         >
-          <span className="block translate-x-px leading-none">→</span>
+          <CircleButtonArrow />
         </span>
       </Link>
 
@@ -105,10 +104,9 @@ function ViewMoreButton(): React.ReactElement {
           style={{
             width: scaleStoryCta(s.arrowSize, mobileScale),
             height: scaleStoryCta(s.arrowSize, mobileScale),
-            fontSize: scaleStoryCta(s.arrowFont, mobileScale),
           }}
         >
-          <span className="block translate-x-px leading-none">→</span>
+          <CircleButtonArrow />
         </span>
       </Link>
     </>
@@ -480,7 +478,7 @@ export default function BlogSlider({ onResolved }: BlogSliderProps = {}) {
                       }
                       className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white"
                     >
-                      ←
+                      <CircleButtonArrow className="rotate-180" />
                     </button>
                     <span className="px-2 text-[13px] font-medium text-white/70">
                       {activeIndex + 1} / {blogs.length}
@@ -491,7 +489,7 @@ export default function BlogSlider({ onResolved }: BlogSliderProps = {}) {
                       onClick={() => goToIndex((activeIndex + 1) % blogs.length)}
                       className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white"
                     >
-                      →
+                      <CircleButtonArrow />
                     </button>
                   </>
                 )}

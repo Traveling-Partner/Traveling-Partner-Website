@@ -1,5 +1,6 @@
 "use client";
 
+import CircleButtonArrow from "@/components/common/CircleButtonArrow";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -120,20 +121,6 @@ const services: Service[] = [
     pull: -2,
   },
 ];
-
-function ArrowIcon() {
-  return (
-    <svg viewBox="0 0 16 16" fill="none" className="h-3 w-3" aria-hidden="true">
-      <path
-        d="M3.2 8h9.6M9.2 4.4 12.8 8 9.2 11.6"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
 
 function ServiceCard({
   service,
@@ -306,7 +293,7 @@ function ServiceCard({
                 data-card-el="cta"
                 className="mt-3.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#1c1c1c] text-white ring-1 ring-white/20 transition-all duration-300 group-hover:translate-x-1 group-hover:bg-tp-gradient group-hover:text-black"
               >
-                <ArrowIcon />
+                <CircleButtonArrow />
               </span>
             </div>
           </div>

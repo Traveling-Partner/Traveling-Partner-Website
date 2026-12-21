@@ -1,5 +1,6 @@
 "use client";
 
+import CircleButtonArrow from "@/components/common/CircleButtonArrow";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,23 +12,6 @@ type RelatedStoriesSectionProps = {
   blogs: BlogCardData[];
   getImageSrc: (value: string) => string;
 };
-
-function ArrowRightIcon({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  );
-}
 
 function ExternalLinkIcon({ className = "" }: { className?: string }) {
   return (
@@ -175,7 +159,7 @@ export default function RelatedStoriesSection({
             View all stories
           </span>
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-tp-gradient text-[#0b0b0b] sm:h-9 sm:w-9">
-            <ArrowRightIcon className="h-4 w-4" />
+            <CircleButtonArrow />
           </span>
         </Link>
       </div>
