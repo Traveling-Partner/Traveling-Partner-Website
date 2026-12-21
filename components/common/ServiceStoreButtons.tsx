@@ -13,37 +13,22 @@ function AppleIcon({ className = "" }: { className?: string }) {
   );
 }
 
-function StoreButton({
-  href,
-  label,
-  title,
-  icon,
-  homeHero,
-}: {
-  href: string;
-  label: string;
-  title: string;
-  icon: ReactNode;
-  homeHero: boolean;
-}) {
+export function StoreButton({ store }: { store: "google" | "apple" }) {
+  const google = store === "google";
   return (
     <Link
-      href={href}
+      href={google ? PLAY_STORE_URL : APP_STORE_URL}
       onClick={handleStoreClick}
       target="_blank"
       rel="noopener noreferrer"
-      className={`group inline-flex items-center rounded-full bg-tp-gradient shadow-[0_10px_28px_rgba(253,184,19,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(253,184,19,0.45)] ${homeHero ? "h-full min-w-0 justify-center gap-1.5 px-2 lg:gap-[10cqh]" : "h-[56px] w-full gap-3 px-5 sm:h-[60px] sm:w-auto sm:min-w-[190px]"}`}
+      className="inline-flex h-[45px] max-w-full shrink-0 items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-tp-gradient px-3 font-poppins text-black shadow-[0_8px_20px_rgba(253,184,19,0.25)] transition-shadow hover:shadow-[0_10px_24px_rgba(253,184,19,0.4)] sm:px-4"
     >
-      <span className={`flex shrink-0 items-center justify-center transition-transform duration-300 group-hover:scale-105 ${homeHero ? "size-5 lg:size-[40cqh]" : "size-8"}`}>
-        {icon}
-      </span>
+      {google ? <PlayStoreIcon className="size-5 shrink-0" /> : <AppleIcon className="size-5 shrink-0" />}
       <span className="text-left leading-tight">
-        <span className={`block whitespace-nowrap font-semibold uppercase tracking-[0.12em] text-black/80 ${homeHero ? "text-[8px] lg:text-[12cqh]" : "text-[10px]"}`}>
-          {label}
+        <span className="block text-[8px] font-semibold uppercase tracking-[0.12em]">
+          {google ? "Get it on" : "Download on"}
         </span>
-        <span className={`block whitespace-nowrap font-bold text-black ${homeHero ? "text-[13px] lg:text-[22cqh]" : "text-[17px] sm:text-[18px]"}`}>
-          {title}
-        </span>
+        <span className="block text-sm font-bold">{google ? "Google Play" : "App Store"}</span>
       </span>
     </Link>
   );
@@ -57,21 +42,9 @@ export default function ServiceStoreButtons({
   homeHero?: boolean;
 }) {
   return (
-    <div className={`${homeHero ? "grid grid-cols-2 gap-2" : "flex flex-col gap-3 sm:flex-row sm:flex-wrap"} ${className}`.trim()}>
-      <StoreButton
-        href={PLAY_STORE_URL}
-        label="Get it on"
-        title="Google Play"
-        icon={<PlayStoreIcon className="size-full" />}
-        homeHero={homeHero}
-      />
-      <StoreButton
-        href={APP_STORE_URL}
-        label="Download on"
-        title="App Store"
-        icon={<AppleIcon className="size-full text-black" />}
-        homeHero={homeHero}
-      />
+    <div className={`flex flex-wrap items-center ${homeHero ? "gap-2" : "gap-3"} ${className}`.trim()}>
+      <StoreButton store="google" />
+      <StoreButton store="apple" />
     </div>
   );
 }

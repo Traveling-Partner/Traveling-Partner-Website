@@ -1,18 +1,12 @@
 "use client";
 
-import PlayStoreIcon from "@/components/PlayStoreIcon";
-
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
 import { SOCIAL_LINKS } from "@/lib/socialLinks";
-import {
-  APP_STORE_URL,
-  PLAY_STORE_URL,
-  handleStoreClick,
-} from "@/lib/storeLinks";
+import { StoreButton } from "@/components/common/ServiceStoreButtons";
 
 const NewsletterSection = dynamic(
   () => import("@/components/Footer-sections/NewsletterSection")
@@ -96,74 +90,11 @@ function FooterNavLink({
   );
 }
 
-function AppleIcon({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.24.41-2.35 1.05-3.11z" />
-    </svg>
-  );
-}
-
-function FooterStoreButton({
-  href,
-  label,
-  title,
-  icon,
-  ariaLabel,
-}: {
-  href: string;
-  label: string;
-  title: string;
-  icon: React.ReactNode;
-  ariaLabel: string;
-}) {
-  return (
-    <a
-      href={href}
-      onClick={handleStoreClick}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={ariaLabel}
-      title={ariaLabel}
-      className="inline-flex h-[40px] w-full min-w-0 max-w-[150px] items-center gap-1.5 rounded-full bg-tp-gradient py-1.5 pl-1.5 pr-2.5 shadow-[0_6px_18px_rgba(253,184,19,0.28)] transition-opacity hover:opacity-90 sm:h-[42px] sm:gap-2 sm:py-2 sm:pl-2 sm:pr-3"
-    >
-      <span className="flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-full bg-white text-black sm:h-[30px] sm:w-[30px]">
-        {icon}
-      </span>
-      <span className="min-w-0 flex-1 py-0.5 text-left leading-[1.15]">
-        <span className="block truncate text-[10px] font-bold uppercase tracking-[0.12em] text-black/80 sm:text-[11px]">
-          {label}
-        </span>
-        <span className="mt-0.5 block truncate text-[11px] font-bold text-black sm:text-[12px]">
-          {title}
-        </span>
-      </span>
-    </a>
-  );
-}
-
 function TrustAndAppsBlock({ mobile = false }: { mobile?: boolean }): React.ReactElement {
   const storeButtons = (
     <div className="mx-auto flex w-full min-w-0 max-w-[150px] flex-col gap-2.5">
-      <FooterStoreButton
-        href={PLAY_STORE_URL}
-        label="Get it on"
-        title="Google Play"
-        ariaLabel="Get it on Google Play"
-        icon={<PlayStoreIcon className="h-4 w-4 sm:h-5 sm:w-5" />}
-      />
-      <FooterStoreButton
-        href={APP_STORE_URL}
-        label="Download on"
-        title="App Store"
-        ariaLabel="Download on the App Store"
-        icon={<AppleIcon className="h-4 w-4 sm:h-5 sm:w-5" />}
-      />
+      <StoreButton store="google" />
+      <StoreButton store="apple" />
     </div>
   );
 

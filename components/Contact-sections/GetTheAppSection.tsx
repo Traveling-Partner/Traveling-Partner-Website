@@ -1,63 +1,12 @@
 "use client";
 
-import PlayStoreIcon from "@/components/PlayStoreIcon";
-import { PLAY_STORE_URL, APP_STORE_URL, handleStoreClick } from "@/lib/storeLinks";
+import { StoreButton } from "@/components/common/ServiceStoreButtons";
 
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-
 const ASSETS = "/images/contact/get-the-app";
-
-function AppleIcon({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.24.41-2.35 1.05-3.11z" />
-    </svg>
-  );
-}
-
-function StoreButton({
-  href,
-  label,
-  title,
-  icon,
-}: {
-  href: string;
-  label: string;
-  title: string;
-  icon: ReactNode;
-}) {
-  return (
-    <Link
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group inline-flex h-[54px] w-full shrink-0 items-center gap-2.5 rounded-full pl-1.5 pr-4 shadow-[0_10px_28px_rgba(252,224,1,0.28)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(252,224,1,0.4)] lg:h-[56px] lg:w-[178px] lg:gap-2.5 lg:pl-1.5 lg:pr-5"
-      style={{
-        background: "var(--tp-gradient)",
-      }}
-    >
-      <span className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full bg-white transition-transform duration-300 group-hover:scale-105 lg:h-[40px] lg:w-[40px]">
-        {icon}
-      </span>
-      <span className="flex min-w-0 flex-col justify-center text-left leading-none">
-        <span className="text-[8px] font-bold uppercase tracking-[0.14em] text-black/65 lg:text-[9px]">
-          {label}
-        </span>
-        <span className="mt-1 truncate text-[14px] font-bold text-black lg:text-[15px]">
-          {title}
-        </span>
-      </span>
-    </Link>
-  );
-}
 
 function FeaturePill({
   icon,
@@ -181,18 +130,8 @@ export default function GetTheAppSection() {
             </p>
 
             <div className="grid grid-cols-2 items-center gap-2.5">
-              <StoreButton
-                href={PLAY_STORE_URL} onClick={handleStoreClick}
-                label="Get it on"
-                title="Google Play"
-                icon={<PlayStoreIcon className="h-[18px] w-[18px]" />}
-              />
-              <StoreButton
-                href={APP_STORE_URL} onClick={handleStoreClick}
-                label="Download on"
-                title="App Store"
-                icon={<AppleIcon className="h-[18px] w-[18px] text-black" />}
-              />
+              <StoreButton store="google" />
+              <StoreButton store="apple" />
             </div>
           </div>
 
@@ -250,18 +189,8 @@ export default function GetTheAppSection() {
 
           {/* Store buttons — Figma mid zone */}
           <div className="absolute left-[36%] top-1/2 z-20 flex -translate-y-1/2 items-center gap-4 xl:left-[38%]">
-            <StoreButton
-              href={PLAY_STORE_URL} onClick={handleStoreClick}
-              label="Get it on"
-              title="Google Play"
-              icon={<PlayStoreIcon className="h-[20px] w-[20px]" />}
-            />
-            <StoreButton
-              href={APP_STORE_URL} onClick={handleStoreClick}
-              label="Download on"
-              title="App Store"
-              icon={<AppleIcon className="h-[20px] w-[20px] text-black" />}
-            />
+            <StoreButton store="google" />
+            <StoreButton store="apple" />
           </div>
 
           <FeaturePills className="absolute right-8 top-1/2 flex -translate-y-1/2 flex-col gap-3.5 xl:right-10" />

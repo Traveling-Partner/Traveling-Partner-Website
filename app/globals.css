@@ -1550,7 +1550,7 @@ img {
   min-height: calc(28px + 250px);
 }
 
-/* Collapse only when AdSlot decides it is safe (off screen, or never processed).
+/* Release space for unfilled or never processed slots.
    A late fill still shows. "unfill-optimized" is Google content, never hidden. */
 .placement-ad[data-ad-state="empty"]:not(:has(> .adsbygoogle:is([data-ad-status="filled"], [data-ad-status="unfill-optimized"]))) {
   position: absolute;
@@ -1559,9 +1559,14 @@ img {
   pointer-events: none;
 }
 
-/* The label stays visible on reserved, filled and sponsor slots (design guide).
-   An unfilled slot keeps blank space while on screen, without the label. */
-.placement-ad:is([data-ad-state="empty"], [data-ad-state="blank"]) .placement-ad__label {
+/* Keep the pending unit measurable without painting an empty card. */
+.placement-ad:is([data-ad-state="pending"], [data-ad-state="empty"]) {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.placement-ad:is([data-ad-state="pending"], [data-ad-state="empty"]) .placement-ad__label {
   visibility: hidden;
 }
 

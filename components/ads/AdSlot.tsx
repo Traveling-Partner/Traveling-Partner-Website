@@ -5,9 +5,7 @@
 //    until the slot nears the viewport before it actually requests an ad, so
 //    the slot must stay visible and in the layout until Google answers.
 // 3. "filled" and "unfill-optimized" (Google's "Fill empty in-page ads"
-//    content) are shown. "unfilled" keeps a blank space while on screen, as
-//    AdSense itself does, and collapses only once it is off screen so the page
-//    never jumps under the visitor.
+//    content) are shown. An explicit "unfilled" response releases the space.
 // 4. If AdSense never takes the slot (script blocked or failed), it collapses.
 "use client";
 
@@ -20,7 +18,7 @@ type AdSlotProps = {
   className?: string;
 };
 
-type SlotState = "pending" | "filled" | "blank" | "empty";
+type SlotState = "pending" | "filled" | "empty";
 
 const requestedUnits = new WeakSet<HTMLElement>();
 /** How long AdSense gets to pick up a pushed slot before we assume it is blocked. */
@@ -85,46 +83,30 @@ export default function AdSlot({ placement, className = "" }: AdSlotProps) {
 function AdUnit({
   variant, client, slotId, test, layoutKey, className, mobileBanner,
 }: ReturnType<typeof getAdPlacement> & { className: string; mobileBanner: boolean }) {
-  const wrapperRef = useRef<HTMLElement>(null);
   const ref = useRef<HTMLModElement>(null);
   const [state, setState] = useState<SlotState>("pending");
 
   useEffect(() => {
     const unit = ref.current;
-    const wrapper = wrapperRef.current;
-    if (!unit || !wrapper) return;
+    if (!unit) return;
     // Hydration renders the desktop banner first; wait for the correct size.
     if (variant === "banner" && mobileBanner !== isMobileBanner()) return;
 
     let timeout: number | undefined;
-    let onScreen = true;
-    let unfilled = false;
-
-    const settleUnfilled = () => setState(onScreen ? "blank" : "empty");
 
     const readStatus = () => {
       const status = unit.dataset.adStatus;
       if (!status) return;
       window.clearTimeout(timeout);
       if (status === "filled" || status === "unfill-optimized") {
-        unfilled = false;
         setState("filled");
       } else if (status === "unfilled") {
-        unfilled = true;
-        settleUnfilled();
+        setState("empty");
       }
     };
 
     const statusObserver = new MutationObserver(readStatus);
     statusObserver.observe(unit, { attributes: true, attributeFilter: ["data-ad-status"] });
-
-    // Tracks whether the slot is on screen so an unfilled slot only collapses
-    // where that cannot move content the visitor is looking at.
-    const viewportObserver = new IntersectionObserver(([entry]) => {
-      onScreen = entry.isIntersecting;
-      if (unfilled) settleUnfilled();
-    });
-    viewportObserver.observe(wrapper);
 
     const request = () => {
       if (!unit.offsetWidth || !unit.offsetHeight) return;
@@ -153,7 +135,6 @@ function AdUnit({
     return () => {
       sizeObserver.disconnect();
       statusObserver.disconnect();
-      viewportObserver.disconnect();
       window.clearTimeout(timeout);
     };
   }, [variant, mobileBanner]);
@@ -163,7 +144,6 @@ function AdUnit({
 
   return (
     <aside
-      ref={wrapperRef}
       className={`placement-ad placement-ad--${variant} ${className}`.trim()}
       aria-label="Advertisement"
       aria-hidden={state !== "filled"}
