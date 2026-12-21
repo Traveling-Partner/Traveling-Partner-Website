@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import Image from "next/image";
-import { Bell, Gift, Mail, MapPin, ArrowRight } from "lucide-react";
+import { Bell, Gift, MapPin, ChevronDown } from "lucide-react";
 import FormAlert from "@/components/FormAlert";
 import FieldError from "@/components/FieldError";
 import { subscribeNewsletter } from "@/services/newsletter";
@@ -10,11 +10,6 @@ import { newsletterFeedbackMessage } from "@/lib/newsletterFeedback";
 import { isValidEmail } from "@/lib/contactValidation";
 import { useClearOnRouteChange } from "@/lib/useClearOnRouteChange";
 import "./NewsletterSection.css";
-
-/** Original full artwork — rings, airplane, clouds, dots, mailbox */
-const SCENE = "/images/footer/stay-in-the-loop/bg-desktop-lg.webp";
-const GRADIENT_ID = "site-footer-newsletter-icon-gradient";
-const GRADIENT_STROKE = `url(#${GRADIENT_ID})`;
 
 const FEATURES = [
   {
@@ -89,106 +84,66 @@ export default function NewsletterSection() {
 
   return (
     <section className="sil" aria-labelledby="sil-heading">
-      <div className="sil__inner">
-        {/* Full original scene layers (not zoomed) */}
-        <Image
-          src={SCENE}
-          alt=""
-          width={2048}
-          height={1024}
-          className="sil__scene"
-          sizes="(max-width: 900px) 100vw, 1200px"
-        />
-        <div className="sil__veil" aria-hidden="true" />
-
-        <div className="sil__content">
-          <div className="sil__left">
-            <div className="sil__badge">
-              <Mail
-                className="sil__badge-icon"
-                aria-hidden="true"
-                stroke={GRADIENT_STROKE}
-                strokeWidth={2.4}
-              >
-                <defs>
-                  <linearGradient id={GRADIENT_ID} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="0">
-                    <stop offset="0%" stopColor="var(--brand-yellow-start)" />
-                    <stop offset="100%" stopColor="var(--brand-yellow-end)" />
-                  </linearGradient>
-                </defs>
-              </Mail>
-              <span className="brand-gradient-text">Stay Connected</span>
-            </div>
-
-            <h2 id="sil-heading" className="sil__heading">
-              Stay in the loop
-            </h2>
-
-            <p className="sil__desc">
-              Get travel tips, safety updates, and exclusive offers straight to
-              your inbox.
-            </p>
-
-            <ul className="sil__features">
-              {FEATURES.map(({ title, subtitle, Icon }) => (
-                <li key={title} className="sil__feature">
-                  <span className="sil__feature-icon" aria-hidden="true">
-                    <Icon size={14} strokeWidth={2.2} />
-                  </span>
-                  <span className="sil__feature-copy">
-                    <span className="sil__feature-title">{title}</span>
-                    <span className="sil__feature-sub">{subtitle}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="sil__right">
-            <form className="sil__form" method="post" onSubmit={handleSubmit}>
-              <label htmlFor="sil-email" className="sil__sr-only">
-                Email address
-              </label>
-              <Mail
-                className="sil__form-mail"
-                aria-hidden="true"
-                strokeWidth={1.8}
-              />
-              <input
-                id="sil-email"
-                type="email"
-                name="email"
-                value={email}
-                onChange={(e) => {
-                  setEmail(e.target.value);
-                  if (status.type) setStatus({ type: null, message: "" });
-                }}
-                placeholder="Enter your email"
-                required
-                disabled={loading}
-                className="sil__input"
-                autoComplete="email"
-              />
-              <button type="submit" className="sil__submit" disabled={loading}>
-                <span className="brand-gradient-text">{loading ? "Subscribing…" : "Subscribe"}</span>
-                {!loading ? (
-                  <ArrowRight size={16} strokeWidth={2.4} aria-hidden="true" stroke={GRADIENT_STROKE} />
-                ) : null}
-              </button>
-            </form>
-            {status.type === "error" ? (
-              <FieldError message={status.message} />
-            ) : status.type === "success" && status.message ? (
-              <p
-                className="mt-1.5 rounded-[10px] bg-[#FFF6D0] px-2.5 py-1.5 font-poppins text-[11px] font-medium text-[#0b0b0b]"
-                role="status"
-              >
-                {status.message}
-              </p>
-            ) : null}
-
-          </div>
-        </div>
+      <div className="sil__art" aria-hidden="true">
+        <svg viewBox="0 0 470 200" fill="none">
+          <path d="M280 117c49-25 78 51 107 9s-45-75-40-27 85 32 102-53"
+            stroke="white" strokeWidth="4" strokeDasharray="8 9" strokeLinecap="round" />
+          <path fill="white" fillRule="evenodd" d="M449 53S432 33 432 22a17 17 0 1 1 34 0c0 11-17 31-17 31Zm0-24a7 7 0 1 0 0-14 7 7 0 1 0 0 14Z" />
+        </svg>
+        <Image src="/images/footer/taxi.webp" alt="" width={400} height={220} />
+      </div>
+      <div className="sil__copy">
+        <h2 id="sil-heading">Stay in the loop</h2>
+        <details>
+          <summary>
+            Get travel tips, safety updates and exclusive offers.
+            <ChevronDown size={15} aria-hidden="true" />
+          </summary>
+          <p>Stay Connected</p>
+          <ul>
+            {FEATURES.map(({ title, subtitle, Icon }) => (
+              <li key={title}>
+                <Icon size={16} aria-hidden="true" />
+                <strong>{title}</strong> {subtitle}
+              </li>
+            ))}
+          </ul>
+        </details>
+      </div>
+      <div className="sil__signup">
+        <form className="sil__form" method="post" onSubmit={handleSubmit}>
+          <label htmlFor="sil-email" className="sr-only">
+            Email address
+          </label>
+          <input
+            id="sil-email"
+            type="email"
+            name="email"
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              if (status.type) setStatus({ type: null, message: "" });
+            }}
+            placeholder="Your email address"
+            required
+            disabled={loading}
+            className="sil__input"
+            autoComplete="email"
+          />
+          <button type="submit" className="sil__submit" disabled={loading}>
+            {loading ? "Subscribing…" : "Subscribe"}
+          </button>
+        </form>
+        {status.type === "error" ? (
+          <FieldError message={status.message} />
+        ) : status.type === "success" && status.message ? (
+          <p
+            className="mt-1.5 rounded-[10px] bg-[#FFF6D0] px-2.5 py-1.5 font-poppins text-[11px] font-medium text-[#0b0b0b]"
+            role="status"
+          >
+            {status.message}
+          </p>
+        ) : null}
       </div>
 
       {alertVisible ? (

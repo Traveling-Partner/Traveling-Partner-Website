@@ -4,16 +4,13 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import dynamic from "next/dynamic";
+import { ArrowUp } from "lucide-react";
+import NewsletterSection from "./Footer-sections/NewsletterSection";
+import "./Footer-sections/Footer.css";
 import { SOCIAL_LINKS } from "@/lib/socialLinks";
 import { StoreButton } from "@/components/common/ServiceStoreButtons";
 
-const NewsletterSection = dynamic(
-  () => import("@/components/Footer-sections/NewsletterSection")
-);
-
 const FOOTER_LINKS = {
-  /** Interleaved for 2-column mobile: col1 = even indices, col2 = odd */
   company: [
     { label: "Home", href: "/" },
     { label: "About Us", href: "/about" },
@@ -90,109 +87,6 @@ function FooterNavLink({
   );
 }
 
-function TrustAndAppsBlock({ mobile = false }: { mobile?: boolean }): React.ReactElement {
-  const storeButtons = (
-    <div className="mx-auto flex w-full min-w-0 max-w-[150px] flex-col gap-2.5">
-      <StoreButton store="google" />
-      <StoreButton store="apple" />
-    </div>
-  );
-
-  if (mobile) {
-    return (
-      <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center sm:gap-5">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={FOOTER_IMAGES.duns}
-          alt="Dun & Bradstreet D-U-N-S Registered"
-          width={192}
-          height={149}
-          className="block h-auto w-[132px] shrink-0 sm:w-[148px]"
-          decoding="async"
-          loading="lazy"
-        />
-        <div className="flex w-full min-w-0 max-w-[150px] justify-center sm:justify-start">
-          {storeButtons}
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="flex w-full min-w-0 max-w-[192px] flex-col items-center">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={FOOTER_IMAGES.duns}
-        alt="Dun & Bradstreet D-U-N-S Registered"
-        width={192}
-        height={149}
-        className="block h-auto w-[180px] max-w-full"
-        decoding="async"
-        loading="lazy"
-      />
-      <div className="mt-2 flex w-full min-w-0 justify-center">{storeButtons}</div>
-    </div>
-  );
-}
-
-function FooterLinkColumn({
-  title,
-  links,
-  splitColumns = false,
-}: {
-  title: string;
-  links: readonly { label: string; href: string }[];
-  splitColumns?: boolean;
-}): React.ReactElement {
-  const colLeft = links.filter((_, index) => index % 2 === 0);
-  const colRight = links.filter((_, index) => index % 2 === 1);
-
-  const linkClass =
-    "font-poppins text-[13px] font-normal leading-snug text-[#6f6e68] transition-colors hover:text-[#0b0b0b] sm:text-[14px]";
-
-  return (
-    <div className="min-w-0">
-      <h3 className="font-poppins text-[11px] font-bold uppercase tracking-[0.14em] text-[#0b0b0b] sm:text-[12px]">
-        {title}
-      </h3>
-      <div className="mt-2.5 h-px w-full bg-[#ddd8cb]" aria-hidden />
-
-      {splitColumns ? (
-        <div className="mt-3 grid grid-cols-2 gap-x-6 sm:gap-x-10">
-          <ul className="space-y-2.5">
-            {colLeft.map((link) => (
-              <li key={link.label}>
-                <FooterNavLink href={link.href} className={linkClass}>
-                  {link.label}
-                </FooterNavLink>
-              </li>
-            ))}
-          </ul>
-          <ul className="space-y-2.5">
-            {colRight.map((link) => (
-              <li key={link.label}>
-                <FooterNavLink href={link.href} className={linkClass}>
-                  {link.label}
-                </FooterNavLink>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : (
-        <ul className="mt-4 space-y-2.5 sm:mt-5 sm:space-y-3">
-          {links.map((link) => (
-            <li key={link.label}>
-              <FooterNavLink href={link.href} className={linkClass}>
-                {link.label}
-              </FooterNavLink>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-}
-
 export default function Footer(): React.ReactElement | null {
   const pathname = usePathname();
   // The public live-trip tracking experience is a focused, distraction-free
@@ -202,70 +96,51 @@ export default function Footer(): React.ReactElement | null {
   if (isLiveTripRoute) return null;
 
   return (
-    <footer className="w-full overflow-x-clip bg-[#fffcf2] text-[#0b0b0b]">
-      <div className="mx-auto w-full max-w-7xl px-4 pb-5 pt-10 sm:px-6 sm:pb-6 sm:pt-12 lg:px-8 lg:pb-7 lg:pt-14">
+    <footer className="tp-footer">
+      <div className="tp-footer__inner">
         <NewsletterSection />
-
-        {/* Mobile - stacked sections like reference */}
-        <div className="mt-10 lg:hidden">
-          <FooterNavLink href="/" className="inline-flex h-[60px] w-[102px] shrink-0 items-center leading-none">
-            <Image
-              src="/images/traveling-partner-logo.png"
-              alt="Traveling Partner"
-              width={440}
-              height={260}
-              className="h-[60px] w-auto max-w-full object-contain object-left"
-            />
-          </FooterNavLink>
-          <p className="mt-4 font-poppins text-[13px] font-normal leading-[1.65] text-[#6f6e68]">
-            Revolutionizing urban mobility across Pakistan. Fast, safe, and reliable rides
-            at your fingertips with zero commission.
-          </p>
-
-          <div className="mt-9 space-y-7">
-            <FooterLinkColumn title="Company" links={FOOTER_LINKS.company} splitColumns />
-            <FooterLinkColumn title="Services" links={FOOTER_LINKS.services} splitColumns />
-            <FooterLinkColumn title="Support" links={FOOTER_LINKS.support} splitColumns />
-          </div>
-
-          <div className="mt-9">
-            <TrustAndAppsBlock mobile />
-          </div>
-        </div>
-
-        {/* Desktop */}
-        <div className="mt-12 hidden items-start gap-x-10 lg:mt-16 lg:grid lg:grid-cols-[minmax(0,1.35fr)_repeat(4,minmax(0,1fr))] xl:gap-x-14">
-          <div className="min-w-0 lg:col-span-1">
-            <FooterNavLink href="/" className="inline-flex h-[60px] w-[102px] shrink-0 items-center leading-none">
+        <nav aria-label="Footer" className="tp-footer__directory">
+          <div className="tp-footer__brand">
+            <FooterNavLink href="/" className="tp-footer__logo">
               <Image
                 src="/images/traveling-partner-logo.png"
                 alt="Traveling Partner"
                 width={440}
                 height={260}
-                className="h-[60px] w-auto max-w-full object-contain object-left"
               />
             </FooterNavLink>
-            <p className="mt-5 max-w-[300px] font-poppins text-[14px] font-normal leading-[1.65] text-[#6f6e68]">
-              Revolutionizing urban mobility across Pakistan. Fast, safe, and reliable rides
-              at your fingertips with zero commission.
-            </p>
+            <p>Reliable rides across Pakistan. Zero commission.</p>
           </div>
-
-          <FooterLinkColumn title="Company" links={FOOTER_LINKS.company} />
-          <FooterLinkColumn title="Services" links={FOOTER_LINKS.services} />
-          <FooterLinkColumn title="Support" links={FOOTER_LINKS.support} />
-
-          <div className="min-w-0">
-            <TrustAndAppsBlock />
-          </div>
-        </div>
-
-        <div className="mt-8 flex flex-col gap-3 border-t border-[#ddd8cb] pt-4 sm:mt-10 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:pt-5">
-          <p className="font-poppins text-[12px] font-normal text-[#5c5a54] sm:text-[13px]">
-            {"\u00A9"} {new Date().getFullYear()} Traveling Partner. All rights reserved.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-2.5 sm:justify-end sm:gap-3">
+          {Object.entries(FOOTER_LINKS).map(([group, links]) => (
+            <div key={group} className={`tp-footer__links tp-footer__links--${group}`}>
+              <h3>{group}</h3>
+              <ul>
+                {links.map(({ label, href }) => (
+                  <li key={href}><FooterNavLink href={href}>{label}</FooterNavLink></li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <section className="tp-footer__apps" aria-labelledby="footer-app-title">
+            <h3 id="footer-app-title">Get the app</h3>
+            <StoreButton store="google" />
+            <StoreButton store="apple" />
+          </section>
+        </nav>
+      </div>
+      <div className="tp-footer__skyline" aria-hidden="true">
+        <Image src="/images/footer/islamabad-skyline.webp" alt="" width={2172} height={724} />
+      </div>
+      <div className="tp-footer__inner">
+        <div className="tp-footer__base">
+          <p>© {new Date().getFullYear()} Traveling Partner. All rights reserved.</p>
+          <Image
+            src={FOOTER_IMAGES.duns}
+            alt="Dun & Bradstreet D-U-N-S Registered"
+            width={192}
+            height={149}
+          />
+          <div className="tp-footer__socials">
             {SOCIAL_LINKS.map((social) => (
               <a
                 key={social.label}
@@ -273,20 +148,21 @@ export default function Footer(): React.ReactElement | null {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Follow us on ${social.label}`}
-                className="group relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-[#e8e4d9] transition-all duration-300 hover:-translate-y-0.5 hover:scale-110 hover:shadow-[0_6px_16px_rgba(253,184,19,0.45)]"
-                style={{ ["--social-color" as string]: social.color }}
               >
-                <span
-                  className="absolute inset-0 bg-tp-gradient opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                  aria-hidden
-                />
-                <social.icon
-                  className="relative z-[1] h-[18px] w-[18px] text-[var(--social-color)] transition-colors duration-300 group-hover:text-[#0b0b0b]"
-                  aria-hidden
-                />
+                <social.icon aria-hidden="true" />
               </a>
             ))}
           </div>
+          <button
+            type="button"
+            aria-label="Back to top"
+            onClick={() => window.scrollTo({
+              top: 0,
+              behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+            })}
+          >
+            <ArrowUp aria-hidden="true" />
+          </button>
         </div>
       </div>
     </footer>
