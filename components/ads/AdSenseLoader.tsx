@@ -15,6 +15,7 @@ export default function AdSenseLoader() {
   const src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`;
 
   // Hosts AdSense contacts right after its script runs: ad requests and creatives.
+  preconnect("https://pagead2.googlesyndication.com", { crossOrigin: "anonymous" });
   preconnect("https://googleads.g.doubleclick.net", { crossOrigin: "anonymous" });
   preconnect("https://tpc.googlesyndication.com", { crossOrigin: "anonymous" });
 
