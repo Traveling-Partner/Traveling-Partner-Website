@@ -162,7 +162,7 @@ export default function WereHereForYouSection() {
             headingClassName="mb-3.5 text-[30px] leading-[1.12] sm:text-[32px]"
             bodyClassName="mb-6 max-w-[320px] text-[13px] leading-[1.65]"
           />
-          <StoreButtons className="mb-2 flex gap-2.5" />
+          <StoreButtons className="mb-2 flex flex-wrap gap-2.5" />
         </div>
 
         <div className="relative mx-auto w-[88%] max-w-[340px]">
@@ -201,7 +201,7 @@ export default function WereHereForYouSection() {
               headingClassName="mb-2.5 text-[28px] leading-[1.08] xl:text-[32px]"
               bodyClassName="mb-4 max-w-[280px] text-[12px] leading-[1.55] xl:mb-5 xl:text-[13px]"
             />
-            <StoreButtons className="flex max-w-[300px] gap-2.5" />
+            <StoreButtons className="flex flex-wrap gap-2.5" />
           </div>
 
           {/* Center spacer keeps art visible at natural scale */}

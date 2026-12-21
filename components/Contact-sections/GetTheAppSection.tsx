@@ -83,21 +83,21 @@ export default function GetTheAppSection() {
   return (
     <section className="bg-[#FEFBF6] px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
       {/* ——— Mobile — Figma bg (black top + phone bottom), same CTA pattern ——— */}
-      <div className="relative mx-auto w-full max-w-[400px] overflow-hidden rounded-[28px] bg-[#070604] max-lg:max-w-[400px] sm:rounded-[32px] lg:hidden">
-        {/* Cover IN FLOW — natural height, no crop */}
+      <div className="relative mx-auto grid w-full max-w-[400px] overflow-hidden rounded-[28px] bg-[#070604] max-lg:max-w-[400px] sm:rounded-[32px] lg:hidden">
+        {/* Share one grid cell so wrapped buttons can grow the card. */}
         <Image
           src={`${ASSETS}/bg-mobile-v2.png`}
           alt=""
           width={715}
           height={1024}
           sizes="400px"
-          className="pointer-events-none relative z-0 block h-auto w-full select-none"
+          className="pointer-events-none relative col-start-1 row-start-1 z-0 block h-auto w-full self-end select-none"
           style={{ width: "100%", height: "auto" }}
           priority
         />
 
         {/* Content overlay */}
-        <div className="absolute inset-0 z-10 flex flex-col">
+        <div className="relative col-start-1 row-start-1 z-10 flex min-w-0 flex-col">
           <div className="relative z-20 w-full shrink-0 px-5 pt-9 sm:px-6 sm:pt-10">
             <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-[#fce001]/80 px-3.5 py-1.5">
               <span className="relative flex h-[6px] w-[6px] items-center justify-center">
@@ -129,14 +129,14 @@ export default function GetTheAppSection() {
               </strong>
             </p>
 
-            <div className="grid grid-cols-2 items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2.5">
               <StoreButton store="google" />
               <StoreButton store="apple" />
             </div>
           </div>
 
           {/* Chips left over phone/glow zone — matches Figma mobile */}
-          <div className="relative z-10 mt-auto min-h-0 w-full flex-1 px-4 pb-8">
+          <div className="relative z-10 mt-auto min-h-[216px] w-full flex-1 px-4 pb-8">
             <FeaturePills className="absolute left-4 top-[28%] flex flex-col gap-2.5 sm:left-5" />
           </div>
         </div>

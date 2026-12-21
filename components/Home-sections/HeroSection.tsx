@@ -328,7 +328,7 @@ export default function HeroSection(): React.ReactElement {
               }}
             >
               <ExploreServicesButton />
-              <ServiceStoreButtons homeHero className="absolute inset-x-0 top-full mt-[14cqh] h-full" />
+              <ServiceStoreButtons homeHero className="absolute left-0 top-full mt-[14cqh] w-max" />
             </div>
           </div>
         </div>

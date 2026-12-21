@@ -1,8 +1,7 @@
 "use client";
-import { PLAY_STORE_URL, APP_STORE_URL, handleStoreClick } from "@/lib/storeLinks";
+import { StoreButton } from "@/components/common/ServiceStoreButtons";
 
 import Image from "next/image";
-import Link from "next/link";
 import { motion } from "framer-motion";
 
 const benefits = [
@@ -26,23 +25,6 @@ function CheckIcon() {
         d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
         clipRule="evenodd"
       />
-    </svg>
-  );
-}
-
-function ArrowIcon() {
-  return (
-    <svg
-      className="h-3.5 w-3.5 text-white"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M5 12h14M13 5l7 7-7 7" />
     </svg>
   );
 }
@@ -133,19 +115,7 @@ export default function BenefitsSection() {
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: 0.45 }}
             >
-              <Link
-                href={PLAY_STORE_URL} onClick={handleStoreClick}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-3 rounded-full bg-tp-gradient px-6 py-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(252,224,1,0.35)] sm:px-7 sm:py-4"
-              >
-                <span className="text-[15px] font-bold text-black sm:text-base">
-                  Download the App
-                </span>
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-black transition-transform duration-300 group-hover:translate-x-0.5">
-                  <ArrowIcon />
-                </span>
-              </Link>
+              <StoreButton store="google" />
             </motion.div>
           </div>
 

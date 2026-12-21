@@ -200,7 +200,7 @@ export default function GoingSameWaySection() {
             </div>
 
             {/* Store buttons */}
-            <div className="mb-3 grid grid-cols-2 gap-2 lg:mb-3 lg:flex lg:gap-3">
+            <div className="mb-3 flex flex-wrap gap-2 lg:mb-3 lg:gap-3">
               <StoreButton store="google" />
               <StoreButton store="apple" />
             </div>

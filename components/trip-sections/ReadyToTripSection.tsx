@@ -161,7 +161,7 @@ export default function ReadyToTripSection() {
               </span>
             </p>
 
-            <div className="mb-4 grid grid-cols-2 gap-2 lg:mb-4 lg:flex lg:gap-3">
+            <div className="mb-4 flex flex-wrap gap-2 lg:mb-4 lg:gap-3">
               <StoreButton store="google" />
               <StoreButton store="apple" />
             </div>
