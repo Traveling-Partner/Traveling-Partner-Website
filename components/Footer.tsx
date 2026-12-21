@@ -6,6 +6,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ArrowUp } from "lucide-react";
 import NewsletterSection from "./Footer-sections/NewsletterSection";
+import FooterSkyline from "./Footer-sections/FooterSkyline";
 import "./Footer-sections/Footer.css";
 import { SOCIAL_LINKS } from "@/lib/socialLinks";
 import { StoreButton } from "@/components/common/ServiceStoreButtons";
@@ -114,16 +115,18 @@ export default function Footer(): React.ReactElement | null {
               at your fingertips with zero commission.
             </p>
           </div>
-          {Object.entries(FOOTER_LINKS).map(([group, links]) => (
-            <div key={group} className={`tp-footer__links tp-footer__links--${group}`}>
-              <h3>{group}</h3>
-              <ul>
-                {links.map(({ label, href }) => (
-                  <li key={href}><FooterNavLink href={href}>{label}</FooterNavLink></li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <div className="tp-footer__link-groups" id="footer-links">
+            {Object.entries(FOOTER_LINKS).map(([group, links]) => (
+              <div key={group} className={`tp-footer__links tp-footer__links--${group}`}>
+                <h3>{group}</h3>
+                <ul>
+                  {links.map(({ label, href }) => (
+                    <li key={href}><FooterNavLink href={href}>{label}</FooterNavLink></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
           <section className="tp-footer__apps" aria-labelledby="footer-app-title">
             <h3 id="footer-app-title">Get the app</h3>
             <StoreButton store="google" />
@@ -131,9 +134,7 @@ export default function Footer(): React.ReactElement | null {
           </section>
         </nav>
       </div>
-      <div className="tp-footer__skyline" aria-hidden="true">
-        <Image src="/images/footer/pakistan-skyline.webp" alt="" width={2172} height={724} />
-      </div>
+      <FooterSkyline />
       <div className="tp-footer__inner">
         <div className="tp-footer__base">
           <p>© {new Date().getFullYear()} Traveling Partner. All rights reserved.</p>
