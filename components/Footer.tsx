@@ -114,16 +114,18 @@ export default function Footer(): React.ReactElement | null {
               at your fingertips with zero commission.
             </p>
           </div>
-          {Object.entries(FOOTER_LINKS).map(([group, links]) => (
-            <div key={group} className={`tp-footer__links tp-footer__links--${group}`}>
-              <h3>{group}</h3>
-              <ul>
-                {links.map(({ label, href }) => (
-                  <li key={href}><FooterNavLink href={href}>{label}</FooterNavLink></li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <div className="tp-footer__link-groups" id="footer-links">
+            {Object.entries(FOOTER_LINKS).map(([group, links]) => (
+              <div key={group} className={`tp-footer__links tp-footer__links--${group}`}>
+                <h3>{group}</h3>
+                <ul>
+                  {links.map(({ label, href }) => (
+                    <li key={href}><FooterNavLink href={href}>{label}</FooterNavLink></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
           <section className="tp-footer__apps" aria-labelledby="footer-app-title">
             <h3 id="footer-app-title">Get the app</h3>
             <StoreButton store="google" />
