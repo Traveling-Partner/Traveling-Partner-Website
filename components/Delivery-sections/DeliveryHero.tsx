@@ -90,8 +90,8 @@ export default function DeliveryHero() {
             className="delivery-hero-fade mb-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
             style={{ animationDelay: "280ms" }}
           >
-            <StoreButton store="google" serviceHero />
-            <StoreButton store="apple" serviceHero />
+            <StoreButton store="google" />
+            <StoreButton store="apple" />
           </div>
 
           <div

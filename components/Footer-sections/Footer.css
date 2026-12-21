@@ -61,32 +61,7 @@
   flex-direction: column;
 }
 
-.tp-footer__apps a {
-  height: 52px;
-  gap: 10px;
-  padding-inline: 8px;
-}
-
 .tp-footer__apps a + a { margin-top: 12px; }
-
-.tp-footer__apps svg {
-  width: 25px;
-  height: auto;
-  filter: brightness(0);
-}
-
-.tp-footer__apps a > span { min-width: 98px; }
-
-.tp-footer__apps a span:first-child {
-  font-size: 9px;
-  letter-spacing: .08em;
-}
-
-.tp-footer__apps a span:last-child {
-  font-size: 16px;
-  line-height: 1.25;
-  letter-spacing: -.025em;
-}
 
 /* Only the central strip of the transparent illustration contains artwork. */
 .tp-footer__skyline {
@@ -167,14 +142,13 @@
   .tp-footer__links--support { grid-area: support; }
   .tp-footer__apps {
     grid-area: apps;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: min(100%, 368px);
+    flex-flow: row wrap;
+    width: fit-content;
     column-gap: 10px;
     align-content: start;
     justify-self: end;
   }
-  .tp-footer__apps h3 { grid-column: 1 / -1; }
+  .tp-footer__apps h3 { width: 100%; }
   .tp-footer__apps a + a { margin-top: 0; }
   .tp-footer__directory h3 { margin-bottom: 8px; }
   .tp-footer__links a { display: inline-block; padding-block: 4px; }
@@ -199,9 +173,6 @@
   }
   .tp-footer__brand p { max-width: none; }
   .tp-footer__apps { justify-self: start; }
-  .tp-footer__apps a { gap: 5px; padding-inline: 4px; }
-  .tp-footer__apps a > span { min-width: 0; }
-  .tp-footer__apps a span:last-child { font-size: 14px; }
 }
 
 @media (max-width: 560px) {

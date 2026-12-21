@@ -201,7 +201,7 @@ export default function HeroMobileSection(): React.ReactElement {
 
           <div className="w-full" style={{ marginTop: cqw(20), maxWidth: cqw(340) }}>
             <ExploreServicesButtonMobile />
-            <ServiceStoreButtons homeHero className="mt-2 h-[13.333333cqw]" />
+            <ServiceStoreButtons homeHero className="mt-2 justify-center" />
           </div>
         </div>
 
