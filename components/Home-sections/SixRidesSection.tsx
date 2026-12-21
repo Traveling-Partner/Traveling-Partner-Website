@@ -1,5 +1,6 @@
 "use client";
 
+import CircleButtonArrow from "@/components/common/CircleButtonArrow";
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -280,7 +281,7 @@ function DetailPanel({
                 onClick={() => onSelect?.(activeIndex - 1)}
                 className="flex h-8 w-8 items-center justify-center rounded-full border border-[#0b0b0b]/20 bg-[#0b0b0b]/[0.06] text-[#0b0b0b] disabled:opacity-30"
               >
-                ←
+                <CircleButtonArrow className="rotate-180" />
               </button>
               <button
                 type="button"
@@ -289,7 +290,7 @@ function DetailPanel({
                 onClick={() => onSelect?.(activeIndex + 1)}
                 className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0b0b0b] disabled:opacity-30"
               >
-                <span className="brand-gradient-text">→</span>
+                <CircleButtonArrow className="tp-gradient-icon" />
               </button>
             </div>
           </div>
@@ -347,7 +348,7 @@ function DetailPanel({
                   className="flex h-8 w-8 items-center justify-center rounded-full bg-tp-gradient text-[14px] font-bold text-[#0b0b0b]"
                   aria-hidden
                 >
-                  →
+                  <CircleButtonArrow />
                 </span>
               </Link>
             </motion.div>
@@ -418,7 +419,7 @@ function DetailPanel({
                       className="flex h-8 w-8 items-center justify-center rounded-full bg-tp-gradient text-[14px] font-bold text-[#0b0b0b] transition-transform group-hover:translate-x-0.5"
                       aria-hidden
                     >
-                      →
+                      <CircleButtonArrow />
                     </span>
                   </Link>
                 </div>

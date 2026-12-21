@@ -131,7 +131,7 @@ export default function NewsletterSection() {
             autoComplete="email"
           />
           <button type="submit" className="sil__submit" disabled={loading}>
-            {loading ? "Subscribing…" : "Subscribe"}
+            <span className="tp-gradient-text">{loading ? "Subscribing…" : "Subscribe"}</span>
           </button>
         </form>
         {status.type === "error" ? (

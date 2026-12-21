@@ -1,5 +1,6 @@
 "use client";
 
+import CircleButtonArrow from "@/components/common/CircleButtonArrow";
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -31,8 +32,8 @@ function ExploreServicesButton({
       <span className="min-w-0 whitespace-nowrap font-poppins text-[20cqh] font-semibold leading-none text-white transition-colors duration-300 group-hover:text-[#0b0b0b] group-focus-visible:text-[#0b0b0b]">
         Explore Services
       </span>
-      <span className="flex h-[67.9cqh] w-[67.9cqh] shrink-0 items-center justify-center rounded-full bg-tp-gradient text-[26.8cqh] font-bold leading-none text-[#0b0b0b] transition-all duration-300 group-hover:bg-none group-hover:bg-[#0b0b0b] group-hover:text-[#ffd500] group-hover:translate-x-0.5 group-focus-visible:bg-none group-focus-visible:bg-[#0b0b0b] group-focus-visible:text-[#ffd500]">
-        →
+      <span className="flex h-[67.9cqh] w-[67.9cqh] shrink-0 items-center justify-center rounded-full bg-tp-gradient text-[26.8cqh] font-bold leading-none text-[#0b0b0b] transition-all duration-300 group-hover:bg-none group-hover:bg-[#0b0b0b] group-hover:translate-x-0.5 group-focus-visible:bg-none group-focus-visible:bg-[#0b0b0b]">
+        <CircleButtonArrow className="group-hover:tp-gradient-icon group-focus-visible:tp-gradient-icon" />
       </span>
     </Link>
   );
@@ -51,8 +52,8 @@ function ExploreServicesButtonCompact({
       <span className="min-w-0 whitespace-nowrap font-poppins text-[13px] font-semibold leading-none text-white transition-colors duration-300 group-hover:text-[#0b0b0b] group-focus-visible:text-[#0b0b0b] sm:text-[13.5px]">
         Explore Services
       </span>
-      <span className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full bg-tp-gradient text-[15px] font-bold leading-none text-[#0b0b0b] transition-all duration-300 group-hover:bg-none group-hover:bg-[#0b0b0b] group-hover:text-[#ffd500] group-hover:translate-x-0.5 group-focus-visible:bg-none group-focus-visible:bg-[#0b0b0b] group-focus-visible:text-[#ffd500] sm:h-[38px] sm:w-[38px] sm:text-[15px]">
-        →
+      <span className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full bg-tp-gradient text-[15px] font-bold leading-none text-[#0b0b0b] transition-all duration-300 group-hover:bg-none group-hover:bg-[#0b0b0b] group-hover:translate-x-0.5 group-focus-visible:bg-none group-focus-visible:bg-[#0b0b0b] sm:h-[38px] sm:w-[38px] sm:text-[15px]">
+        <CircleButtonArrow className="group-hover:tp-gradient-icon group-focus-visible:tp-gradient-icon" />
       </span>
     </Link>
   );

@@ -1,5 +1,6 @@
 "use client";
 
+import CircleButtonArrow from "@/components/common/CircleButtonArrow";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { formatBlogDate, formatBlogType, formatReadTimeLabel } from "@/lib/blogFormat";
@@ -13,23 +14,6 @@ export type BlogDetailHeroData = {
   categories?: string[];
   author?: string;
 };
-
-function BackArrowIcon({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M19 12H5M12 19l-7-7 7-7" />
-    </svg>
-  );
-}
 
 function formatHeroDate(value: unknown): string {
   const formatted = formatBlogDate(value);
@@ -100,7 +84,7 @@ export default function BlogDetailHero({ blog }: { blog: BlogDetailHeroData }) {
             className="inline-flex w-fit items-center gap-2.5 rounded-full border border-[#eceae4] bg-white px-4 py-2 shadow-[0_4px_14px_rgba(0,0,0,0.06)] transition-opacity hover:opacity-85"
           >
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-tp-gradient text-[#0b0b0b]">
-              <BackArrowIcon className="h-3.5 w-3.5" />
+              <CircleButtonArrow className="rotate-180" />
             </span>
             <span className="text-[13px] font-bold text-[#0b0b0b] sm:text-[14px]">
               Back to Blog

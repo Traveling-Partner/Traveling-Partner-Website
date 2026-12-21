@@ -1,5 +1,6 @@
 "use client";
 
+import CircleButtonArrow from "@/components/common/CircleButtonArrow";
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -254,7 +255,7 @@ function SafetyTextCard({
           }`}
           aria-hidden
         >
-          →
+          <CircleButtonArrow />
         </span>
       </Link>
     </article>

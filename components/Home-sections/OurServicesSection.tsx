@@ -1,5 +1,6 @@
 "use client";
 
+import CircleButtonArrow from "@/components/common/CircleButtonArrow";
 import React from "react";
 import Link from "next/link";
 
@@ -484,7 +485,7 @@ function LearnMoreButton(): React.ReactElement {
         Learn More
       </span>
       <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-tp-gradient text-[14px] font-bold leading-none text-[#0b0b0b] transition-transform group-hover:scale-105 sm:h-10 sm:w-10 sm:text-[15px]">
-        →
+        <CircleButtonArrow />
       </span>
     </Link>
   );
