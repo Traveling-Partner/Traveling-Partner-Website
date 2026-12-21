@@ -13,15 +13,16 @@ function AppleIcon({ className = "" }: { className?: string }) {
   );
 }
 
-export function StoreButton({ store }: { store: "google" | "apple" }) {
+export function StoreButton({ store, serviceHero = false }: { store: "google" | "apple"; serviceHero?: boolean }) {
   const google = store === "google";
+  const size = serviceHero ? "h-[52px] px-4 sm:px-6" : "h-[45px] px-3 sm:px-4";
   return (
     <Link
       href={google ? PLAY_STORE_URL : APP_STORE_URL}
       onClick={handleStoreClick}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex h-[45px] max-w-full shrink-0 items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-tp-gradient px-3 font-poppins text-black shadow-[0_8px_20px_rgba(253,184,19,0.25)] transition-shadow hover:shadow-[0_10px_24px_rgba(253,184,19,0.4)] sm:px-4"
+      className={`inline-flex ${size} max-w-full shrink-0 items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-tp-gradient font-poppins text-black shadow-[0_8px_20px_rgba(253,184,19,0.25)] transition-shadow hover:shadow-[0_10px_24px_rgba(253,184,19,0.4)]`}
     >
       {google ? <PlayStoreIcon className="size-5 shrink-0" /> : <AppleIcon className="size-5 shrink-0" />}
       <span className="text-left leading-tight">
@@ -43,8 +44,8 @@ export default function ServiceStoreButtons({
 }) {
   return (
     <div className={`flex flex-wrap items-center ${homeHero ? "gap-2" : "gap-3"} ${className}`.trim()}>
-      <StoreButton store="google" />
-      <StoreButton store="apple" />
+      <StoreButton store="google" serviceHero={!homeHero} />
+      <StoreButton store="apple" serviceHero={!homeHero} />
     </div>
   );
 }
