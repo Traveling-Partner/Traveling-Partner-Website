@@ -7,6 +7,7 @@ import Navigation from "@/components/Navigation";
 import AppSplashLoader from "@/components/AppSplashLoader";
 import AdSenseLoader from "@/components/ads/AdSenseLoader";
 import TpGradientDefs from "@/components/common/TpGradientDefs";
+import SmoothScroll from "@/components/SmoothScroll";
 import { getSiteUrl } from "@/lib/blogShare";
 import { ogImage, ogImageUrl } from "@/lib/pageMetadata";
 import "./globals.css";
@@ -83,6 +84,7 @@ export default function RootLayout({
             title="Google Tag Manager"
           />
         </noscript>
+        <SmoothScroll />
         <AdSenseLoader />
         <TpGradientDefs />
         <AppSplashLoader />

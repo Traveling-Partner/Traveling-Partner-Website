@@ -274,9 +274,14 @@
   margin-bottom: 0;
 }
 
-/* Smooth scrolling */
+/* Link jumps ease. Wheel scrolling is eased by SmoothScroll, which turns this off
+   while it runs so the two animations do not fight. */
 html {
   scroll-behavior: smooth;
+}
+
+html.tp-smooth {
+  scroll-behavior: auto;
 }
 
 /* Custom animations */
