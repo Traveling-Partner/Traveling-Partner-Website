@@ -79,18 +79,18 @@ export default function ReadyToTripSection() {
   return (
     <section className="bg-[#FEFBF6] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
       {/*
-        Mobile: card height = full cover so image never crops.
-        Content overlays the black top; phone/car stay below the stats.
+        Mobile: cover and content share one grid cell, so the card grows if the text needs more room.
+        Cover is pinned to the bottom; phone/car stay below the stats and badges.
       */}
-      <div className="relative mx-auto w-full max-w-7xl overflow-hidden rounded-[24px] bg-[#070604] max-lg:max-w-[400px] sm:rounded-[28px]">
-        {/* Mobile cover IN FLOW — defines card height */}
+      <div className="relative mx-auto grid w-full max-w-7xl overflow-hidden lg:block rounded-[24px] bg-[#070604] max-lg:max-w-[400px] sm:rounded-[28px]">
+        {/* Mobile cover — sets the minimum card height */}
         <Image
-          src={`${ASSETS}/bg-trip-mobile-v3.png`}
+          src={`${ASSETS}/bg-trip-mobile-v4.webp`}
           alt=""
           width={598}
           height={1896}
           sizes="400px"
-          className="pointer-events-none relative z-0 block h-auto w-full select-none lg:hidden"
+          className="pointer-events-none relative z-0 col-start-1 row-start-1 block h-auto w-full select-none self-end lg:hidden"
           style={{ width: "100%", height: "auto" }}
         />
 
@@ -101,7 +101,7 @@ export default function ReadyToTripSection() {
         >
           <div className="absolute inset-y-0 right-0 aspect-[1024/579]">
             <Image
-              src={`${ASSETS}/bg-phone-car-v2.png`}
+              src={`${ASSETS}/bg-trip-mountains-v3.webp`}
               alt=""
               fill
               sizes="(max-width: 1280px) 60vw, 700px"
@@ -118,7 +118,7 @@ export default function ReadyToTripSection() {
         </div>
 
         {/* Content: overlays cover on mobile; normal flow on desktop */}
-        <div className="absolute inset-0 z-10 flex flex-col lg:relative lg:inset-auto lg:flex-row lg:items-center lg:gap-5 lg:px-10 lg:py-7 xl:px-12">
+        <div className="relative z-10 col-start-1 row-start-1 flex flex-col lg:flex-row lg:items-center lg:gap-5 lg:px-10 lg:py-7 xl:px-12">
           <div className="relative z-20 w-full shrink-0 px-6 pt-8 sm:px-8 lg:w-[44%] lg:px-0 lg:pb-0 lg:pt-0">
             <div className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-[#fce001]/80 px-3.5 py-1.5 lg:mb-4">
               <span className="relative flex h-[6px] w-[6px] items-center justify-center">
@@ -145,7 +145,7 @@ export default function ReadyToTripSection() {
               </span>
             </h2>
 
-            <p className="mb-4 max-w-[400px] space-y-2 text-[13px] leading-[1.55] text-white/85 lg:mb-4 lg:text-[14px] lg:leading-[1.6] lg:text-[#b7b1a4]">
+            <p className="mb-4 max-w-[400px] space-y-2 lg:max-w-[355px] min-[1100px]:max-w-[400px] text-[13px] leading-[1.55] text-white/85 lg:mb-4 lg:text-[14px] lg:leading-[1.6] lg:text-[#b7b1a4]">
               <span className="block">
                 Whether you&apos;re travelling with family, planning a group
                 tour, visiting the northern areas, or taking a short break from
@@ -326,6 +326,8 @@ export default function ReadyToTripSection() {
                 }
               />
             </div>
+            {/* Mobile: keeps room for the badges and picture on narrow phones */}
+            <div className="aspect-[358/412] w-full lg:hidden" aria-hidden="true" />
           </div>
         </div>
       </div>

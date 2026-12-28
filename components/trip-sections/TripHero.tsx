@@ -145,7 +145,7 @@ export default function TripHero() {
 
             <div className="relative aspect-square w-full sm:aspect-[5/4]">
               <Image
-                src="/images/trip/hero-suv-yellow.webp"
+                src="/images/trip/trip-hero-suv-v2.webp"
                 alt="Traveling Partner trip SUV"
                 fill
                 priority

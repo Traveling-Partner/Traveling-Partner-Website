@@ -33,7 +33,7 @@ export default function Home(): React.ReactElement {
       <link
         rel="preload"
         as="image"
-        href="/images/hero-man-figma-new.webp"
+        href="/images/hero-man-figma-v2.webp"
         type="image/webp"
         fetchPriority="high"
       />

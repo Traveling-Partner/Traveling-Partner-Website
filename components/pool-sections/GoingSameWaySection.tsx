@@ -121,7 +121,7 @@ export default function GoingSameWaySection() {
           {/* Mobile/tablet: phone + van part of the cover, anchored to the bottom */}
           <div className="absolute inset-x-0 bottom-0 aspect-[535/578] lg:hidden">
             <Image
-              src={`${ASSETS}/bg-van-phone-v2.png`}
+              src={`${ASSETS}/bg-pool-city-v3.webp`}
               alt=""
               fill
               sizes="100vw"
@@ -138,7 +138,7 @@ export default function GoingSameWaySection() {
           {/* Desktop: phone + van + city — anchored right at natural aspect */}
           <div className="absolute inset-y-0 right-0 hidden aspect-[1024/578] lg:block">
             <Image
-              src={`${ASSETS}/bg-van-phone-v2.png`}
+              src={`${ASSETS}/bg-pool-city-v3.webp`}
               alt=""
               fill
               sizes="(max-width: 1280px) 60vw, 700px"
