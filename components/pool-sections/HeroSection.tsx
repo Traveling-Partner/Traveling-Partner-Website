@@ -130,7 +130,7 @@ export default function HeroSection() {
 
             <div className="relative aspect-[612/408] w-full">
               <Image
-                src="/images/pool-ride/pool-hero-minibus.webp"
+                src="/images/pool-ride/pool-hero-minibus-v2.webp"
                 alt="Traveling Partner pool ride car"
                 fill
                 priority

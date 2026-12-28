@@ -85,7 +85,7 @@ export default function NeedARideSection() {
           {/* Mobile/tablet: phone + car part of the cover, anchored to the bottom */}
           <div className="absolute inset-x-0 bottom-0 aspect-[560/579] lg:hidden">
             <Image
-              src={`${ASSETS}/bg-taxi-city-v2.png`}
+              src={`${ASSETS}/bg-taxi-city-v3.webp`}
               alt=""
               fill
               sizes="100vw"
@@ -101,7 +101,7 @@ export default function NeedARideSection() {
           </div>
           {/* Desktop: landscape city/taxi */}
           <Image
-            src={`${ASSETS}/bg-taxi-city-v2.png`}
+            src={`${ASSETS}/bg-taxi-city-v3.webp`}
             alt=""
             fill
             sizes="100vw"

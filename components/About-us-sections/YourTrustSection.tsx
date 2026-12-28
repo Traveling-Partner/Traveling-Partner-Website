@@ -82,10 +82,10 @@ export default function YourTrustSection() {
   return (
     <section className="bg-[#FEFBF6] py-4 sm:py-6">
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div className="relative overflow-hidden rounded-[24px] bg-[#F8F1DF] sm:rounded-[28px] lg:min-h-[560px]">
+      <div className="relative overflow-hidden rounded-[24px] bg-[#0d0d0c] sm:rounded-[28px] lg:min-h-[560px]">
         {/* Mobile cover IN FLOW — same pattern as Going same way */}
         <Image
-          src={`${ASSETS}/bg-trust-mobile-v2.png`}
+          src={`${ASSETS}/bg-journey-mobile-v3.webp`}
           alt=""
           width={752}
           height={1808}
@@ -97,25 +97,29 @@ export default function YourTrustSection() {
 
         {/* Desktop background */}
         <div
-          className="pointer-events-none absolute inset-0 z-0 hidden bg-[#FDFBEE] lg:block"
+          className="pointer-events-none absolute inset-0 z-0 hidden bg-[#0d0d0c] lg:block"
           aria-hidden="true"
         >
-          <Image
-            src={`${ASSETS}/bg-section-v4.png`}
-            alt=""
-            fill
-            sizes="(max-width: 1280px) 100vw, 1152px"
-            quality={95}
-            className="object-contain object-right"
-            priority
-          />
+          <div className="absolute inset-y-0 right-0 aspect-[5648/3196]">
+            <Image
+              src={`${ASSETS}/bg-journey-v5.webp`}
+              alt=""
+              fill
+              sizes="(max-width: 1280px) 100vw, 1152px"
+              quality={95}
+              className="object-contain object-right"
+              priority
+            />
+          </div>
+          {/* Small laptops: keeps the text readable where it meets the picture */}
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,#0d0d0c_22%,transparent_56%)] xl:hidden" />
         </div>
 
         {/* Content overlays cover on mobile; side-by-side on desktop */}
         <div className="absolute inset-0 z-10 flex flex-col lg:relative lg:inset-auto lg:min-h-[560px] lg:flex-row lg:items-center lg:gap-5 lg:px-10 lg:py-6 xl:px-12">
           <div className="relative z-20 w-full shrink-0 px-6 pt-7 sm:px-8 lg:w-[46%] lg:px-0 lg:pb-0 lg:pt-0">
             {/* Badge */}
-            <div className="mb-2.5 inline-flex items-center gap-2 rounded-full bg-[#0b0b0b] px-3.5 py-1.5 lg:mb-3">
+            <div className="mb-2.5 inline-flex items-center gap-2 rounded-full bg-[#0b0b0b] px-3.5 py-1.5 ring-1 ring-inset ring-[#fce001]/80 lg:mb-3">
               <span className="relative flex h-[6px] w-[6px] items-center justify-center">
                 <span className="absolute h-[12px] w-[12px] rounded-full bg-gradient-to-r from-[#FCE001] to-[#FDB813]/35 blur-[3px]" />
                 <span className="relative h-[6px] w-[6px] rounded-full bg-tp-gradient" />
@@ -126,7 +130,7 @@ export default function YourTrustSection() {
             </div>
 
             {/* Heading */}
-            <h2 className="mb-2.5 font-extrabold leading-[1.06] tracking-tight text-[#0b0b0b] lg:mb-3">
+            <h2 className="mb-2.5 font-extrabold leading-[1.06] tracking-tight text-white lg:mb-3">
               <span className="block text-[clamp(28px,7vw,34px)] lg:text-[40px]">
                 One Platform.
               </span>
@@ -138,7 +142,7 @@ export default function YourTrustSection() {
               </em>
             </h2>
 
-            <p className="mb-3 max-w-[400px] text-[12px] leading-[1.45] text-[#4a4a45] lg:mb-3 lg:text-[13px] lg:leading-[1.5]">
+            <p className="mb-3 max-w-[400px] text-[12px] leading-[1.45] text-white/85 lg:mb-3 lg:text-[#b7b1a4] lg:text-[13px] lg:leading-[1.5]">
               Everything you need to travel, deliver, or move your business is
               available in one app. Download the app and get started today.
             </p>

@@ -124,7 +124,7 @@ function HeroManWithCard({
       style={{ maxWidth }}
     >
       <Image
-        src="/images/hero-man-figma-new.webp"
+        src="/images/hero-man-figma-v2.webp"
         alt="Traveling Partner app user"
         fill
         className={
@@ -222,7 +222,7 @@ export default function HeroSection(): React.ReactElement {
               }}
             >
               <Image
-                src="/images/hero-man-figma-new.webp"
+                src="/images/hero-man-figma-v2.webp"
                 alt="Traveling Partner app user"
                 width={967}
                 height={1209}

@@ -129,7 +129,7 @@ export default function DeliveryHero() {
 
             <div className="relative aspect-[4/3] w-full sm:aspect-[612/480]">
               <Image
-                src="/images/delivery/delivery-hero-courier.png"
+                src="/images/delivery/delivery-hero-courier-v2.webp"
                 alt="Traveling Partner delivery courier"
                 fill
                 priority

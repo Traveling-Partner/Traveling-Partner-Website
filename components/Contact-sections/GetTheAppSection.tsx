@@ -86,7 +86,7 @@ export default function GetTheAppSection() {
       <div className="relative mx-auto grid w-full max-w-[400px] overflow-hidden rounded-[28px] bg-[#070604] max-lg:max-w-[400px] sm:rounded-[32px] lg:hidden">
         {/* Share one grid cell so wrapped buttons can grow the card. */}
         <Image
-          src={`${ASSETS}/bg-mobile-v2.png`}
+          src={`${ASSETS}/bg-help-mobile-v3.webp`}
           alt=""
           width={715}
           height={1024}
@@ -145,7 +145,7 @@ export default function GetTheAppSection() {
       {/* ——— Desktop ——— original layout; content not flush to edges */}
       <div className="relative mx-auto hidden w-full max-w-7xl overflow-hidden rounded-[36px] bg-[#070604] lg:block lg:aspect-[1688/409] xl:rounded-[40px]">
         <Image
-          src={`${ASSETS}/bg-desktop-v2.png`}
+          src={`${ASSETS}/bg-help-desktop-v3.webp`}
           alt=""
           fill
           sizes="1400px"
@@ -188,7 +188,7 @@ export default function GetTheAppSection() {
           </div>
 
           {/* Store buttons — Figma mid zone */}
-          <div className="absolute left-[36%] top-1/2 z-20 flex -translate-y-1/2 items-center gap-4 xl:left-[38%]">
+          <div className="absolute left-[36%] top-1/2 z-20 flex -translate-y-1/2 flex-col items-start gap-3 xl:left-[38%]">
             <StoreButton store="google" />
             <StoreButton store="apple" />
           </div>

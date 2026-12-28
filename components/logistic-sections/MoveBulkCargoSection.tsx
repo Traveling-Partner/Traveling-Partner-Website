@@ -79,13 +79,13 @@ export default function MoveBulkCargoSection() {
   return (
     <section className="bg-[#FEFBF6] py-4 sm:py-6">
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div className="relative overflow-hidden rounded-[24px] bg-[#FFF8E6] sm:rounded-[28px]">
+      <div className="relative overflow-hidden rounded-[24px] bg-[#0b0b0b] sm:rounded-[28px]">
         {/* Background — same shell as Ready to Send */}
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           {/* Mobile/tablet: phone + map part of the cover, anchored to the bottom */}
           <div className="absolute inset-x-0 bottom-0 aspect-[474/529] lg:hidden">
             <Image
-              src={`${ASSETS}/bg-phone-map-v2.png`}
+              src={`${ASSETS}/bg-truck-map-v3.webp`}
               alt=""
               fill
               sizes="100vw"
@@ -95,14 +95,14 @@ export default function MoveBulkCargoSection() {
               className="absolute inset-x-0 top-0 h-1/4"
               style={{
                 background:
-                  "linear-gradient(180deg, #FFF8E6 0%, rgba(255,248,230,0) 100%)",
+                  "linear-gradient(180deg, #0b0b0b 0%, rgba(11,11,11,0) 100%)",
               }}
             />
           </div>
           {/* Desktop background */}
           <div className="absolute inset-y-0 right-0 hidden aspect-[1024/662] lg:block">
             <Image
-              src={`${ASSETS}/bg-phone-map-v2.png`}
+              src={`${ASSETS}/bg-truck-map-v3.webp`}
               alt=""
               fill
               sizes="(max-width: 1280px) 60vw, 700px"
@@ -111,11 +111,11 @@ export default function MoveBulkCargoSection() {
           </div>
         </div>
 
-        <div className="relative flex flex-col lg:flex-row lg:items-center lg:gap-5 lg:px-10 lg:py-6 xl:px-12">
+        <div className="flex flex-col lg:flex-row lg:items-center lg:gap-5 lg:px-10 lg:py-6 xl:px-12">
           {/* ── Content ── */}
           <div className="relative z-10 w-full px-6 pb-0 pt-7 sm:px-8 lg:w-[46%] lg:shrink-0 lg:px-0 lg:pb-0 lg:pt-0">
             {/* Badge */}
-            <div className="mb-2.5 inline-flex items-center gap-2 rounded-full bg-[#0b0b0b] px-3.5 py-1.5 lg:mb-3">
+            <div className="mb-2.5 inline-flex items-center gap-2 rounded-full bg-[#0b0b0b] px-3.5 py-1.5 ring-1 ring-inset ring-[#fce001]/80 lg:mb-3">
               <span className="relative flex h-[6px] w-[6px] items-center justify-center">
                 <span className="absolute h-[12px] w-[12px] rounded-full bg-gradient-to-r from-[#FCE001] to-[#FDB813]/35 blur-[3px]" />
                 <span className="relative h-[6px] w-[6px] rounded-full bg-tp-gradient" />
@@ -126,7 +126,7 @@ export default function MoveBulkCargoSection() {
             </div>
 
             {/* Heading */}
-            <h2 className="mb-2.5 font-extrabold leading-[1.06] tracking-tight text-[#0b0b0b] lg:mb-3">
+            <h2 className="mb-2.5 font-extrabold leading-[1.06] tracking-tight text-white lg:mb-3">
               <span className="block text-[clamp(28px,7vw,34px)] lg:text-[40px]">
                 Load it,
               </span>
@@ -141,7 +141,7 @@ export default function MoveBulkCargoSection() {
               </span>
             </h2>
 
-            <div className="mb-3 max-w-[400px] space-y-1 text-[12px] leading-[1.45] text-[#4a4a45] lg:mb-3 lg:text-[13px] lg:leading-[1.5]">
+            <div className="mb-3 max-w-[400px] space-y-1 text-[12px] leading-[1.45] text-white/85 lg:mb-3 lg:text-[13px] lg:leading-[1.5] lg:text-[#b7b1a4]">
               <p>Business deliveries without the back and forth.</p>
               <p>
                 Some businesses send five deliveries a day. Others send
@@ -264,9 +264,12 @@ export default function MoveBulkCargoSection() {
               className="relative aspect-[474/529] w-full lg:hidden"
               aria-hidden="true"
             />
+          </div>
 
+          {/* Badges — same box as the cover image, so they stay clear of the truck at every width */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 aspect-[474/529] lg:inset-y-0 lg:left-auto lg:right-0 lg:aspect-[1024/662]">
             <FloatChip
-              className="absolute right-1 top-[22%] sm:right-[4%] lg:right-[1%] lg:top-[10%]"
+              className="absolute bottom-[66%] right-1 sm:right-[4%] lg:right-[46px] xl:right-[54px]"
               title="Live GPS"
               subtitle="Track now"
               icon={
@@ -280,7 +283,7 @@ export default function MoveBulkCargoSection() {
               }
             />
             <FloatChip
-              className="absolute bottom-[40%] right-1 sm:right-[4%] lg:bottom-auto lg:right-[1%] lg:top-[36%]"
+              className="absolute top-[62%] right-1 sm:right-[4%] lg:right-[46px] xl:right-[54px]"
               title="No Fees"
               subtitle="Direct deal"
               delay="1.4s"

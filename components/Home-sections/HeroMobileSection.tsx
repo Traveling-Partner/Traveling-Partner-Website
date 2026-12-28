@@ -96,7 +96,7 @@ function HeroManMobile(): React.ReactElement {
       />
 
       <Image
-        src="/images/hero-man-figma-new.webp"
+        src="/images/hero-man-figma-v2.webp"
         alt="Traveling Partner app user"
         fill
         priority

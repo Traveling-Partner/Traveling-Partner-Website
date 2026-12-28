@@ -113,7 +113,7 @@ function SectionCopy({
   return (
     <>
       <div
-        className={`inline-flex items-center gap-2 rounded-full bg-[#0b0b0b] px-3 py-1.5 sm:gap-2.5 sm:px-3.5 sm:py-1.5 ${badgeClassName}`}
+        className={`inline-flex items-center gap-2 rounded-full bg-[#0b0b0b] px-3 py-1.5 ring-1 ring-inset ring-[#fce001]/80 sm:gap-2.5 sm:px-3.5 sm:py-1.5 ${badgeClassName}`}
       >
         <span className="relative flex h-[6px] w-[6px] items-center justify-center">
           <span className="absolute h-[11px] w-[11px] rounded-full bg-gradient-to-r from-[#FCE001] to-[#FDB813]/35 blur-[2px]" />
@@ -125,12 +125,12 @@ function SectionCopy({
       </div>
 
       <h2
-        className={`font-extrabold tracking-tight text-[#0b0b0b] ${headingClassName}`}
+        className={`font-extrabold tracking-tight text-white ${headingClassName}`}
       >
         Didn&apos;t find what you were looking for?
       </h2>
 
-      <p className={`text-[#6B6960] ${bodyClassName}`}>
+      <p className={`text-[#c8c2b6] ${bodyClassName}`}>
         Send us a message and our team will review your request as soon as
         possible.
       </p>
@@ -155,7 +155,7 @@ export default function WereHereForYouSection() {
   return (
     <section className="bg-[#FEFBF6] px-4 pb-16 pt-4 sm:px-6 sm:pb-20 sm:pt-6 lg:px-8 lg:pb-24 lg:pt-8">
       {/* ——— Mobile ——— */}
-      <div className="relative mx-auto w-full max-w-[400px] overflow-hidden rounded-[28px] bg-[#FFFBF2] sm:rounded-[32px] lg:hidden">
+      <div className="relative mx-auto w-full max-w-[400px] overflow-hidden rounded-[28px] bg-[#060605] sm:rounded-[32px] lg:hidden">
         <div className="relative z-10 px-5 pb-2 pt-9 sm:px-6 sm:pt-10">
           <SectionCopy
             badgeClassName="mb-5"
@@ -167,7 +167,7 @@ export default function WereHereForYouSection() {
 
         <div className="relative mx-auto w-[88%] max-w-[340px]">
           <Image
-            src={`${ASSETS}/bg-mobile.png`}
+            src={`${ASSETS}/bg-question-mobile-v2.webp`}
             alt=""
             width={720}
             height={320}
@@ -183,13 +183,13 @@ export default function WereHereForYouSection() {
       </div>
 
       {/* ——— Desktop ——— native cover aspect 1024×232 — no zoom ——— */}
-      <div className="relative mx-auto hidden w-full max-w-7xl overflow-hidden rounded-[28px] bg-[#FFFBF2] lg:block min-h-[280px] xl:rounded-[32px] xl:min-h-[300px]">
+      <div className="relative mx-auto hidden w-full max-w-7xl overflow-hidden rounded-[28px] bg-[#060605] lg:block min-h-[280px] xl:rounded-[32px] xl:min-h-[300px]">
         <Image
-          src={`${ASSETS}/bg-desktop.png`}
+          src={`${ASSETS}/bg-question-desktop-v2.webp`}
           alt=""
           fill
           sizes="1280px"
-          className="object-cover object-right"
+          className="object-cover object-center"
           priority
         />
 
