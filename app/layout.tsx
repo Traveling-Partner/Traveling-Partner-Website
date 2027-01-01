@@ -23,6 +23,12 @@ const poppins = Poppins({
   adjustFontFallback: false,
 });
 
+// Google Tag Manager containers loaded on every page. Both share window.dataLayer.
+const GTM_CONTAINER_IDS = [
+  "GTM-5DX45P56", // Google Analytics (G-9ZBRSZ4YVM)
+  "GTM-MJNK9W43", // Google Ads (AW-18454477499)
+];
+
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
@@ -72,18 +78,24 @@ export default function RootLayout({
             gtag('js', new Date());
           `}
         </Script>
-        <Script
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-5DX45P56"
-          strategy="afterInteractive"
-        />
-        <noscript>
-          <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-5DX45P56"
-            height="0"
-            width="0"
-            style={{ display: "none", visibility: "hidden" }}
-            title="Google Tag Manager"
+        {GTM_CONTAINER_IDS.map((id) => (
+          <Script
+            key={id}
+            src={`https://www.googletagmanager.com/gtm.js?id=${id}`}
+            strategy="afterInteractive"
           />
+        ))}
+        <noscript>
+          {GTM_CONTAINER_IDS.map((id) => (
+            <iframe
+              key={id}
+              src={`https://www.googletagmanager.com/ns.html?id=${id}`}
+              height="0"
+              width="0"
+              style={{ display: "none", visibility: "hidden" }}
+              title={`Google Tag Manager ${id}`}
+            />
+          ))}
         </noscript>
         <MetaPixel />
         <SmoothScroll />
